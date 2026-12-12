@@ -845,7 +845,7 @@ function showNotices(list){
   if(!list.length){$("notice").style.display="none";return}
   $("notice").style.display="";
   $("noticeText").innerHTML=list.map(esc).join('<span class="nsep">✦</span>');
-  const len=$("noticeText").textContent.length;$("noticeText").style.setProperty("--dur",Math.max(14,Math.round(len*0.2))+"s");
+  const len=$("noticeText").textContent.length;$("noticeText").style.setProperty("--dur",Math.max(11,Math.round(len*0.15))+"s");
 }
 showNotices(NOTICES);
 let CUR_NOTICES=NOTICES.slice(),DB_OK=false;
