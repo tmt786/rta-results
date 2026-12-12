@@ -162,12 +162,13 @@ header .ayat,header .kick,header .brand p,header .logo,header .top,header .tools
 .stick.compact .brand h1{font-size:clamp(17px,2.2vw,24px);white-space:nowrap}
 .stick.compact .brand{flex:1 1 0}
 @media(max-width:600px){.stick.compact .brand h1{font-size:15px;white-space:normal;line-height:1.2}.stick.compact .top{flex-wrap:nowrap;gap:10px}.stick.compact .tools{gap:4px}.stick.compact .icon-btn,.stick.compact .menu-btn{width:36px;height:36px;min-width:36px}}
-.stick.compact .ntrack{min-height:38px}.stick.compact .nmove{line-height:2;font-size:16px}.stick.compact .nlabel{line-height:1.9;font-size:15px}
+.stick.compact .ntrack{min-height:38px}.stick.compact .nmove{line-height:1.9;font-size:19px}.stick.compact .nlabel{line-height:1.9;font-size:17px}
 @media print{.stick{position:static;box-shadow:none}}
 .notice{display:flex;align-items:stretch;background:#fff4c2;border-bottom:2px solid #e0b726;overflow:hidden;direction:ltr}
-.nlabel{flex:none;order:2;display:flex;align-items:center;gap:6px;background:#c62828;color:#fff;padding:0 16px;font:700 17px "Noto Nastaliq Urdu",serif;line-height:2.2;position:relative;z-index:1;box-shadow:-6px 0 12px rgba(0,0,0,.15)}
-.ntrack{flex:1;order:1;overflow:hidden;position:relative;min-height:46px;display:flex;align-items:center}
-.nmove{display:inline-block;white-space:nowrap;padding:0 20px;font:500 18px "Noto Nastaliq Urdu",serif;line-height:2.3;color:#5a1a00;direction:rtl;animation:nscroll var(--dur,30s) linear infinite;will-change:transform}
+.nlabel{flex:none;order:2;display:flex;align-items:center;gap:6px;background:#c62828;color:#fff;padding:0 16px;font:700 20px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;position:relative;z-index:1;box-shadow:-6px 0 12px rgba(0,0,0,.15)}
+.ntrack{flex:1;order:1;overflow:hidden;position:relative;min-height:52px;display:flex;align-items:center}
+@font-face{font-family:"JNN";src:local("Jameel Noori Nastaleeq"),local("Jameel Noori Nastaleeq Regular"),local("JameelNooriNastaleeq"),local("Jameel Noori Nastaleeq Kasheeda");font-display:swap}
+.nmove{display:inline-block;white-space:nowrap;padding:0 20px;font:700 23px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;color:#7a1010;text-shadow:0 1px 0 rgba(255,255,255,.7);direction:rtl;animation:nscroll var(--dur,30s) linear infinite;will-change:transform}
 .notice:hover .nmove{animation-play-state:paused}
 .nsep{color:#c62828;margin:0 18px}
 @keyframes nscroll{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
