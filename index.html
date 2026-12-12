@@ -275,6 +275,8 @@ body.vmode #result{padding-top:28px}
 .lfoot{position:absolute;bottom:4.2%;left:0;right:0;text-align:center;font:1.65cqw Arial,Helvetica,sans-serif;color:#333}
 #cert>.vbanner{max-width:794px;margin:0 auto 14px}
 #cert>.foot-act{margin-top:20px}
+body:not(.admin) #cert{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body:not(.admin) .letter img{pointer-events:none}
 .btn.wa{display:inline-flex;align-items:center;text-decoration:none;background:#1f9d55}
 .appr{text-align:center;color:var(--mut);font-size:14px;max-width:560px;margin:12px auto 0}
 .verify{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
@@ -611,6 +613,9 @@ function card(o,scroll,verified){
   $("back").onclick=()=>verified?exitVerify():$("search").scrollIntoView({behavior:"smooth"});
   if(scroll)$("result").scrollIntoView({behavior:"smooth"});
 }
+/* Visitors: no right-click, no Ctrl+P / Ctrl+S on the letter */
+$("cert").addEventListener("contextmenu",e=>{if(!STAFF){e.preventDefault();toast("Printing and downloading need approval from the RTA admin.")}});
+document.addEventListener("keydown",e=>{if(!STAFF&&(e.ctrlKey||e.metaKey)&&["p","s"].includes(String(e.key).toLowerCase())){e.preventDefault();toast("Printing and downloading need approval from the RTA admin.")}});
 /* Opening a QR link: #v-<code>-<course>-<date> */
 function exitVerify(){document.body.classList.remove("vmode");if(location.hash)location.hash="";
   $("cert").innerHTML='<div class="cert"><div class="empty-c">Search above and click a name to see your result letter here.</div></div>';CUR=null;window.scrollTo(0,0)}
