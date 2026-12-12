@@ -61,6 +61,7 @@ body.admin .admin-bar{display:block}
 nav.drop button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}
 nav.drop button:hover{background:var(--g2)}
 .modal{position:fixed;inset:0;background:rgba(5,20,15,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+#pwModal{z-index:75}
 .modal.on{display:flex}
 .mbox{background:var(--paper);color:var(--ink);border-radius:16px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
 .mbox h3{font-size:22px;margin-bottom:4px}
@@ -92,6 +93,9 @@ nav.drop button:hover{background:var(--g2)}
 .wrole{display:inline-block;background:#ffd84d;color:#7a1c12;font-weight:700;border-radius:99px;padding:4px 14px;font-size:15px}
 .wmsg{margin:14px auto 18px;max-width:38ch;font-size:15px;opacity:.95}
 .wbtn{min-height:46px;padding:0 26px;border:0;border-radius:99px;background:#fff;color:#0e6b4f;font:700 16px Outfit,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.uflist small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.uflocal{background:#fff4c2;color:#5a3a00;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.uflocal p{margin:0;font-weight:600;font-size:14px}
 .soon{color:var(--amb);font-weight:600;font-size:13px;white-space:nowrap}
 .dl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:var(--g);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 .ntlist{list-style:none;margin:0 0 14px;padding:0}
@@ -151,7 +155,7 @@ nav.drop a:hover{background:var(--g2)}
       <button type="button" class="adm" id="upMenu">Upload Excel file</button>
       <button type="button" class="adm" id="ntMenu">Manage notices</button>
       <button type="button" class="adm" id="trMenu">Add trainer</button>
-      <button type="button" class="adm" id="clrUp">Remove uploaded files</button>
+      <button type="button" class="adm" id="clrUp">Uploaded files</button>
       <button type="button" id="totMenu">Total Results</button>
       <button type="button" id="facMenu">Faculty</button>
       <button type="button" id="dlMenu">Downloads</button>
@@ -483,6 +487,28 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
   </div>
   <p class="err" id="inErr" role="alert"></p>
   <div class="acts"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="inCancel">Cancel</button></div>
+ </form>
+</div>
+<div class="modal" id="ufModal" role="dialog" aria-modal="true" aria-labelledby="ufTitle">
+ <div class="mbox" style="width:min(620px,100%)">
+  <h3 id="ufTitle">Uploaded files</h3>
+  <p class="sub">Result files saved on the server. Everyone sees these results on every phone and computer.</p>
+  <ul class="tlist uflist" id="ufList"></ul>
+  <div class="uflocal" id="ufLocal" hidden>
+    <p id="ufLocalTxt"></p>
+    <div class="acts" style="margin-top:8px"><button class="btn" type="button" id="ufPublish">Publish to everyone</button><button class="btn ghost" type="button" id="ufClear">Remove from this device</button></div>
+  </div>
+  <p class="err" id="ufErr" role="alert"></p>
+  <div class="acts"><button class="btn ghost" type="button" id="ufClose">Close</button></div>
+ </div>
+</div>
+<div class="modal" id="pwModal" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+ <form class="mbox" id="pwForm" style="width:min(400px,100%)">
+  <h3 id="pwTitle">Confirm your password</h3>
+  <p class="sub">Needed to save changes for everyone.</p>
+  <label class="f">Password<input id="pwIn" type="password" autocomplete="current-password" required></label>
+  <p class="err" id="pwErr"></p>
+  <div class="acts"><button class="btn" type="submit">OK</button><button class="btn ghost" type="button" id="pwCancel">Cancel</button></div>
  </form>
 </div>
 <div class="modal" id="ntModal" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
@@ -951,7 +977,8 @@ function note(){
 }
 function combine(){
   const base=BASE;
-  DATA=clean([...UP.map(o=>({...o})),...base.map(o=>({...o}))]);
+  const seenK=new Set();
+  DATA=clean([...base.map(o=>({...o})),...UP.map(o=>({...o}))]).filter(o=>{const k=norm(o.code)+"|"+norm(o.course)+"|"+o.from;if(seenK.has(k))return false;seenK.add(k);return true});
   {const ys=years();if(ys.length)$("avail").innerHTML='<span>Data Available:</span> '+ys.map(y=>`<button type="button" class="ychip" data-y="${esc(y)}">Year-${esc(y)}</button>`).join(" ");}
   setup();note();checkHash();
 }
@@ -960,8 +987,10 @@ const DATA_FILES=["results-2025.json"];
 function loadFiles(){
   return Promise.all(DATA_FILES.map(f=>fetch(f+"?v=2").then(r=>r.ok?r.json():[]).catch(()=>[]))).then(a=>a.flat().filter(Array.isArray).map(x=>({name:String(x[0]||""),code:String(x[1]||""),reg:"",desig:String(x[2]||""),zone:String(x[3]||""),area:String(x[4]||""),course:String(x[5]||""),from:String(x[6]||""),to:String(x[6]||""),result:String(x[7]||""),venue:String(x[8]||""),trainer:String(x[9]||""),marks:String(x[10]||""),year:String(x[6]||"").slice(0,4)})));
 }
+let SERVER_FILES=[],SERVER_RECS=[],RES_DB=false;
+function loadServer(){return fetch("/api/results?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.records)){RES_DB=true;SERVER_FILES=j.files||[];SERVER_RECS=j.records}}).catch(()=>{})}
 function loadSheet(){
-  if(!SHEET_CSV_URL){return loadFiles().then(fl=>{BASE=[...SAMPLE,...fl];baseIsSample=true;combine()})}
+  if(!SHEET_CSV_URL){return Promise.all([loadFiles(),loadServer()]).then(([fl])=>{BASE=[...SAMPLE,...fl,...SERVER_RECS];baseIsSample=true;combine()})}
   $("srcNote").textContent="Loading results…";
   return fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes("?")?"&":"?")+"t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     const list=fromSheet(parseCSV(t));if(!list.length)throw 0;
@@ -1115,14 +1144,59 @@ $("upForm").addEventListener("submit",e=>{e.preventDefault();if(!PEND||!needAdmi
   const from=$("mFrom").value,to=$("mTo").value||from;
   const rows=PEND.list.map(o=>({...o,course:$("mCourse").value,from,to,venue:$("mVenue").value.trim(),trainer:tr,year:from.slice(0,4)}));
   $("upModal").classList.remove("on");addRecords(rows,PEND.name);PEND=null});
-function addRecords(list,fname){
+function askPass(){
+  if(PASS)return Promise.resolve(PASS);
+  return new Promise(ok=>{$("pwErr").textContent="";$("pwIn").value="";$("pwModal").classList.add("on");setTimeout(()=>$("pwIn").focus(),50);
+    $("pwForm").onsubmit=e=>{e.preventDefault();const v=$("pwIn").value;$("pwModal").classList.remove("on");ok(v)};
+    $("pwCancel").onclick=()=>{$("pwModal").classList.remove("on");ok("")}});
+}
+async function serverAdd(list,fname){
+  const pass=await askPass();if(!pass)return{ok:false,why:"cancel"};
+  try{const r=await fetch("/api/results",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:STAFF.id,pass,action:"add",name:fname,records:list})});
+    if(r.status==401){PASS="";return{ok:false,why:"pass"}}
+    if(!r.ok)return{ok:false,why:r.status==503?"nodb":"err"};
+    PASS=pass;const j=await r.json();return{ok:true,count:j.count};
+  }catch(e){return{ok:false,why:"err"}}
+}
+async function addRecords(list,fname){
+  if(STAFF){
+    toast("Saving "+list.length+" record(s) for everyone…");
+    const r=await serverAdd(list,fname);
+    if(r.ok){await loadSheet();toast(r.count+" record(s) from "+fname+" saved for everyone");$("search").scrollIntoView({behavior:"smooth"});return}
+    if(r.why=="pass"){toast("Wrong password. Nothing was saved.");return}
+    if(r.why=="cancel"){toast("Upload cancelled.");return}
+    toast("Could not save to the server, so the file is kept on this device only.");
+  }
   const seen=new Set(UP.map(o=>o.code+"|"+o.course+"|"+toISO(o.from)));let added=0;
   for(const o of list){const k=o.code+"|"+o.course+"|"+toISO(o.from);if(!seen.has(k)){seen.add(k);UP.push(o);added++}}
   if(!UPNAMES.includes(fname))UPNAMES.push(fname);
-  saveUp();combine();toast(added+" new record(s) added from "+fname);
+  saveUp();combine();toast(added+" new record(s) added from "+fname+" (this device only)");
   $("search").scrollIntoView({behavior:"smooth"});
 }
-$("clrUp").onclick=()=>{if(!needAdmin())return;UP=[];UPNAMES=[];saveUp();combine();toast("Uploaded records removed from this device")};
+function drawUf(){
+  const fmt=iso=>{const d=new Date(iso);return isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"})};
+  $("ufList").innerHTML=SERVER_FILES.length?SERVER_FILES.map(f=>`<li><span><b>${esc(f.name)}</b><small>${esc(f.count)} records · by ${esc(f.by||"")} · ${esc(fmt(f.at))}</small></span><button type="button" class="x" data-id="${esc(f.id)}">Remove</button></li>`).join(""):'<li class="empty"><span>No files uploaded to the server yet.</span></li>';
+  $("ufLocal").hidden=!UP.length;
+  $("ufLocalTxt").textContent=UP.length+" record(s) on this device only: "+UPNAMES.join(", ");
+}
+$("clrUp").onclick=async()=>{if(!needAdmin())return;$("ufErr").textContent="";await loadServer();drawUf();$("ufModal").classList.add("on")};
+$("ufClose").onclick=()=>$("ufModal").classList.remove("on");
+$("ufList").addEventListener("click",async e=>{const b=e.target.closest(".x");if(!b)return;
+  const f=SERVER_FILES.find(x=>x.id==b.dataset.id);if(!f)return;
+  if(b.dataset.sure!="1"){b.dataset.sure="1";b.textContent="Tap again to remove";return}
+  const pass=await askPass();if(!pass)return;
+  try{const r=await fetch("/api/results",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:STAFF.id,pass,action:"remove",id:f.id})});
+    if(r.status==401){PASS="";$("ufErr").textContent="Wrong password.";return}
+    if(!r.ok){$("ufErr").textContent="Could not remove. Please try again.";return}
+    PASS=pass;await loadSheet();drawUf();toast(f.name+" removed for everyone");
+  }catch(err){$("ufErr").textContent="Could not remove here. Please use the published website."}});
+$("ufPublish").onclick=async()=>{if(!needAdmin()||!UP.length)return;
+  $("ufErr").textContent="Publishing…";
+  const r=await serverAdd(UP.map(o=>({...o})),UPNAMES.join(", ")||"Uploaded files");
+  if(r.ok){UP=[];UPNAMES=[];saveUp();await loadSheet();drawUf();$("ufErr").textContent="";toast(r.count+" record(s) published for everyone")}
+  else $("ufErr").textContent=r.why=="pass"?"Wrong password.":r.why=="cancel"?"":r.why=="nodb"?"The database is not connected.":"Could not publish. Please try again on the published website.";
+};
+$("ufClear").onclick=()=>{UP=[];UPNAMES=[];saveUp();combine();drawUf();toast("Removed from this device")};
 loadSheet();
 }
 </script>
