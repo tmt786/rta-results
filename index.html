@@ -500,7 +500,7 @@ function loadLib(src,test){return test()?Promise.resolve():new Promise((ok,bad)=
 const QR_LIB="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
 /* ===== Letter settings ===== */
 const COURSE_TITLE={"F.C 5-Days":"FOUNDATION COURSE (5-DAYS)","F.C Online":"FOUNDATION COURSE (ONLINE)","MOSC":"M.O.S.C COURSE","MMSC-I":"MMSC-I COURSE","MMSC-II":"MMSC-II COURSE","MMSC-III":"MMSC-III COURSE"};
-const TRAINER_TITLE={"Tahir Mahmood":"Manager HRD","Abdul Basit":"Manager HRD","Syed Jaffar Raza Naqvi":""};
+const TRAINER_TITLE={"Tahir Mahmood":"Manager HRD","Abdul Basit":"Manager HRD","Syed Jaffar Raza Naqvi":"","Ch. Sarfraz Ahmed":"DGM","Muhammad Akbar Mughal":"DGM","Siddiqu e Akbar":"G.M","Razi Sb":""};
 const LETTERHEAD="letterhead.jpg";
 /* WhatsApp number that receives print-approval requests (international format, no + or spaces) */
 const APPROVAL_WHATSAPP="923234215742";
@@ -674,7 +674,7 @@ function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");c
 function note(){
   const parts=[];
   if(UP.length) parts.push(UP.length+" record(s) from uploaded file(s): "+UPNAMES.join(", ")+" (saved on this device)");
-  parts.push(baseIsSample?"Built-in results: F.C 5-Days, 9–13 Feb 2026.":"Live results from the Academy records.");
+  parts.push(baseIsSample?"Built-in results: "+BASE.length+" records (2025 courses and F.C 5-Days Feb 2026).":"Live results from the Academy records.");
   $("srcNote").textContent=parts.filter(Boolean).join(" · ");
 }
 function combine(){
@@ -682,8 +682,13 @@ function combine(){
   DATA=clean([...UP.map(o=>({...o})),...base.map(o=>({...o}))]);
   setup();note();checkHash();
 }
+/* Result files kept beside the page (one array per record: name, code, desig, zone, area, course, date, result, venue, trainer, marks) */
+const DATA_FILES=["results-2025.json"];
+function loadFiles(){
+  return Promise.all(DATA_FILES.map(f=>fetch(f+"?v=1").then(r=>r.ok?r.json():[]).catch(()=>[]))).then(a=>a.flat().filter(Array.isArray).map(x=>({name:String(x[0]||""),code:String(x[1]||""),reg:"",desig:String(x[2]||""),zone:String(x[3]||""),area:String(x[4]||""),course:String(x[5]||""),from:String(x[6]||""),to:String(x[6]||""),result:String(x[7]||""),venue:String(x[8]||""),trainer:String(x[9]||""),marks:String(x[10]||""),year:String(x[6]||"").slice(0,4)})));
+}
 function loadSheet(){
-  if(!SHEET_CSV_URL){BASE=SAMPLE;baseIsSample=true;combine();return Promise.resolve()}
+  if(!SHEET_CSV_URL){return loadFiles().then(fl=>{BASE=[...SAMPLE,...fl];baseIsSample=true;combine()})}
   $("srcNote").textContent="Loading results…";
   return fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes("?")?"&":"?")+"t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
     const list=fromSheet(parseCSV(t));if(!list.length)throw 0;
