@@ -155,7 +155,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .req{color:var(--red);font-weight:700}
 .opt{color:var(--mut);font-weight:400;font-size:13px}
 .f input,.f select{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;margin-bottom:6px}
 .btn{height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--g);border:1px solid var(--g)}
 :root[data-theme=dark] .btn.ghost{color:#7fd1b0;border-color:#7fd1b0}
@@ -164,7 +164,10 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .adm-note,body.admin .adm-note{display:none!important}
 .avail{margin:14px 0 0;display:inline-block;background:var(--g2);color:var(--g);font-weight:700;font-size:14px;border-radius:8px;padding:6px 12px}
 :root[data-theme=dark] .avail{color:#7fd1b0}
-.sgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch}
+.sgrid>.panel{display:flex;flex-direction:column;border-top:4px solid var(--gold)}
+.sfoot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.shead{text-align:center;background:var(--g);color:#fff;border-radius:10px;padding:10px 12px;letter-spacing:.06em;box-shadow:0 2px 0 #0a4f3a}
 @media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 .ptitle{font-size:20px;margin-bottom:14px}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -186,7 +189,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 <section class="band" id="search" style="padding-top:0">
  <div class="wrap sgrid">
   <form class="panel" id="form">
-    <h3 class="ptitle">Search your result</h3>
+    <h3 class="ptitle shead">SEARCH YOUR RESULT</h3>
     <div class="grid g3">
       <label class="f"><span>By course <span class="req" aria-hidden="true">*</span></span><select id="fCourse" aria-required="true"><option value="">Choose course</option></select></label>
       <label class="f"><span>By name <span class="opt">(optional)</span></span><input id="fName" type="search" placeholder="Type your name" autocomplete="off"></label>
@@ -197,9 +200,11 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
       <button class="btn ghost" type="button" id="clear">Clear</button>
       <span class="count" id="count"></span>
     </div>
-    <p class="avail" id="avail">Year-2025 and 2026 Data Available</p>
-    <p class="note"><span class="req">*</span> Course is required. Name and code help you find your result faster.</p>
-    <p class="note adm-note" id="srcNote" style="margin-top:4px">Loading results…</p>
+    <div class="sfoot">
+      <p class="avail" id="avail" style="margin-top:0">Year-2025 and 2026 Data Available</p>
+      <p class="note"><span class="req">*</span> Course is required. Name and code help you find your result faster.</p>
+      <p class="note adm-note" id="srcNote" style="margin-top:4px">Loading results…</p>
+    </div>
   </form>
   <aside class="panel up" aria-labelledby="upTitle2">
     <h3 class="ptitle blink" id="upTitle2">UPCOMING COURSES</h3>
