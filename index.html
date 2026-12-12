@@ -493,6 +493,7 @@ const siteURL=()=>SITE_URL||(/^https?:$/.test(location.protocol)&&!/claude|anthr
 const ckey=c=>norm(c);
 const ymd=d=>String(d||"").replace(/-/g,"");
 const certNo=o=>("RTA-"+ckey(o.course)+"-"+ymd(o.from)+"-"+o.code).toUpperCase();
+const qrLink=o=>SITE_URL?SITE_URL.replace(/\/?$/,"/")+"?v="+vHash(o).slice(2):siteURL()+"#"+vHash(o);
 const vHash=o=>"v-"+norm(o.code)+"-"+ckey(o.course)+"-"+ymd(o.from);
 let DL=null;
 try{if(window.claude&&typeof window.claude.use=="function")window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
@@ -517,7 +518,7 @@ function signer(o){
 }
 async function qrPNG(o){
   await loadLib(QR_LIB,()=>window.qrcode);
-  const q=qrcode(0,"M");q.addData(siteURL()+"#"+vHash(o));q.make();
+  const q=qrcode(0,"M");q.addData(qrLink(o));q.make();
   const n=q.getModuleCount(),cell=8,pad=2,cv=document.createElement("canvas");cv.width=cv.height=(n+pad*2)*cell;
   const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#000";
   for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect((k+pad)*cell,(r+pad)*cell,cell,cell);
@@ -620,10 +621,11 @@ function card(o,scroll,verified){
 $("cert").addEventListener("contextmenu",e=>{if(!STAFF){e.preventDefault();toast("Printing and downloading need approval from the RTA admin.")}});
 document.addEventListener("keydown",e=>{if(!STAFF&&(e.ctrlKey||e.metaKey)&&["p","s"].includes(String(e.key).toLowerCase())){e.preventDefault();toast("Printing and downloading need approval from the RTA admin.")}});
 /* Opening a QR link: #v-<code>-<course>-<date> */
-function exitVerify(){document.body.classList.remove("vmode");if(location.hash)location.hash="";
+function exitVerify(){document.body.classList.remove("vmode");try{if(location.search)history.replaceState(null,"",location.pathname)}catch(e){}if(location.hash)location.hash="";
   $("cert").innerHTML='<div class="cert"><div class="empty-c">Search above and click a name to see your result letter here.</div></div>';CUR=null;window.scrollTo(0,0)}
 function checkHash(){
-  const h=decodeURIComponent(location.hash.slice(1));
+  let qv="";try{qv=new URLSearchParams(location.search).get("v")||""}catch(e){}
+  const h=qv?"v-"+qv.toLowerCase():decodeURIComponent(location.hash.slice(1));
   if(!h.startsWith("v-")){document.body.classList.remove("vmode");return}
   document.body.classList.add("vmode");
   const o=DATA.find(x=>vHash(x)==h);
