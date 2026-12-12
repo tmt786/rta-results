@@ -581,7 +581,7 @@ const UPCOMING=[
   const sch=UPCOMING.filter(u=>u.start&&u.start>=cut).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
   const ns=UPCOMING.filter(u=>!(u.start&&u.start>=cut));
   $("upList").innerHTML=sch.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))}</span><span class="uby">By ${esc(u.trainer)}</span></li>`).join("")
-    +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, 23-Mall Road, GPO Chowk, Lahore</li>`:"")
+    +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
 $("clear").onclick=()=>{$("form").reset();run();$("cert").innerHTML='<div class="empty-c">Search above and click a name to see the result here.</div>'};
