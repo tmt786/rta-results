@@ -182,14 +182,16 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .ttab:not(.stack) td:first-child{white-space:nowrap}
 @media(max-width:520px){.ttab:not(.stack) th,.ttab:not(.stack) td{padding:7px 5px;font-size:13px}}
 .mbox h4{font-size:16px;margin:4px 0 8px}
-.csec{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.csec{border:1px solid var(--line);border-left:6px solid var(--c,var(--g));border-radius:12px;margin-bottom:10px;overflow:hidden}
 .csec summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:12px 14px;cursor:pointer;list-style:none;background:var(--bg)}
 .csec summary::-webkit-details-marker{display:none}
-.csec summary::after{content:"+";margin-left:auto;font:700 20px Outfit,sans-serif;color:var(--g)}
+.csec summary::after{content:"+";margin-left:auto;font:700 20px Outfit,sans-serif;color:var(--c,var(--g))}
+.csec .ttab th{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.cpill{display:inline-block;background:var(--c);color:#fff;font-weight:600;font-size:13px;border-radius:6px;padding:3px 9px;white-space:nowrap}
 .csec[open] summary::after{content:"–"}
 .csec[open] summary{border-bottom:1px solid var(--line)}
 .csec .scroll{padding:0 10px}.csec .ttab{margin:8px 0 10px}
-.cbadge2{background:var(--g);color:#fff;font:600 14px Outfit,sans-serif;border-radius:8px;padding:6px 10px;min-width:96px;text-align:center;white-space:nowrap}
+.cbadge2{background:var(--c,var(--g));color:#fff;font:600 14px Outfit,sans-serif;border-radius:8px;padding:6px 10px;min-width:96px;text-align:center;white-space:nowrap}
 .cstat{font-size:14px;color:var(--mut)}.cstat b{font-weight:700}.sp{color:#0b7a4b}.sf{color:var(--red)}.sh{color:var(--amb)}
 .none{margin:10px 14px;color:var(--mut)}
 @media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -724,6 +726,8 @@ $("fCourse").addEventListener("change",run);
 for(const id of["fName","fCode"])$(id).addEventListener("input",run);
 /* ===== Total Results summary ===== */
 const ALL_COURSES=["F.C Online","F.C 5-Days","MOSC","MMSC-I","MMSC-II","MMSC-III"];
+const CCOL={"F.C Online":"#0277bd","F.C 5-Days":"#2e7d32","MOSC":"#6a1b9a","MMSC-I":"#e65100","MMSC-II":"#c62828","MMSC-III":"#283593"};
+const ccol=c=>CCOL[c]||"#546e7a";
 function years(){return[...new Set(DATA.map(o=>String(o.year||o.from||"").slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort()}
 function showTotals(y){
   const ys=years();
@@ -733,13 +737,13 @@ function showTotals(y){
   const T=cnt(L),f=n=>n?n.toLocaleString():"–";
   const courses=[...new Set([...ALL_COURSES,...L.map(o=>o.course)])];
   const bkey=o=>o.course+"|"+o.from+"|"+o.venue+"|"+o.trainer;
-  const rows=courses.map(c=>{const a=L.filter(o=>o.course==c),k=cnt(a);return`<tr><td>${esc(c)}</td><td class="n">${f(new Set(a.map(bkey)).size)}</td><td class="n">${f(k.t)}</td><td class="n">${f(k.p)}</td><td class="n">${f(k.f)}</td><td class="n">${f(k.h)}</td></tr>`}).join("");
+  const rows=courses.map(c=>{const a=L.filter(o=>o.course==c),k=cnt(a);return`<tr><td><span class="cpill" style="--c:${ccol(c)}">${esc(c)}</span></td><td class="n">${f(new Set(a.map(bkey)).size)}</td><td class="n">${f(k.t)}</td><td class="n">${f(k.p)}</td><td class="n">${f(k.f)}</td><td class="n">${f(k.h)}</td></tr>`}).join("");
   const B={};L.forEach(o=>{const k=bkey(o);(B[k]=B[k]||{o,a:[]}).a.push(o)});
   const sec=courses.map(c=>{
     const bs=Object.values(B).filter(b=>b.o.course==c).sort((x,z)=>x.o.from<z.o.from?1:x.o.from>z.o.from?-1:0);
     const k=cnt(L.filter(o=>o.course==c));
     const body=bs.length?`<div class="scroll"><table class="ttab stack"><thead><tr><th>Date</th><th>Venue</th><th>Trainer</th><th class="n">Students</th><th class="n">Pass</th><th class="n">Fail</th><th class="n">Held</th></tr></thead><tbody>${bs.map(b=>{const q=cnt(b.a);return`<tr><td class="nowrap">${esc(dmy(b.o.from))}</td><td>${esc(b.o.venue)}</td><td>${esc(b.o.trainer)}</td><td class="n">${f(q.t)}</td><td class="n">${f(q.p)}</td><td class="n">${f(q.f)}</td><td class="n">${f(q.h)}</td></tr>`}).join("")}</tbody></table></div>`:'<p class="none">No course held yet.</p>';
-    return`<details class="csec"${bs.length?"":" disabled"}><summary><span class="cbadge2">${esc(c)}</span><span class="cstat">${bs.length?`${f(bs.length)} batches · ${f(k.t)} students · <b class="sp">${f(k.p)} pass</b> · <b class="sf">${f(k.f)} fail</b> · <b class="sh">${f(k.h)} held</b>`:"No course held yet"}</span></summary>${body}</details>`;
+    return`<details class="csec" style="--c:${ccol(c)}"${bs.length?"":" disabled"}><summary><span class="cbadge2">${esc(c)}</span><span class="cstat">${bs.length?`${f(bs.length)} batches · ${f(k.t)} students · <b class="sp">${f(k.p)} pass</b> · <b class="sf">${f(k.f)} fail</b> · <b class="sh">${f(k.h)} held</b>`:"No course held yet"}</span></summary>${body}</details>`;
   }).join("");
   $("totBody").innerHTML=`<div class="tiles"><div class="tile"><b>${f(T.t)}</b><span>Total students</span></div><div class="tile p"><b>${f(T.p)}</b><span>Pass</span></div><div class="tile f"><b>${f(T.f)}</b><span>Fail</span></div><div class="tile h"><b>${f(T.h)}</b><span>Held</span></div></div>
    <h4>Course-wise</h4><div class="scroll"><table class="ttab"><thead><tr><th>Course</th><th class="n">Batches</th><th class="n">Total</th><th class="n">Pass</th><th class="n">Fail</th><th class="n">Held</th></tr></thead><tbody>${rows}<tr class="tot"><td>Total</td><td class="n">${f(Object.keys(B).length)}</td><td class="n">${f(T.t)}</td><td class="n">${f(T.p)}</td><td class="n">${f(T.f)}</td><td class="n">${f(T.h)}</td></tr></tbody></table></div>
