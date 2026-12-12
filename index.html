@@ -316,13 +316,20 @@ body:not(.admin) .letter img{pointer-events:none}
 </section>
 
 <style>
-footer{background:var(--g);color:#fff;margin-top:20px}
-footer .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+footer{color:#fff;margin-top:24px;background-color:#2b9be0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.14' stroke-width='1.2'%3E%3Cpath d='M32 6l7.5 18.5L58 32l-18.5 7.5L32 58l-7.5-18.5L6 32l18.5-7.5z'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#45b2ea 0%,#2b98dc 55%,#1c7fc4 100%);border-top:4px solid var(--gold)}
+footer h3,footer p,footer li,.credit{text-shadow:0 1px 3px rgba(0,45,95,.4)}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px 48px;max-width:1300px}
+footer .band{padding-block:28px}
+.zones{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px}
+.zones li{display:flex;align-items:center;gap:8px;font-size:15px}
+.zones li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+.addr{font-size:15px;line-height:1.6}
 footer h3{font-size:20px;margin-bottom:8px}
 footer p{margin:0 0 8px;opacity:.9;font-size:15px}
-.credit{border-top:1px solid rgba(255,255,255,.25);padding:14px max(5vw,16px);font-size:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.credit{border-top:1px solid rgba(255,255,255,.35);background:rgba(10,60,110,.18);padding:14px max(5vw,16px);font-size:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
 .me{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
 @media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.zones{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="modal" id="upModal" role="dialog" aria-modal="true" aria-labelledby="upTitle">
  <form class="mbox" id="upForm">
@@ -381,8 +388,19 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
 <footer id="about">
   <div class="band"><div class="wrap">
     <div>
-      <h3>Academy</h3>
-      <p>Training Academy, Mall Road, Lahore</p>
+      <h3>Address</h3>
+      <p class="addr">Regional Training Academy (Central Region)<br>2nd Floor, <span style="white-space:nowrap">23-The Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore.</p>
+    </div>
+    <div>
+      <h3>Zones</h3>
+      <ul class="zones">
+        <li>Lahore Zone Western</li>
+        <li>Lahore Zone Central</li>
+        <li>Sheikhupura Zone</li>
+        <li>Narowal Zone</li>
+        <li>Gujranwala Zone</li>
+        <li>Sialkot Zone</li>
+      </ul>
     </div>
   </div></div>
   <div class="credit"><span>Created by Tahir Mahmood (Manager HRD) · RTA Central Region Lahore</span></div>
