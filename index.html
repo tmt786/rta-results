@@ -127,6 +127,7 @@ nav.drop a:hover{background:var(--g2)}
       <button type="button" class="adm" id="upMenu">Upload Excel file</button>
       <button type="button" class="adm" id="trMenu">Add trainer</button>
       <button type="button" class="adm" id="clrUp">Remove uploaded files</button>
+      <button type="button" id="totMenu">Total Results</button>
       <button type="button" id="facMenu">Faculty</button>
       <button type="button" id="dlMenu">Downloads</button>
       <button type="button" class="pub" id="inMenu">Staff sign in</button>
@@ -162,7 +163,26 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .count{margin-left:auto;color:var(--mut);font-size:14px}
 .note{font-size:13px;color:var(--mut);margin:12px 0 0}
 .adm-note,body.admin .adm-note{display:none!important}
-.avail{margin:14px 0 0;display:inline-block;background:var(--g2);color:var(--g);font-weight:700;font-size:14px;border-radius:8px;padding:6px 12px}
+.avail{margin:14px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--g);font-weight:700;font-size:14px}
+.ychip{min-height:38px;padding:0 14px;border-radius:99px;border:2px solid var(--g);background:var(--g2);color:var(--g);font-weight:700;cursor:pointer}
+.ychip:hover{background:var(--g);color:#fff}
+.ytabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ytabs button{min-height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
+.ytabs button.on{background:var(--g);border-color:var(--g);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.tile{border-radius:12px;padding:12px;text-align:center;background:var(--g2)}
+.tile b{display:block;font:700 clamp(22px,4vw,30px)/1.1 Outfit,sans-serif}
+.tile span{font-size:13px;color:var(--mut)}
+.tile.p b{color:#0b7a4b}.tile.f b{color:var(--red)}.tile.h b{color:var(--amb)}
+.ttab{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:18px}
+.ttab th{background:var(--g2);padding:8px 10px;text-align:left;font-size:13px;color:var(--mut)}
+.ttab td{padding:8px 10px;border-top:1px solid var(--line)}
+.ttab td.n,.ttab th.n{text-align:right;font-variant-numeric:tabular-nums}
+.ttab tr.tot td{font-weight:700;background:var(--g2)}
+.ttab:not(.stack) td:first-child{white-space:nowrap}
+@media(max-width:520px){.ttab:not(.stack) th,.ttab:not(.stack) td{padding:7px 5px;font-size:13px}}
+.mbox h4{font-size:16px;margin:4px 0 8px}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 :root[data-theme=dark] .avail{color:#7fd1b0}
 .sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch}
 .sgrid>.panel{display:flex;flex-direction:column;border-top:4px solid var(--gold)}
@@ -202,7 +222,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
       <span class="count" id="count"></span>
     </div>
     <div class="sfoot">
-      <p class="avail" id="avail" style="margin-top:0">Year-2025 and 2026 Data Available</p>
+      <div class="avail" id="avail" style="margin-top:0"><span>Data Available:</span> <button type="button" class="ychip" data-y="2025">Year-2025</button> <button type="button" class="ychip" data-y="2026">Year-2026</button></div>
       <p class="note"><span class="req">*</span> Course is required. Name and code help you find your result faster.</p>
       <p class="note adm-note" id="srcNote" style="margin-top:4px">Loading results…</p>
     </div>
@@ -353,6 +373,15 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
   </div>
   <div class="acts"><button class="btn" type="submit">Save results</button><button class="btn ghost" type="button" id="upCancel">Cancel</button></div>
  </form>
+</div>
+<div class="modal" id="totModal" role="dialog" aria-modal="true" aria-labelledby="totTitle">
+ <div class="mbox" style="width:min(820px,100%)">
+  <h3 id="totTitle">Total Results</h3>
+  <p class="sub">Course-wise summary of results held at the Regional Training Academy.</p>
+  <div class="ytabs" id="totTabs"></div>
+  <div id="totBody"></div>
+  <div class="acts"><button class="btn ghost" type="button" id="totClose">Close</button></div>
+ </div>
 </div>
 <div class="modal" id="facModal" role="dialog" aria-modal="true" aria-labelledby="facTitle">
  <div class="mbox" style="width:min(560px,100%)">
@@ -683,6 +712,29 @@ $("tbody").addEventListener("click",e=>{const tr=e.target.closest("tr.row");if(t
 $("form").addEventListener("submit",e=>{e.preventDefault();run()});
 $("fCourse").addEventListener("change",run);
 for(const id of["fName","fCode"])$(id).addEventListener("input",run);
+/* ===== Total Results summary ===== */
+const ALL_COURSES=["MMSC-I","MMSC-II","MMSC-III","MOSC","F.C 5-Days","F.C Online"];
+function years(){return[...new Set(DATA.map(o=>String(o.year||o.from||"").slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort()}
+function showTotals(y){
+  const ys=years();
+  $("totTabs").innerHTML=["All",...ys].map(t=>`<button type="button" data-y="${esc(t)}" class="${(y||"All")==t?"on":""}">${t=="All"?"All years":"Year-"+esc(t)}</button>`).join("");
+  const L=DATA.filter(o=>!y||y=="All"||String(o.year||o.from).slice(0,4)==y);
+  const cnt=a=>({t:a.length,p:a.filter(o=>o.result=="Pass").length,f:a.filter(o=>o.result=="Fail").length,h:a.filter(o=>o.result=="Held").length});
+  const T=cnt(L),f=n=>n?n.toLocaleString():"–";
+  const courses=[...new Set([...ALL_COURSES,...L.map(o=>o.course)])];
+  const bkey=o=>o.course+"|"+o.from+"|"+o.venue+"|"+o.trainer;
+  const rows=courses.map(c=>{const a=L.filter(o=>o.course==c),k=cnt(a);return`<tr><td>${esc(c)}</td><td class="n">${f(new Set(a.map(bkey)).size)}</td><td class="n">${f(k.t)}</td><td class="n">${f(k.p)}</td><td class="n">${f(k.f)}</td><td class="n">${f(k.h)}</td></tr>`}).join("");
+  const B={};L.forEach(o=>{const k=bkey(o);(B[k]=B[k]||{o,a:[]}).a.push(o)});
+  const bat=Object.values(B).sort((x,z)=>x.o.from<z.o.from?1:x.o.from>z.o.from?-1:0).map(b=>{const k=cnt(b.a);return`<tr><td class="nowrap">${esc(dmy(b.o.from))}</td><td class="nowrap">${esc(b.o.course)}</td><td>${esc(b.o.venue)}</td><td>${esc(b.o.trainer)}</td><td class="n">${f(k.t)}</td><td class="n">${f(k.p)}</td></tr>`}).join("");
+  $("totBody").innerHTML=`<div class="tiles"><div class="tile"><b>${f(T.t)}</b><span>Total students</span></div><div class="tile p"><b>${f(T.p)}</b><span>Pass</span></div><div class="tile f"><b>${f(T.f)}</b><span>Fail</span></div><div class="tile h"><b>${f(T.h)}</b><span>Held</span></div></div>
+   <h4>Course-wise</h4><div class="scroll"><table class="ttab"><thead><tr><th>Course</th><th class="n">Batches</th><th class="n">Total</th><th class="n">Pass</th><th class="n">Fail</th><th class="n">Held</th></tr></thead><tbody>${rows}<tr class="tot"><td>Total</td><td class="n">${f(Object.keys(B).length)}</td><td class="n">${f(T.t)}</td><td class="n">${f(T.p)}</td><td class="n">${f(T.f)}</td><td class="n">${f(T.h)}</td></tr></tbody></table></div>
+   <h4>Courses held (${f(Object.keys(B).length)})</h4><div class="scroll"><table class="ttab stack"><thead><tr><th>Date</th><th>Course</th><th>Venue</th><th>Trainer</th><th class="n">Students</th><th class="n">Pass</th></tr></thead><tbody>${bat||'<tr><td colspan="6">No courses yet.</td></tr>'}</tbody></table></div>`;
+  $("totModal").classList.add("on");
+}
+$("totMenu").onclick=()=>showTotals("All");
+$("totTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showTotals(b.dataset.y)});
+$("avail").addEventListener("click",e=>{const b=e.target.closest(".ychip");if(b)showTotals(b.dataset.y)});
+$("totClose").onclick=()=>$("totModal").classList.remove("on");
 /* ===== Faculty: add phone, email and picture (file name in the website folder) ===== */
 const FACULTY=[
  {name:"SIDDIQU E AKBAR",        title:"Principal (G.M)", phone:"0300-6899299", email:"", pic:"faculty/siddiqu.jpg", head:true},
@@ -744,8 +796,7 @@ function note(){
 function combine(){
   const base=BASE;
   DATA=clean([...UP.map(o=>({...o})),...base.map(o=>({...o}))]);
-  {const ys=[...new Set(DATA.map(o=>String(o.year||o.from||"").slice(0,4)).filter(y=>/^\d{4}$/.test(y)))].sort();
-   if(ys.length)$("avail").textContent="Year-"+(ys.length>1?ys.slice(0,-1).join(", ")+" and "+ys[ys.length-1]:ys[0])+" Data Available";}
+  {const ys=years();if(ys.length)$("avail").innerHTML='<span>Data Available:</span> '+ys.map(y=>`<button type="button" class="ychip" data-y="${esc(y)}">Year-${esc(y)}</button>`).join(" ");}
   setup();note();checkHash();
 }
 /* Result files kept beside the page (one array per record: name, code, desig, zone, area, course, date, result, venue, trainer, marks) */
