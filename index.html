@@ -36,7 +36,7 @@ header{color:#fff;position:relative;background-color:#2b9be0;background-image:ur
 .logo{width:64px;height:64px;flex:none;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font:700 18px Outfit,sans-serif;box-shadow:0 0 0 3px var(--gold)}
 .brand{flex:1 1 220px}
 header h1,header h2,header p,.tr,.ref{text-shadow:0 1px 3px rgba(0,45,95,.4)}
-.brand h1{font-size:clamp(18px,2.6vw,26px);letter-spacing:.01em}
+.brand h1{font-size:clamp(22px,3vw,34px);letter-spacing:.01em;text-shadow:0 2px 4px rgba(0,35,80,.55),0 0 1px rgba(0,35,80,.4)}
 .brand p{margin:2px 0 0;opacity:.85;font-size:14px}
 .menu-btn{width:40px;height:40px;border:0;border-radius:10px;background:rgba(10,70,130,.22);color:#fff;cursor:pointer;display:grid;place-items:center}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:#fff;position:relative;content:""}
@@ -574,7 +574,7 @@ try{if(window.claude&&typeof window.claude.use=="function")window.claude.use("do
 function loadLib(src,test){return test()?Promise.resolve():new Promise((ok,bad)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)})}
 const QR_LIB="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
 /* ===== Letter settings ===== */
-const COURSE_TITLE={"F.C 5-Days":"FOUNDATION COURSE (5-DAYS)","F.C Online":"FOUNDATION COURSE (ONLINE)","MOSC":"M.O.S.C COURSE","MMSC-I":"MMSC-I COURSE","MMSC-II":"MMSC-II COURSE","MMSC-III":"MMSC-III COURSE"};
+const COURSE_TITLE={"F.C 5-Days":"FOUNDATION COURSE (5-DAYS)","F.C Online":"FOUNDATION COURSE (ONLINE)","MOSC":"MANAGEMENT ORIENTATION STUDY COURSE (M.O.S.C)","MMSC-I":"MMSC-I COURSE","MMSC-II":"MMSC-II COURSE","MMSC-III":"MMSC-III COURSE"};
 const TRAINER_TITLE={"Tahir Mahmood":"Manager HRD","Abdul Basit":"Manager HRD","Syed Jaffar Raza Naqvi":"","Ch. Sarfraz Ahmed":"DGM","Muhammad Akbar Mughal":"DGM","Siddiqu e Akbar":"G.M","Razi Sb":""};
 const LETTERHEAD="letterhead.jpg";
 /* WhatsApp number that receives print-approval requests (international format, no + or spaces) */
@@ -754,11 +754,15 @@ $("facMenu").onclick=()=>{
 $("facClose").onclick=()=>$("facModal").classList.remove("on");
 /* ===== Downloads: put each file in the website folder and write its file name ===== */
 const DOWNLOADS=[
- {name:"Registration Form", file:""}
+ {name:"F.C Training Registration Form",   file:"downloads/FC-Training-Registration-Form.pdf",   save:"F.C Training Registration Form.pdf"},
+ {name:"M.O.S.C Training Registration Form", file:"downloads/MOSC-Training-Registration-Form.pdf", save:"MOSC Training Registration Form.pdf"}
 ];
 $("dlMenu").onclick=()=>{
-  $("dlList").innerHTML=DOWNLOADS.map(d=>`<li><span>${esc(d.name)}</span>${d.file?`<a class="dl" href="${encodeURI(d.file)}" download>Download</a>`:'<span class="soon">Coming soon</span>'}</li>`).join("");
+  $("dlList").innerHTML=DOWNLOADS.map(d=>`<li><span>${esc(d.name)}</span>${d.file?`<a class="dl" href="${encodeURI(d.file)}" download="${esc(d.save||"")}" data-f="${esc(d.file)}" data-s="${esc(d.save||"")}">Download PDF</a>`:'<span class="soon">Coming soon</span>'}</li>`).join("");
   $("dlModal").classList.add("on")};
+$("dlList").addEventListener("click",async e=>{const a=e.target.closest("a.dl");if(!a||!DL)return;e.preventDefault();
+  try{const b=await fetch(a.dataset.f).then(r=>{if(!r.ok)throw 0;return r.blob()});await DL.save({filename:a.dataset.s||"form.pdf",data:b});toast("Form saved")}
+  catch(err){toast(err&&err.code=="declined"?"Download cancelled":"Could not download the form here. It works on the published website.")}});
 $("dlClose").onclick=()=>$("dlModal").classList.remove("on");
 /* ===== Upcoming courses: edit this list for new courses ===== */
 const UPCOMING=[
