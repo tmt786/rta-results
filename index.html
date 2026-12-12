@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RTA Results</title>
+<meta name="claude:search" content="A results portal for a regional training academy. Visitors search course results by course, designation, name, code, date, trainer, zone or area, then open a congratulations card they can print or download as PDF; an admin signs in to upload result sheets. Green and white corporate look with a certificate-style result card, like an exam results website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, proud, clear — an official results office
+   IDEA: a printed course-completion certificate pinned beside a results register
+   PICTURE: the certificate card with a seal, filled live by the selected record
+   COLOUR and TYPE: academy green field, white paper, ink, gold seal; Outfit + Inter, script for the name
+   LAYOUT: green header band with search panel, register table, certificate below */
+:root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0b1512);--paper:light-dark(#ffffff,#13211c);--ink:light-dark(#10231c,#e8f1ec);--mut:light-dark(#4d6359,#9db3a8);--line:light-dark(#d6e2dc,#25382f);--g:#0e6b4f;--g2:light-dark(#e3f1ea,#163028);--gold:#c99a2e;--red:#c8432f;--amb:#b7791f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0!important;padding-inline-start:7.5em!important;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mut);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+header{background:var(--g);color:#fff}
+.top{display:flex;align-items:center;gap:16px;padding:14px max(5vw,16px);position:relative}
+.logo{width:58px;height:58px;flex:none;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font:700 18px Outfit,sans-serif;box-shadow:0 0 0 3px var(--gold)}
+.brand{flex:1}
+.brand h1{font-size:clamp(18px,2.6vw,26px);letter-spacing:.01em}
+.brand p{margin:2px 0 0;opacity:.85;font-size:14px}
+.menu-btn{width:48px;height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:#fff;position:relative;content:""}
+.menu-btn span::before{position:absolute;top:-7px}.menu-btn span::after{position:absolute;top:7px}
+.tools{display:flex;gap:8px;align-items:center}
+.icon-btn{height:48px;min-width:48px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px}
+.icon-btn:hover,.menu-btn:hover{background:rgba(255,255,255,.22)}
+.icon-btn svg{width:22px;height:22px;flex:none}
+.adm{display:none!important}body.admin .adm{display:block!important}
+body.admin #authBtn{background:var(--gold);color:#10231c}
+.admin-bar{display:none;background:var(--gold);color:#10231c;text-align:center;font-size:14px;font-weight:600;padding:6px 12px}
+body.admin .admin-bar{display:block}
+.err{color:var(--red);font-size:14px;min-height:20px;margin:8px 0 0}
+.icon-btn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.icon-btn .t{display:none}.icon-btn{padding:0}.logo{width:46px;height:46px;font-size:15px}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-size:15px;z-index:50;max-width:90vw;box-shadow:0 10px 30px rgba(0,0,0,.25);display:none}
+.toast.on{display:block}
+nav.drop button{display:block;width:100%;text-align:left;padding:12px 14px;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}
+nav.drop button:hover{background:var(--g2)}
+.modal{position:fixed;inset:0;background:rgba(5,20,15,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+.modal.on{display:flex}
+.mbox{background:var(--paper);color:var(--ink);border-radius:16px;width:min(560px,100%);max-height:92vh;overflow:auto;padding:22px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.mbox h3{font-size:22px;margin-bottom:4px}
+.mbox .sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+.mgrid .full{grid-column:1/-1}
+@media(max-width:480px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.chip{background:var(--g2);border-radius:99px;padding:4px 12px;font-size:14px}
+.tlist{list-style:none;padding:0;margin:0 0 14px}
+.tlist li{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.x{border:0;background:none;color:var(--red);cursor:pointer;min-height:36px;padding:0 8px;font-weight:600}
+.row2{display:flex;gap:8px}.row2 input{flex:1}
+nav.drop{display:none;position:absolute;right:max(5vw,16px);top:calc(100% - 6px);background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:6px;z-index:20;min-width:200px}
+nav.drop.open{display:block}
+nav.drop a{display:block;padding:12px 14px;border-radius:8px;color:inherit;text-decoration:none}
+nav.drop a:hover{background:var(--g2)}
+.hero{padding:6px max(5vw,16px) 28px}
+.hero h2{font-size:clamp(34px,6vw,52px);letter-spacing:.06em}
+.hero h2::after{content:"";display:block;width:120px;height:3px;background:var(--gold);margin-top:10px}
+.hero p{margin:10px 0 0;opacity:.9;max-width:60ch}
+</style>
+<header>
+  <div class="admin-bar">Admin mode: you can upload results and manage trainers from the menu</div>
+  <div class="top">
+    <div class="logo" aria-hidden="true">RTA</div>
+    <div class="brand">
+      <h1>Regional Training Academy</h1>
+      <p>Central Region · Lahore</p>
+    </div>
+    <div class="tools">
+      <button class="icon-btn" id="authBtn" type="button" title="Admin sign in" aria-label="Admin sign in">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="t" id="authTxt">Sign in</span>
+      </button>
+      <button class="icon-btn" id="refBtn" type="button" title="Refresh results" aria-label="Refresh results">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
+      </button>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+    <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
+    <nav class="drop" id="drop">
+      <button type="button" class="adm" id="upMenu">Upload Excel file</button>
+      <button type="button" class="adm" id="trMenu">Add trainer</button>
+      <button type="button" class="adm" id="clrUp">Remove uploaded files</button>
+      <a href="#search">Search results</a>
+      <a href="#result">Result card</a>
+      <a href="#about">About this site</a>
+    </nav>
+  </div>
+  <div class="hero">
+    <h2>RESULTS</h2>
+    <p>Find a course result by any detail below. Click a name to see the result card.</p>
+  </div>
+</header>
+
+<style>
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);margin-top:-14px;position:relative;box-shadow:0 10px 30px rgba(14,107,79,.08)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
+label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--mut)}
+.f input,.f select{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.btn{height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--g);border:1px solid var(--g)}
+:root[data-theme=dark] .btn.ghost{color:#7fd1b0;border-color:#7fd1b0}
+.count{margin-left:auto;color:var(--mut);font-size:14px}
+.note{font-size:13px;color:var(--mut);margin:12px 0 0}
+</style>
+<section class="band" id="search" style="padding-top:0">
+ <div class="wrap">
+  <form class="panel" id="form">
+    <div class="grid">
+      <label class="f">By course<select id="fCourse"><option value="">All courses</option></select></label>
+      <label class="f">By designation<select id="fDesig"><option value="">All designations</option></select></label>
+      <label class="f">By name<input id="fName" type="search" placeholder="Type a name" autocomplete="off"></label>
+      <label class="f">By code<input id="fCode" type="search" placeholder="e.g. 10452" autocomplete="off"></label>
+      <label class="f">By date<input id="fDate" type="date"></label>
+      <label class="f">By trainer<select id="fTrainer"><option value="">All trainers</option></select></label>
+      <label class="f">By zone<select id="fZone"><option value="">All zones</option></select></label>
+      <label class="f">By area<input id="fArea" type="search" placeholder="Area code" autocomplete="off"></label>
+      <label class="f">By year<select id="fYear"><option value="">All years</option></select></label>
+    </div>
+    <div class="acts">
+      <button class="btn" type="submit">Search</button>
+      <button class="btn ghost" type="button" id="clear">Clear</button>
+      <span class="count" id="count"></span>
+    </div>
+    <p class="note" id="srcNote">Loading results…</p>
+  </form>
+ </div>
+</section>
+
+<style>
+.reg{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{background:var(--g2);text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:12px 14px}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
+tr.row{cursor:pointer}
+tr.row:hover td{background:var(--g2)}
+.nm{background:none;border:0;padding:0;color:var(--g);font-weight:600;cursor:pointer;text-align:left;min-height:28px}
+:root[data-theme=dark] .nm{color:#7fd1b0}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
+.Pass{background:#d8f1e4;color:#0b5a3f}.Fail{background:#fbe0db;color:#9c2f1f}.Held{background:#fbefd4;color:#83560f}
+.pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.pg{min-height:44px;min-width:80px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
+.pg:hover{border-color:var(--g)}
+.pg.on{background:var(--g);border-color:var(--g);color:#fff}
+.empty{padding:36px;text-align:center;color:var(--mut)}
+.nowrap{white-space:nowrap}
+</style>
+<section class="band" style="padding-top:0">
+ <div class="wrap">
+  <h3 style="font-size:22px;margin-bottom:12px">Results</h3>
+  <div class="reg scroll">
+    <table class="stack">
+      <thead><tr><th>Name</th><th>Code</th><th>Designation</th><th>Zone</th><th>Course</th><th>Date</th><th>Result</th></tr></thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+  <nav class="pager" id="pager" aria-label="Result pages"></nav>
+ </div>
+</section>
+
+<style>
+.cert{position:relative;background:var(--paper);border-radius:20px;padding:clamp(22px,5vw,54px);border:2px solid var(--gold);box-shadow:0 0 0 8px var(--paper),0 0 0 10px var(--g),0 24px 50px rgba(0,0,0,.12);max-width:900px;margin:12px auto 0}
+.cert .who{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}
+.kv{border-bottom:1px dashed var(--line);padding:6px 0}
+.kv b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.kv span{font-size:17px;font-weight:500}
+.congo{text-align:center;margin:30px 0 8px}
+.congo h3{font-size:clamp(30px,5vw,46px);color:var(--g);letter-spacing:.04em}
+:root[data-theme=dark] .congo h3{color:#7fd1b0}
+.congo h3.Fail,.congo h3.Held,.congo h3.Pass{background:none;padding:0}.congo h3.Fail{color:var(--red)}.congo h3.Held{color:var(--amb)}
+.congo .name{font:italic 600 clamp(30px,5vw,44px)/1.2 "Playfair Display",Georgia,serif;margin:12px 0 0;color:var(--ink)}
+.congo .line{width:min(420px,80%);height:2px;background:var(--gold);margin:4px auto 10px}
+.congo p{margin:0;font-size:18px;color:var(--mut)}
+.congo p strong{color:var(--ink);font-weight:600}
+.seal{position:absolute;right:clamp(14px,4vw,40px);bottom:clamp(70px,9vw,90px);width:86px;height:86px}
+.chead{display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--g);padding-bottom:12px;margin-bottom:16px}
+.chead .logo{width:46px;height:46px;font-size:14px;background:var(--g);color:#fff}
+.chead b{display:block;font:600 18px Outfit,sans-serif}.chead small{color:var(--mut)}
+@media print{
+ @page{size:A4 portrait;margin:12mm}
+ :root{color-scheme:light}
+ body{background:#fff}
+ body>*:not(#result){display:none!important}
+ #result{padding:0}#result>.wrap>h3,.foot-act{display:none!important}
+ .cert{box-shadow:none;margin:0;max-width:none;border:3px double #c99a2e}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+.empty-c{text-align:center;color:var(--mut);padding:30px}
+.verify{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.qr{width:112px;height:112px;flex:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center}
+.qr img{width:104px;height:104px;image-rendering:pixelated}
+.vtext{flex:1;display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--mut)}
+.vtext b{color:var(--ink);font-size:15px}.cno{font-weight:600;color:var(--ink);letter-spacing:.02em;margin-top:4px;overflow-wrap:anywhere}
+.verify .seal{position:static;width:86px;height:86px;flex:none}
+.vbanner{display:flex;align-items:center;gap:10px;border-radius:10px;padding:12px 14px;margin-bottom:16px;font-size:15px}
+.vbanner.ok{background:#d8f1e4;color:#0b5a3f}.vbanner.bad{background:#fbe0db;color:#9c2f1f}
+.nocard{text-align:center;color:var(--mut);margin:22px 0 4px}
+:root[data-pdf] .cert{background:#fff;color:#10231c}
+@media(max-width:480px){.verify{flex-wrap:wrap}.verify .seal{width:64px;height:64px}}
+.foot-act{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+@media(max-width:560px){.cert .who{grid-template-columns:minmax(0,1fr)}.seal{width:60px;height:60px}}
+</style>
+<section class="band" id="result" style="padding-top:8px">
+ <div class="wrap">
+  <h3 style="font-size:22px;margin-bottom:12px">Result card</h3>
+  <div class="cert" id="cert"><div class="empty-c">Search above and click a name to see the result here.</div></div>
+ </div>
+</section>
+
+<style>
+footer{background:var(--g);color:#fff;margin-top:20px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
+footer h3{font-size:20px;margin-bottom:8px}
+footer p{margin:0 0 8px;opacity:.9;font-size:15px}
+.credit{border-top:1px solid rgba(255,255,255,.25);padding:14px max(5vw,16px);font-size:14px;text-align:center}
+@media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<div class="modal" id="upModal" role="dialog" aria-modal="true" aria-labelledby="upTitle">
+ <form class="mbox" id="upForm">
+  <h3 id="upTitle">Check course details</h3>
+  <p class="sub" id="upFile"></p>
+  <div class="chips" id="upChips"></div>
+  <div class="mgrid">
+   <label class="f">Course<select id="mCourse" required></select></label>
+   <label class="f">Venue<input id="mVenue" type="text"></label>
+   <label class="f">From<input id="mFrom" type="date" required></label>
+   <label class="f">To<input id="mTo" type="date" required></label>
+   <label class="f full">Course trainer<select id="mTrainer" required></select></label>
+   <label class="f full" id="mNewWrap" hidden>New trainer name<input id="mNew" type="text" placeholder="Type the trainer's name"></label>
+  </div>
+  <div class="acts"><button class="btn" type="submit">Save results</button><button class="btn ghost" type="button" id="upCancel">Cancel</button></div>
+ </form>
+</div>
+<div class="modal" id="inModal" role="dialog" aria-modal="true" aria-labelledby="inTitle">
+ <form class="mbox" id="inForm" style="width:min(420px,100%)">
+  <h3 id="inTitle">Admin sign in</h3>
+  <p class="sub">Only the admin can upload results and manage trainers. Everyone else can search, view, print and download results.</p>
+  <div class="mgrid" style="grid-template-columns:minmax(0,1fr)">
+   <label class="f">Username<input id="inUser" type="text" autocomplete="username" required></label>
+   <label class="f">Password<input id="inPass" type="password" autocomplete="current-password" required></label>
+  </div>
+  <p class="err" id="inErr" role="alert"></p>
+  <div class="acts"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="inCancel">Cancel</button></div>
+ </form>
+</div>
+<div class="modal" id="trModal" role="dialog" aria-modal="true" aria-labelledby="trTitle">
+ <form class="mbox" id="trForm">
+  <h3 id="trTitle">Trainers</h3>
+  <p class="sub">These names appear in the trainer list when you upload a result file.</p>
+  <ul class="tlist" id="trList"></ul>
+  <label class="f">Add trainer<span class="row2"><input id="trNew" type="text" placeholder="Trainer name"><button class="btn" type="submit">Add</button></span></label>
+  <div class="acts"><button class="btn ghost" type="button" id="trClose">Done</button></div>
+ </form>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer id="about">
+  <div class="band"><div class="wrap">
+    <div>
+      <h3>About this site</h3>
+      <p>Official course results of the Regional Training Academy, Central Region, Lahore. Courses: MMSC-I, MMSC-II, MMSC-III, MOSC, F.C 5-Days and F.C Online.</p>
+      <p>If your result is missing or wrong, please contact the Academy.</p>
+    </div>
+    <div>
+      <h3>Academy</h3>
+      <p>Training Academy, Mall Road, Lahore</p>
+    </div>
+  </div></div>
+  <div class="credit">Created by Tahir Mahmood (Manager HRD) · RTA Central Region Lahore</div>
+</footer>
+
+<script>
+{
+/* ===== SETTINGS: paste your published Google Sheet CSV link between the quotes ===== */
+const SHEET_CSV_URL = "";
+const COURSES = ["MMSC-I","MMSC-II","MMSC-III","MOSC","F.C 5-Days","F.C Online"];
+
+/* Built-in results: F.C 5-Days, 9-13 Feb 2026 (from F.C_RESULT_09-02-2026.xlsx, CNIC left out) */
+const SAMPLE = [
+ {"year": "2026", "name": "Muhammad Ahsan", "code": "3287687", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "68"},
+ {"year": "2026", "name": "M, Arif khan", "code": "3288189", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
+ {"year": "2026", "name": "Muhammad Naeem Butt", "code": "3534646", "desig": "Sales Representative", "zone": "LZC", "area": "9035", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Syed Noor Hassan", "code": "3288169", "desig": "Sales Representative", "zone": "LZW", "area": "9680", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
+ {"year": "2026", "name": "Zaman Ali", "code": "3288126", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "M. Wasil Mughal", "code": "3284574", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
+ {"year": "2026", "name": "Rukhsana Bano", "code": "3284536", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Muzamil", "code": "3285790", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
+ {"year": "2026", "name": "Muhammad Sohail", "code": "929002", "desig": "Sales Manager", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "73"},
+ {"year": "2026", "name": "Rana Tanveer Ahmad Zia", "code": "3534155", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Shaffaq Noor", "code": "3534063", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "74"},
+ {"year": "2026", "name": "Shagufta Kanwal", "code": "928583", "desig": "Sales Manager", "zone": "LZC", "area": "9075", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Rida Nazeer", "code": "3532920", "desig": "Sales Representative", "zone": "LZC", "area": "1099", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
+ {"year": "2026", "name": "Amna Shabbir", "code": "3288051", "desig": "Sales Representative", "zone": "LZC", "area": "9021", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "70"},
+ {"year": "2026", "name": "Shadab jabeen", "code": "3288255", "desig": "Sales Representative", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Anoshey Malik", "code": "3269451", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
+ {"year": "2026", "name": "Fariha babar", "code": "3533965", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Muhammad Atif Shahzad", "code": "3531058", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "70"},
+ {"year": "2026", "name": "Tahira Shaheen", "code": "3533730", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "74"},
+ {"year": "2026", "name": "Isaac Khushi sunder", "code": "3534272", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
+ {"year": "2026", "name": "Maria", "code": "3269912", "desig": "Sales Representative", "zone": "LZC", "area": "9019", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
+ {"year": "2026", "name": "Kashaf Noor", "code": "3535402", "desig": "Sales Representative", "zone": "LZC", "area": "9019", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
+ {"year": "2026", "name": "Sumaira Aslam", "code": "3286074", "desig": "Sales Representative", "zone": "LZW", "area": "2912", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Ayesha Shafiq", "code": "3284524", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
+ {"year": "2026", "name": "Sonia Sohail", "code": "3533047", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Mehak shahzad", "code": "3533048", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "66"},
+ {"year": "2026", "name": "Asma Parveen", "code": "3533027", "desig": "Sales Representative", "zone": "LZC", "area": "9038", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Muhammad Daniyal", "code": "3534211", "desig": "Sales Representative", "zone": "LZC", "area": "9038", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
+ {"year": "2026", "name": "Shahbaz Siddiq", "code": "3287893", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "68"},
+ {"year": "2026", "name": "Muhammad Ashraf", "code": "3287768", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Zulqarnain", "code": "3287829", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "81"},
+ {"year": "2026", "name": "Waris Rehmat", "code": "5619179", "desig": "Sales Representative", "zone": "LZC", "area": "9046", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "85"},
+ {"year": "2026", "name": "Erwan Baber", "code": "3531513", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "66"},
+ {"year": "2026", "name": "Iftikhar Ali shakir", "code": "3534126", "desig": "Sales Representative", "zone": "LZC", "area": "9021", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "81"},
+ {"year": "2026", "name": "Shahzad Masih", "code": "3283794", "desig": "Sales Representative", "zone": "LZW", "area": "2009", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Muhammad Naveed", "code": "3534291", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "83"},
+ {"year": "2026", "name": "Sohail Abdul Khaliq", "code": "3534812", "desig": "Sales Representative", "zone": "LZC", "area": "1099", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "62"},
+ {"year": "2026", "name": "Sara Jamal", "code": "3267713", "desig": "Sales Representative", "zone": "LZC", "area": "9059", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "73"},
+ {"year": "2026", "name": "Muhammad Afzal", "code": "3534509", "desig": "Sales Representative", "zone": "LZW", "area": "9015", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "64"},
+ {"year": "2026", "name": "Imran Raza", "code": "3285011", "desig": "Sales Representative", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "59"},
+ {"year": "2026", "name": "Fatima Aslam", "code": "3267897", "desig": "Sales Representative", "zone": "LZC", "area": "4957", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "60"},
+ {"year": "2026", "name": "Zobia Abbas", "code": "3276500", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "61"},
+ {"year": "2026", "name": "Humaira Saeed", "code": "3284846", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "67"}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+const MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function toISO(v){
+  v=String(v||"").trim(); if(!v) return "";
+  let m=v.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/); if(m) return m[1]+"-"+m[2].padStart(2,"0")+"-"+m[3].padStart(2,"0");
+  m=v.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})$/); if(m){let y=m[3].length==2?"20"+m[3]:m[3];return y+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");}
+  m=v.match(/^(\d{1,2})[\s\-]([A-Za-z]{3})[A-Za-z]*[\s\-,]+(\d{2,4})$/); if(m&&MON[m[2].toLowerCase()]){let y=m[3].length==2?"20"+m[3]:m[3];return y+"-"+String(MON[m[2].toLowerCase()]).padStart(2,"0")+"-"+m[1].padStart(2,"0");}
+  return v;
+}
+function show(iso){const m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})$/);if(!m)return iso||"";const n=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return +m[3]+" "+n[+m[2]-1]+" "+m[1];}
+function resultWord(r){r=norm(r);if(r.startsWith("pass"))return"Pass";if(r.startsWith("fail"))return"Fail";if(r.startsWith("held")||r.startsWith("hold"))return"Held";return r?r[0].toUpperCase()+r.slice(1):"";}
+
+function parseCSV(t){
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<t.length;i++){const c=t[i];
+    if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==","){row.push(f);f=""}
+    else if(c=="\n"||c=="\r"){if(c=="\r"&&t[i+1]=="\n")i++;row.push(f);rows.push(row);row=[];f=""}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+/* Column names in your sheet are matched flexibly */
+const MAP={name:["studentname","name"],code:["studentcode","code"],desig:["studentdesignation","designation"],zone:["zone"],area:["areacode","area"],course:["course","coursename"],from:["coursedate","fromdate","from","startdate","date"],to:["courseenddate","todate","to","enddate"],result:["result"],venue:["venue"],trainer:["trainername","trainer","coursetrainer"],year:["year"]};
+function fromSheet(rows){
+  const h=rows[0].map(norm);const idx={};
+  for(const k in MAP){idx[k]=h.findIndex(x=>MAP[k].includes(x))}
+  return rows.slice(1).map(r=>{const o={};for(const k in MAP)o[k]=idx[k]>=0?(r[idx[k]]||"").trim():"";return o}).filter(o=>o.name||o.code);
+}
+
+let DATA=[];
+function clean(list){return list.map(o=>{o.from=toISO(o.from);o.to=toISO(o.to)||o.from;o.result=resultWord(o.result);if(!o.year&&o.from)o.year=o.from.slice(0,4);return o})}
+function fillSelect(el,vals){const cur=el.value;el.length=1;for(const v of vals){const o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o)}el.value=cur}
+function uniq(k){return[...new Set(DATA.map(o=>o[k]).filter(Boolean))].sort()}
+function setup(){
+  fillSelect($("fCourse"),[...new Set([...COURSES,...uniq("course")])]);
+  fillSelect($("fDesig"),uniq("desig"));fillSelect($("fTrainer"),uniq("trainer"));
+  fillSelect($("fZone"),uniq("zone"));fillSelect($("fYear"),uniq("year").reverse());
+  run();
+}
+function run(){
+  const c=norm($("fCourse").value),d=$("fDesig").value,n=$("fName").value.trim().toLowerCase(),
+        k=$("fCode").value.trim().toLowerCase(),dt=$("fDate").value,t=$("fTrainer").value,
+        z=$("fZone").value,a=$("fArea").value.trim().toLowerCase(),y=$("fYear").value;
+  const out=DATA.filter(o=>(!c||norm(o.course)==c)&&(!d||o.desig==d)&&(!n||o.name.toLowerCase().includes(n))
+    &&(!k||String(o.code).toLowerCase().includes(k))&&(!dt||(o.from<=dt&&dt<=o.to))&&(!t||o.trainer==t)
+    &&(!z||o.zone==z)&&(!a||o.area.toLowerCase().includes(a))&&(!y||o.year==y));
+  LAST=out;PAGE=0;draw();
+  if(out.length==1)card(out[0],false);
+}
+const PER=25;let LAST=[],PAGE=0;
+function draw(){
+  const out=LAST,n=out.length,pages=Math.ceil(n/PER);if(PAGE>=pages)PAGE=Math.max(0,pages-1);
+  const a=PAGE*PER,list=out.slice(a,a+PER);
+  $("count").textContent=n?("Showing "+(a+1)+"–"+(a+list.length)+" of "+n+" records"):"0 of "+DATA.length+" records";
+  $("pager").innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" class="pg${i==PAGE?" on":""}" data-p="${i}" aria-current="${i==PAGE?"page":"false"}">${i*PER+1}–${Math.min((i+1)*PER,n)}</button>`).join(""):"";
+  $("tbody").innerHTML=n?list.map(o=>`<tr class="row" data-i="${DATA.indexOf(o)}"><td><button class="nm" type="button">${esc(o.name)}</button></td><td class="nowrap">${esc(o.code)}</td><td>${esc(o.desig)}</td><td>${esc(o.zone)}</td><td class="nowrap">${esc(o.course)}</td><td class="nowrap">${esc(show(o.from))}</td><td><span class="pill ${esc(o.result)}">${esc(o.result)}</span></td></tr>`).join("")
+    :`<tr><td colspan="7" class="empty">No result found. Try fewer search details.</td></tr>`;
+}
+$("pager").addEventListener("click",e=>{const b=e.target.closest(".pg");if(!b)return;PAGE=+b.dataset.p;draw();
+  document.querySelector(".reg").scrollIntoView({behavior:"smooth",block:"start"})});
+const SEAL=`<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><g fill="#c99a2e">${Array.from({length:24},(_,i)=>`<circle cx="${50+44*Math.cos(i*Math.PI/12)}" cy="${50+44*Math.sin(i*Math.PI/12)}" r="7"/>`).join("")}<circle cx="50" cy="50" r="43"/></g><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="2"/><text x="50" y="47" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="17" fill="#fff">RTA</text><text x="50" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#fff">LAHORE</text></svg>`;
+let CUR=null;
+/* ===== Website address used inside the QR code. After putting the site on Vercel, write its address here, e.g. "https://rta-results.vercel.app/" ===== */
+const SITE_URL="";
+const PREVIEW_URL="https://claude.ai/artifact/RgYb7VMTdYoQJW19p6z2gf";
+const siteURL=()=>SITE_URL||(/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname)?location.origin+location.pathname:PREVIEW_URL);
+const ckey=c=>norm(c);
+const ymd=d=>String(d||"").replace(/-/g,"");
+const certNo=o=>("RTA-"+ckey(o.course)+"-"+ymd(o.from)+"-"+o.code).toUpperCase();
+const vHash=o=>"v-"+norm(o.code)+"-"+ckey(o.course)+"-"+ymd(o.from);
+let DL=null;
+try{if(window.claude&&typeof window.claude.use=="function")window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
+function loadLib(src,test){return test()?Promise.resolve():new Promise((ok,bad)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)})}
+const QR_LIB="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+async function drawQR(o){
+  const img=$("qrImg");if(!img)return;
+  try{await loadLib(QR_LIB,()=>window.qrcode);
+    const q=qrcode(0,"M");q.addData(siteURL()+"#"+vHash(o));q.make();
+    if(CUR===o&&$("qrImg"))$("qrImg").src=q.createDataURL(4,2);
+  }catch(e){const b=$("qrBox");if(b)b.textContent="QR code could not load"}
+}
+async function downloadPDF(){
+  if(!CUR)return;toast("Making PDF…");
+  let pdf,fname="Result "+String(CUR.name).replace(/[^A-Za-z0-9 ]/g,"").trim()+" "+CUR.code+".pdf";
+  try{
+    await loadLib("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",()=>window.html2canvas);
+    await loadLib("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",()=>window.jspdf);
+    const el=$("cert"),hide=el.querySelectorAll(".foot-act,.vbanner");hide.forEach(x=>x.style.display="none");
+    document.documentElement.setAttribute("data-pdf","1");
+    const cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true});
+    document.documentElement.removeAttribute("data-pdf");hide.forEach(x=>x.style.display="");
+    pdf=new jspdf.jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+    let w=190,h=cv.height*w/cv.width;if(h>277){h=277;w=cv.width*h/cv.height}
+    pdf.addImage(cv.toDataURL("image/jpeg",0.95),"JPEG",(210-w)/2,10,w,h);
+  }catch(e){toast("Could not make the PDF. Please try again.");return}
+  if(DL){
+    try{await DL.save({filename:fname,data:pdf.output("blob")});toast("PDF saved");}
+    catch(e){toast(e&&e.code=="declined"?"Download cancelled":"Download is not available here. It works on the published website.")}
+    return;
+  }
+  try{pdf.save(fname);toast("PDF downloaded")}catch(e){toast("Download is not available here. It works on the published website.")}
+}
+function card(o,scroll,verified){
+  CUR=o;const r=o.result;
+  const top=`<div class="chead"><div class="logo" aria-hidden="true">RTA</div><div><b>Regional Training Academy</b><small>Central Region, Lahore · Course result</small></div></div>`;
+  const vb=verified?`<div class="vbanner ok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Verified.</b> This result is in the official RTA records.</span></div>`:"";
+  if(r!="Pass"){
+    CUR=null;
+    $("cert").innerHTML=`${vb}${top}
+     <div class="who">
+       <div class="kv"><b>Name</b><span>${esc(o.name)}</span></div>
+       <div class="kv"><b>Code</b><span>${esc(o.code)}</span></div>
+       <div class="kv"><b>Course</b><span>${esc(o.course)}</span></div>
+       <div class="kv"><b>Result</b><span><span class="pill ${esc(r)}">${esc(r)}</span></span></div>
+     </div>
+     <p class="nocard">A result card is issued only to students who have successfully completed the course.</p>
+     <div class="foot-act"><button class="btn ghost" type="button" id="back">Back to search</button></div>`;
+    $("back").onclick=()=>$("search").scrollIntoView({behavior:"smooth"});
+    if(scroll)$("result").scrollIntoView({behavior:"smooth"});return;
+  }
+  $("cert").innerHTML=`${vb}${top}
+   <div class="who">
+     <div class="kv"><b>Name</b><span>${esc(o.name)}</span></div>
+     <div class="kv"><b>Code</b><span>${esc(o.code)}</span></div>
+     <div class="kv"><b>Designation</b><span>${esc(o.desig)}</span></div>
+     <div class="kv"><b>Zone</b><span>${esc(o.zone)}${o.area?" · "+esc(o.area):""}</span></div>
+   </div>
+   <div class="congo"><h3 class="Pass">CONGRATULATIONS</h3><div class="name">${esc(o.name)}</div><div class="line"></div><p>has <strong>Successfully Completed</strong> the <strong>${esc(o.course)}</strong> course</p></div>
+   <div class="who">
+     <div class="kv"><b>Course</b><span>${esc(o.course)}</span></div>
+     <div class="kv"><b>Period</b><span class="nowrap">From ${esc(show(o.from))}</span> <span class="nowrap">to ${esc(show(o.to))}</span></div>
+     <div class="kv"><b>Venue</b><span>${esc(o.venue)}</span></div>
+     <div class="kv"><b>Course trainer</b><span>${esc(o.trainer)}</span></div>
+     ${o.marks?`<div class="kv"><b>Total marks</b><span>${esc(o.marks)}</span></div>`:""}
+   </div>
+   <div class="verify">
+     <div class="qr" id="qrBox"><img id="qrImg" alt="QR code to verify this result" width="104" height="104"></div>
+     <div class="vtext"><b>Scan to verify</b><span>Scan this QR code to check this result on the official RTA Results website.</span><span class="cno">Certificate No. ${esc(certNo(o))}</span></div>
+     ${SEAL}
+   </div>
+   <div class="foot-act"><button class="btn" type="button" id="prBtn">Print</button><button class="btn" type="button" id="dlBtn">Download PDF</button><button class="btn ghost" type="button" id="back">Back to search</button></div>`;
+  $("back").onclick=()=>$("search").scrollIntoView({behavior:"smooth"});
+  $("prBtn").onclick=()=>{try{window.print()}catch(e){toast("Printing is not available here. It works on the published website.")}};
+  $("dlBtn").onclick=downloadPDF;
+  drawQR(o);
+  if(scroll)$("result").scrollIntoView({behavior:"smooth"});
+}
+/* Opening a QR link: #v-<code>-<course>-<date> */
+function checkHash(){
+  const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith("v-"))return;
+  const o=DATA.find(x=>vHash(x)==h);
+  if(o)card(o,true,true);
+  else{CUR=null;$("cert").innerHTML=`<div class="vbanner bad"><span><b>Not found.</b> This certificate is not in the RTA records. Please contact the Academy.</span></div>`;$("result").scrollIntoView({behavior:"smooth"})}
+}
+window.addEventListener("hashchange",checkHash);
+
+$("tbody").addEventListener("click",e=>{const tr=e.target.closest("tr.row");if(tr)card(DATA[+tr.dataset.i],true)});
+$("form").addEventListener("submit",e=>{e.preventDefault();run()});
+for(const id of["fCourse","fDesig","fDate","fTrainer","fZone","fYear"])$(id).addEventListener("change",run);
+for(const id of["fName","fCode","fArea"])$(id).addEventListener("input",run);
+$("clear").onclick=()=>{$("form").reset();run();$("cert").innerHTML='<div class="empty-c">Search above and click a name to see the result here.</div>'};
+const mb=$("menuBtn"),dr=$("drop");
+mb.onclick=()=>{const o=dr.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
+document.addEventListener("click",e=>{if(dr.classList.contains("open")&&!dr.contains(e.target)&&!mb.contains(e.target)){dr.classList.remove("open");mb.setAttribute("aria-expanded",false)}});
+dr.addEventListener("click",()=>{dr.classList.remove("open");mb.setAttribute("aria-expanded",false)});
+
+/* ===== Data sources: Google Sheet (or samples) + uploaded Excel files ===== */
+let BASE=[],baseIsSample=true,UP=[],UPNAMES=[];
+const KEY="rta-uploaded-v1";
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&Array.isArray(s.rows)){UP=s.rows;UPNAMES=s.names||[]}}catch(e){}
+function saveUp(){try{localStorage.setItem(KEY,JSON.stringify({rows:UP,names:UPNAMES}))}catch(e){}}
+function toast(msg){const t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),4000)}
+function note(){
+  const parts=[];
+  if(UP.length) parts.push(UP.length+" record(s) from uploaded file(s): "+UPNAMES.join(", ")+" (saved on this device)");
+  parts.push(baseIsSample?"Built-in results: F.C 5-Days, 9–13 Feb 2026.":"Live results from the Academy records.");
+  $("srcNote").textContent=parts.filter(Boolean).join(" · ");
+}
+function combine(){
+  const base=BASE;
+  DATA=clean([...UP.map(o=>({...o})),...base.map(o=>({...o}))]);
+  setup();note();checkHash();
+}
+function loadSheet(){
+  if(!SHEET_CSV_URL){BASE=SAMPLE;baseIsSample=true;combine();return Promise.resolve()}
+  $("srcNote").textContent="Loading results…";
+  return fetch(SHEET_CSV_URL+(SHEET_CSV_URL.includes("?")?"&":"?")+"t="+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
+    const list=fromSheet(parseCSV(t));if(!list.length)throw 0;
+    BASE=list;baseIsSample=false;combine();
+  }).catch(()=>{BASE=SAMPLE;baseIsSample=true;combine();toast("Could not load the results sheet.")});
+}
+
+/* Refresh button */
+$("refBtn").onclick=()=>{const b=$("refBtn");b.classList.add("spin");
+  loadSheet().then(()=>{setTimeout(()=>b.classList.remove("spin"),400);toast("Results refreshed: "+DATA.length+" records")})};
+
+/* ===== Admin sign in (only the admin can upload or change) ===== */
+const ADMIN_USER="admin";
+const ADMIN_HASH="b958bea4209b7a50f40395f7ec276379ca25f1663d7a5658640d824c8a492177"; /* password: RTA@2026 */
+let ADMIN=false;
+try{ADMIN=sessionStorage.getItem("rta-admin")==="1"}catch(e){}
+function setAdmin(on){ADMIN=on;document.body.classList.toggle("admin",on);
+  $("authTxt").textContent=on?"Sign out":"Sign in";$("authBtn").title=on?"Sign out":"Admin sign in";
+  try{on?sessionStorage.setItem("rta-admin","1"):sessionStorage.removeItem("rta-admin")}catch(e){}}
+async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+$("authBtn").onclick=()=>{if(ADMIN){setAdmin(false);toast("Signed out");return}
+  $("inErr").textContent="";$("inForm").reset();$("inModal").classList.add("on");setTimeout(()=>$("inUser").focus(),50)};
+$("inCancel").onclick=()=>$("inModal").classList.remove("on");
+$("inForm").addEventListener("submit",async e=>{e.preventDefault();
+  let ok=false;try{ok=$("inUser").value.trim().toLowerCase()==ADMIN_USER&&await sha($("inPass").value)==ADMIN_HASH}catch(err){}
+  if(ok){$("inModal").classList.remove("on");setAdmin(true);toast("Welcome, Admin")}
+  else $("inErr").textContent="Wrong username or password."});
+setAdmin(ADMIN);
+const needAdmin=()=>{if(ADMIN)return true;toast("Only the admin can do this. Please sign in.");return false};
+
+/* ===== Trainers list (add / remove, saved on this device) ===== */
+const TKEY="rta-trainers-v1";
+let TRAINERS=["Tahir Mahmood","Abdul Basit","Syed Jaffar Raza Naqvi"];
+try{const t=JSON.parse(localStorage.getItem(TKEY)||"null");if(Array.isArray(t)&&t.length)TRAINERS=t}catch(e){}
+function saveTr(){try{localStorage.setItem(TKEY,JSON.stringify(TRAINERS))}catch(e){}}
+function addTrainer(n){n=String(n||"").replace(/\s+/g," ").trim();if(!n)return"";
+  const f=TRAINERS.find(t=>t.toLowerCase()==n.toLowerCase());if(f)return f;TRAINERS.push(n);saveTr();return n}
+function drawTr(){$("trList").innerHTML=TRAINERS.map((t,i)=>`<li><span>${esc(t)}</span><button type="button" class="x" data-i="${i}" aria-label="Remove ${esc(t)}">Remove</button></li>`).join("")||'<li>No trainers yet.</li>'}
+$("trMenu").onclick=()=>{if(!needAdmin())return;drawTr();$("trModal").classList.add("on");setTimeout(()=>$("trNew").focus(),50)};
+$("trClose").onclick=()=>$("trModal").classList.remove("on");
+$("trList").addEventListener("click",e=>{const b=e.target.closest(".x");if(!b)return;TRAINERS.splice(+b.dataset.i,1);saveTr();drawTr()});
+$("trForm").addEventListener("submit",e=>{e.preventDefault();const n=addTrainer($("trNew").value);if(n){toast(n+" added to trainers");$("trNew").value="";drawTr()}});
+
+/* ===== Upload Excel ===== */
+let xlsxLib=null;
+function getXLSX(){
+  if(window.XLSX)return Promise.resolve(window.XLSX);
+  if(xlsxLib)return xlsxLib;
+  xlsxLib=new Promise((ok,bad)=>{const s=document.createElement("script");
+    s.src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js";
+    s.onload=()=>ok(window.XLSX);s.onerror=()=>{xlsxLib=null;bad()};document.head.appendChild(s)});
+  return xlsxLib;
+}
+const DESIG={sr:"Sales Representative",salesrep:"Sales Representative",sm:"Sales Manager",ssm:"Senior Sales Manager",srsm:"Senior Sales Manager"};
+const ZONES={western:"LZW",central:"LZC"};
+function findCourse(t){t=t.toUpperCase().replace(/\s+/g," ");
+  if(/MMSC\s*-?\s*(III|3)\b/.test(t))return"MMSC-III";if(/MMSC\s*-?\s*(II|2)\b/.test(t))return"MMSC-II";if(/MMSC/.test(t))return"MMSC-I";
+  if(/M\.?\s*O\.?\s*S\.?\s*C/.test(t))return"MOSC";
+  if(/ONLINE/.test(t)&&/(F\.?\s*C|FOUNDATION)/.test(t))return"F.C Online";
+  if(/(F\.?\s*C|FOUNDATION)/.test(t))return"F.C 5-Days";return""}
+function matchTrainer(t){t=String(t||"").trim();if(!t)return"";
+  const f=TRAINERS.find(x=>t.toLowerCase().includes(x.toLowerCase()));if(f)return f;
+  return t.split("(")[0].replace(/\s+/g," ").trim()}
+/* Reads the Academy result-sheet format (title rows, then Sr. No. | NAME | ... | RESULTS) */
+function readResultSheet(rows){
+  const hi=rows.findIndex(r=>r.some(c=>norm(c)=="name")&&r.some(c=>norm(c).includes("code")));
+  if(hi<0)return null;
+  const h=rows[hi].map(norm),col=f=>h.findIndex(f);
+  const C={name:col(x=>x=="name"),code:col(x=>x=="codeno"||x=="code"),reg:col(x=>x.startsWith("registration")),desig:col(x=>x.startsWith("desig")),
+    zone:col(x=>x=="zone"),area:col(x=>x=="areacode"||x=="area"),result:col(x=>x.startsWith("result")),total:col(x=>x.startsWith("totalmark"))};
+  const days=h.map((x,i)=>/^\d+(st|nd|rd|th)day$/.test(x)?i:-1).filter(i=>i>=0);
+  const top=rows.slice(0,hi).map(r=>r.join(" ")).join("  ");
+  const meta={course:findCourse(top),venue:"",from:"",to:"",zone:"",trainer:""};
+  let m=top.match(/Venue\s*:?-?\s*(.+?)(\s{2,}|$)/i);if(m)meta.venue=m[1].trim();
+  m=top.match(/(\d{1,2}[-\/.]\d{1,2}[-\/.]\d{2,4})\s*(?:to|-|–)\s*(\d{1,2}[-\/.]\d{1,2}[-\/.]\d{2,4})/i);
+  if(m){meta.from=toISO(m[1]);meta.to=toISO(m[2])}else{m=top.match(/Date\s*:?-?\s*(\d{1,2}[-\/.]\d{1,2}[-\/.]\d{2,4})/i);if(m)meta.from=meta.to=toISO(m[1])}
+  m=top.match(/Zone\s*:\s*\(?\s*([A-Za-z]+)/i);if(m)meta.zone=m[1].toUpperCase();
+  const list=[];let end=rows.length;
+  for(let i=hi+1;i<rows.length;i++){const r=rows[i],line=r.join(" ");
+    if(/co?u?nducted\s*by/i.test(line)){end=i;
+      const ci=r.findIndex(c=>/co?u?nducted\s*by/i.test(c));
+      const rest=String(r[ci]).replace(/.*co?u?nducted\s*by\s*:?/i,"").trim();
+      if(rest)meta.trainer=matchTrainer(rest);
+      else for(let j=i+1;j<Math.min(i+5,rows.length);j++){const t=String(rows[j][ci]??"").trim();if(t){meta.trainer=matchTrainer(t);break}}
+      break}
+    const name=String(r[C.name]??"").replace(/^[^A-Za-z]+/,"").replace(/\s+/g," ").trim();
+    const code=String(r[C.code>=0?C.code:C.reg]??"").trim();
+    if(!name||!code||!/\d/.test(code))continue;
+    let marks="";
+    if(days.length){let s=0,any=false;for(const d of days){const v=parseFloat(r[d]);if(!isNaN(v)){s+=v;any=true}}if(any)marks=String(s)}
+    else if(C.total>=0)marks=String(r[C.total]||"");
+    const dz=norm(r[C.desig]),z=String(r[C.zone]??"").trim();
+    list.push({name,code,desig:DESIG[dz]||String(r[C.desig]??"").trim(),zone:ZONES[norm(z)]||z.toUpperCase(),
+      area:String(r[C.area]??"").trim(),result:String(r[C.result]??"").trim(),marks});
+  }
+  return{list,meta};
+}
+let PEND=null;
+const pick=()=>{if(!needAdmin())return;$("fileIn").value="";$("fileIn").click()};
+$("upMenu").onclick=pick;
+function fillTrainerSel(sel){
+  const el=$("mTrainer");el.innerHTML='<option value="">Choose trainer…</option>'+TRAINERS.map(t=>`<option>${esc(t)}</option>`).join("")+'<option value="__new">+ Add new trainer…</option>';
+  if(sel&&!TRAINERS.includes(sel)){$("mTrainer").value="__new";$("mNewWrap").hidden=false;$("mNew").value=sel}
+  else{el.value=sel||"";$("mNewWrap").hidden=true;$("mNew").value=""}
+}
+$("mTrainer").addEventListener("change",()=>{const n=$("mTrainer").value=="__new";$("mNewWrap").hidden=!n;if(n)$("mNew").focus()});
+$("fileIn").addEventListener("change",async e=>{
+  const f=e.target.files[0];if(!f)return;
+  toast("Reading "+f.name+"…");
+  try{
+    const X=await getXLSX();
+    const wb=X.read(await f.arrayBuffer(),{type:"array",cellDates:true});
+    let list=[],meta={course:findCourse(f.name),venue:"",from:"",to:"",trainer:""},simple=false;
+    const seen=new Set();
+    for(const n of wb.SheetNames){
+      const rows=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false,dateNF:"yyyy-mm-dd",defval:""}).map(r=>r.map(c=>String(c)));
+      if(!rows.length)continue;
+      if(rows[0].map(norm).some(x=>x=="studentname"||x=="coursedate")){ /* the 12-column template */
+        for(const o of fromSheet(rows)){const k=o.code+"|"+o.course+"|"+toISO(o.from);if(!seen.has(k)){seen.add(k);list.push(o)}}simple=true;continue}
+      const got=readResultSheet(rows);if(!got)continue;
+      for(const k in got.meta)if(got.meta[k]&&!meta[k])meta[k]=got.meta[k];
+      if(!meta.course)meta.course=findCourse(n);
+      for(const o of got.list){if(!seen.has(o.code)){seen.add(o.code);list.push(o)}}
+    }
+    if(!list.length){toast("No student rows found in "+f.name+". Check that it has NAME and Code columns.");return}
+    if(simple){addRecords(list,f.name);return}
+    PEND={list,name:f.name};
+    const pass=list.filter(o=>resultWord(o.result)=="Pass").length,fail=list.filter(o=>resultWord(o.result)=="Fail").length;
+    $("upFile").textContent=f.name;
+    $("upChips").innerHTML=[list.length+" students",pass+" pass",fail+" fail",meta.zone?"Zone "+meta.zone:""].filter(Boolean).map(t=>`<span class="chip">${esc(t)}</span>`).join("");
+    $("mCourse").innerHTML=COURSES.map(c=>`<option>${esc(c)}</option>`).join("");$("mCourse").value=meta.course||COURSES[0];
+    $("mVenue").value=meta.venue||"Training Academy, Mall Road, Lahore";
+    $("mFrom").value=meta.from||"";$("mTo").value=meta.to||meta.from||"";
+    fillTrainerSel(meta.trainer);
+    $("upModal").classList.add("on");
+  }catch(err){toast("Could not read this file. Please upload an .xlsx or .csv file.")}
+});
+$("upCancel").onclick=()=>{$("upModal").classList.remove("on");PEND=null};
+$("upForm").addEventListener("submit",e=>{e.preventDefault();if(!PEND||!needAdmin())return;
+  let tr=$("mTrainer").value;if(tr=="__new")tr=addTrainer($("mNew").value);
+  if(!tr){toast("Please choose or add the course trainer.");return}
+  const from=$("mFrom").value,to=$("mTo").value||from;
+  const rows=PEND.list.map(o=>({...o,course:$("mCourse").value,from,to,venue:$("mVenue").value.trim(),trainer:tr,year:from.slice(0,4)}));
+  $("upModal").classList.remove("on");addRecords(rows,PEND.name);PEND=null});
+function addRecords(list,fname){
+  const seen=new Set(UP.map(o=>o.code+"|"+o.course+"|"+toISO(o.from)));let added=0;
+  for(const o of list){const k=o.code+"|"+o.course+"|"+toISO(o.from);if(!seen.has(k)){seen.add(k);UP.push(o);added++}}
+  if(!UPNAMES.includes(fname))UPNAMES.push(fname);
+  saveUp();combine();toast(added+" new record(s) added from "+fname);
+  $("search").scrollIntoView({behavior:"smooth"});
+}
+$("clrUp").onclick=()=>{if(!needAdmin())return;UP=[];UPNAMES=[];saveUp();combine();toast("Uploaded records removed from this device")};
+loadSheet();
+}
+</script>
+</body>
+</html>
