@@ -46,7 +46,8 @@ header h1,header h2,header p,.tr,.ref{text-shadow:0 1px 3px rgba(0,45,95,.4)}
 .icon-btn:hover,.menu-btn:hover{background:rgba(10,70,130,.38)}
 .icon-btn svg{width:20px;height:20px;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.adm{display:none!important}body.admin .adm{display:block!important}
+.adm{display:none!important}body.admin .adm{display:block!important}body.admin .pub{display:none!important}
+#outMenu{color:var(--red);font-weight:600}
 body.admin #authBtn{background:var(--gold);color:#10231c}
 .admin-bar{display:none;background:var(--gold);color:#10231c;text-align:center;font-size:14px;font-weight:600;padding:6px 12px}
 body.admin .admin-bar{display:block}
@@ -119,6 +120,8 @@ nav.drop a:hover{background:var(--g2)}
       <button type="button" class="adm" id="trMenu">Add trainer</button>
       <button type="button" class="adm" id="clrUp">Remove uploaded files</button>
       <button type="button" id="dlMenu">Downloads</button>
+      <button type="button" class="pub" id="inMenu">Staff sign in</button>
+      <button type="button" class="adm" id="outMenu">Sign out</button>
       <a href="#search">Search results</a>
       <a href="#result">Result letter</a>
     </nav>
@@ -708,6 +711,8 @@ function setUser(u){STAFF=u||null;ADMIN=!!u;document.body.classList.toggle("admi
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 $("authBtn").onclick=()=>{if(STAFF){setUser(null);toast("Signed out");return}
   $("inErr").textContent="";$("inForm").reset();$("inModal").classList.add("on");setTimeout(()=>$("inUser").focus(),50)};
+$("inMenu").onclick=()=>{if(!STAFF)$("authBtn").click()};
+$("outMenu").onclick=()=>{if(STAFF){setUser(null);toast("Signed out")}};
 $("inCancel").onclick=()=>$("inModal").classList.remove("on");
 $("inForm").addEventListener("submit",async e=>{e.preventDefault();
   let u=null;try{const id=$("inUser").value.trim().toLowerCase(),h=await sha($("inPass").value);u=USERS.find(x=>x.id==id&&x.hash==h)||null}catch(err){}
