@@ -416,7 +416,7 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
   <h3 id="inTitle">Staff sign in</h3>
   <p class="sub">For the admin and trainers only. Signed-in staff can upload results and manage trainers. Everyone else can search, view, print and download results.</p>
   <div class="mgrid" style="grid-template-columns:minmax(0,1fr)">
-   <label class="f">ID<input id="inUser" type="text" autocomplete="username" required></label>
+   <label class="f">Sign in as<select id="inUser" required><option value="">Choose your name</option></select></label>
    <label class="f">Password<input id="inPass" type="password" autocomplete="current-password" required></label>
   </div>
   <p class="err" id="inErr" role="alert"></p>
@@ -843,11 +843,13 @@ $("refBtn").onclick=()=>{const b=$("refBtn");b.classList.add("spin");
 /* ===== Staff sign in: only the admin and trainers can upload, add, remove or change =====
    To add a trainer: copy one line, change id, name and hash (SHA-256 of the password). */
 const USERS=[
+ {id:"siddiqu",name:"Siddiqu e Akbar", title:"Principal (G.M), RTA", role:"Principal", hash:"a30730e590fe4d9704e8503f18907fd74d843d78343f4e081c9b16ee00e7a98a"},
  {id:"admin", name:"Tahir Mahmood", title:"Manager LZW (RTA)", role:"Admin",   hash:"b958bea4209b7a50f40395f7ec276379ca25f1663d7a5658640d824c8a492177"},
  {id:"basit", name:"Abdul Basit", title:"Manager HRD (RTA)", role:"Trainer", hash:"51acef1255e5facebc4f8f3c083839c4223a102afb85a00f59ea8211647a9d1c"},
  {id:"jaffar",name:"Syed Jaffar Raza Naqvi", title:"Trainer (RTA)", role:"Trainer", hash:"f1c4eb8002cab10802056791021fbc5c4ffb6a8635ab02ebee0b3f9ff931f274"}
 ];
 let ADMIN=false;
+$("inUser").innerHTML='<option value="">Choose your name</option>'+USERS.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} (${esc(u.role)})</option>`).join("");
 function setUser(u){STAFF=u||null;ADMIN=!!u;document.body.classList.toggle("admin",ADMIN);
   $("authTxt").textContent=u?"Sign out":"Sign in";$("authBtn").title=u?"Sign out":"Staff sign in";
   $("staffWho").textContent=u?"Signed in as "+u.name+" ("+u.role+") · you can upload results and manage trainers from the menu":"";
@@ -862,7 +864,7 @@ $("inCancel").onclick=()=>$("inModal").classList.remove("on");
 $("inForm").addEventListener("submit",async e=>{e.preventDefault();
   let u=null;try{const id=$("inUser").value.trim().toLowerCase(),h=await sha($("inPass").value);u=USERS.find(x=>x.id==id&&x.hash==h)||null}catch(err){}
   if(u){$("inModal").classList.remove("on");setUser(u);toast("Welcome, "+u.name)}
-  else $("inErr").textContent="Wrong ID or password."});
+  else $("inErr").textContent="Wrong password. Please try again."});
 {let id=null;try{id=sessionStorage.getItem("rta-user")}catch(e){}setUser(USERS.find(x=>x.id==id)||null)}
 const needAdmin=()=>{if(STAFF)return true;toast("Only signed-in trainers and the admin can do this.");return false};
 
