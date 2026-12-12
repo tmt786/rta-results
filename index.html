@@ -343,7 +343,8 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
 {
 /* ===== SETTINGS: paste your published Google Sheet CSV link between the quotes ===== */
 const SHEET_CSV_URL = "";
-const COURSES = ["MMSC-I","MMSC-II","MMSC-III","MOSC","F.C 5-Days","F.C Online"];
+/* MMSC-I, MMSC-II, MMSC-III hidden for the time being: add them back here and in UPCOMING to show them again */
+const COURSES = ["MOSC","F.C 5-Days","F.C Online"];
 
 /* Built-in results: F.C 5-Days, 9-13 Feb 2026 (from F.C_RESULT_09-02-2026.xlsx, CNIC left out) */
 const SAMPLE = [
@@ -568,9 +569,6 @@ $("dlMenu").onclick=()=>{
 $("dlClose").onclick=()=>$("dlModal").classList.remove("on");
 /* ===== Upcoming courses: edit this list for new courses ===== */
 const UPCOMING=[
- {course:"MMSC-I"},
- {course:"MMSC-II"},
- {course:"MMSC-III"},
  {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit"},
  {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood"},
  {course:"F.C Online"}
@@ -744,7 +742,7 @@ $("fileIn").addEventListener("change",async e=>{
     const pass=list.filter(o=>resultWord(o.result)=="Pass").length,fail=list.filter(o=>resultWord(o.result)=="Fail").length;
     $("upFile").textContent=f.name;
     $("upChips").innerHTML=[list.length+" students",pass+" pass",fail+" fail",meta.zone?"Zone "+meta.zone:""].filter(Boolean).map(t=>`<span class="chip">${esc(t)}</span>`).join("");
-    $("mCourse").innerHTML=COURSES.map(c=>`<option>${esc(c)}</option>`).join("");$("mCourse").value=meta.course||COURSES[0];
+    $("mCourse").innerHTML=[...new Set([...COURSES,meta.course].filter(Boolean))].map(c=>`<option>${esc(c)}</option>`).join("");$("mCourse").value=meta.course||COURSES[0];
     $("mVenue").value=meta.venue||"Training Academy, Mall Road, Lahore";
     $("mFrom").value=meta.from||"";$("mTo").value=meta.to||meta.from||"";
     fillTrainerSel(meta.trainer||(STAFF&&STAFF.role=="Trainer"?STAFF.name:""));
