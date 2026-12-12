@@ -32,18 +32,19 @@ button,input,select{font:inherit;font-size:16px}
 
 <style>
 header{color:#fff;position:relative;background-color:#0b5a42;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M32 6l7.5 18.5L58 32l-18.5 7.5L32 58l-7.5-18.5L6 32l18.5-7.5z'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#0e6b4f 0%,#0a4f3a 60%,#083d2d 100%);border-bottom:4px solid var(--gold)}
-.top{display:flex;align-items:center;gap:14px;padding:18px max(5vw,16px) 8px;position:relative;max-width:1300px;margin:0 auto;flex-wrap:wrap}
-.logo{width:58px;height:58px;flex:none;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font:700 18px Outfit,sans-serif;box-shadow:0 0 0 3px var(--gold)}
+.top{display:flex;align-items:center;gap:16px;padding:12px max(5vw,16px) 6px;position:relative;max-width:1300px;margin:0 auto;flex-wrap:wrap}
+.logo{width:64px;height:64px;flex:none;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font:700 18px Outfit,sans-serif;box-shadow:0 0 0 3px var(--gold)}
 .brand{flex:1 1 220px}
 .brand h1{font-size:clamp(18px,2.6vw,26px);letter-spacing:.01em}
 .brand p{margin:2px 0 0;opacity:.85;font-size:14px}
-.menu-btn{width:48px;height:48px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
+.menu-btn{width:40px;height:40px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:grid;place-items:center}
 .menu-btn span,.menu-btn span::before,.menu-btn span::after{display:block;width:22px;height:2px;background:#fff;position:relative;content:""}
 .menu-btn span::before{position:absolute;top:-7px}.menu-btn span::after{position:absolute;top:7px}
-.tools{display:flex;gap:8px;align-items:center}
-.icon-btn{height:48px;min-width:48px;padding:0 12px;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px}
+.tools{display:flex;flex-direction:column;gap:6px;align-items:center}
+.icon-btn{height:40px;min-width:40px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px}
 .icon-btn:hover,.menu-btn:hover{background:rgba(255,255,255,.22)}
-.icon-btn svg{width:22px;height:22px;flex:none}
+.icon-btn svg{width:20px;height:20px;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .adm{display:none!important}body.admin .adm{display:block!important}
 body.admin #authBtn{background:var(--gold);color:#10231c}
 .admin-bar{display:none;background:var(--gold);color:#10231c;text-align:center;font-size:14px;font-weight:600;padding:6px 12px}
@@ -74,16 +75,16 @@ nav.drop{display:none;position:absolute;left:max(5vw,16px);top:calc(100% - 6px);
 nav.drop.open{display:block}
 nav.drop a{display:block;padding:12px 14px;border-radius:8px;color:inherit;text-decoration:none}
 nav.drop a:hover{background:var(--g2)}
-.hero{padding:14px max(5vw,16px) 44px;max-width:1300px;margin:0 auto}
+.hero{padding:6px max(5vw,16px) 34px;max-width:1300px;margin:0 auto;display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap}
 .kick{display:inline-block;font-size:12px;font-weight:600;color:#f3d991;border:1px solid rgba(243,217,145,.45);border-radius:99px;padding:2px 10px;margin-top:6px}
-.hero h2{font-size:clamp(32px,5vw,50px);letter-spacing:.01em}
-.hero h2::after{content:"";display:block;width:96px;height:3px;background:var(--gold);margin-top:14px}
-.hero p{margin:14px 0 0;opacity:.92;max-width:52ch;font-size:16px}
-.ayat{margin-left:auto;flex:0 1 420px;position:relative;text-align:center;padding:12px 20px 12px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(201,154,46,.55);box-shadow:inset 0 0 0 6px rgba(201,154,46,.08)}
+.hero h2{font-size:clamp(24px,3vw,32px);letter-spacing:.06em}
+.hero h2::after{content:"";display:block;width:72px;height:3px;background:var(--gold);margin-top:8px}
+.hero p{margin:0;opacity:.9;font-size:15px}
+.ayat{margin-left:auto;flex:0 1 420px;position:relative;text-align:center;padding:8px 20px 10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(201,154,46,.55);box-shadow:inset 0 0 0 6px rgba(201,154,46,.08)}
 .ayat::before,.ayat::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold);opacity:.9}
 .ayat::before{top:8px;left:8px;border-right:0;border-bottom:0;border-top-left-radius:8px}
 .ayat::after{bottom:8px;right:8px;border-left:0;border-top:0;border-bottom-right-radius:8px}
-.ar{font-family:"Amiri Quran",Amiri,"Traditional Arabic",serif;font-size:clamp(34px,4.4vw,50px);line-height:1.45;color:#f3d991;direction:rtl;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.ar{font-family:"Amiri Quran",Amiri,"Traditional Arabic",serif;font-size:clamp(32px,4vw,46px);line-height:1.4;color:#f3d991;direction:rtl;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .tr{font-size:15px;opacity:.95;margin-top:2px}
 .ref{font-size:13px;opacity:.75;margin-top:2px}
 @media(min-width:861px){.brand h1{white-space:nowrap}.ayat{flex:0 1 400px}}
@@ -98,7 +99,7 @@ nav.drop a:hover{background:var(--g2)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v5h-5"/></svg>
       </button>
       <button class="icon-btn" id="authBtn" type="button" title="Admin sign in" aria-label="Admin sign in">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="t" id="authTxt">Sign in</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span class="t sr" id="authTxt">Sign in</span>
       </button>
     </div>
     <div class="logo" aria-hidden="true">RTA</div>
@@ -122,7 +123,7 @@ nav.drop a:hover{background:var(--g2)}
     </nav>
   </div>
   <div class="hero">
-    <h2>Course Results</h2>
+    <h2>COURSE RESULTS</h2>
     <p>Choose your course and enter your name and code to view, print or download your result card.</p>
   </div>
 </header>
@@ -142,6 +143,7 @@ body.admin .req{display:none}
 :root[data-theme=dark] .btn.ghost{color:#7fd1b0;border-color:#7fd1b0}
 .count{margin-left:auto;color:var(--mut);font-size:14px}
 .note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.adm-note{display:none}body.admin .adm-note{display:block}
 .sgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
 @media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}}
 .ptitle{font-size:20px;margin-bottom:14px}
@@ -151,9 +153,14 @@ body.admin .req{display:none}
 .ulist{list-style:none;margin:0;padding:0}
 .ulist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
 .ulist li:first-child{padding-top:0}
-.cbadge{grid-row:span 2;align-self:center;background:var(--g);color:#fff;font:600 15px Outfit,sans-serif;border-radius:10px;padding:10px 12px;min-width:64px;text-align:center}
+.cbadge{grid-row:span 2;align-self:center;background:var(--g);color:#fff;font:600 14px Outfit,sans-serif;border-radius:10px;padding:9px 10px;min-width:92px;text-align:center;white-space:nowrap}
+.ulist li{align-items:center}
 .uwhen{font-weight:600}.uby{color:var(--mut);font-size:14px}
 .uvenue{margin:12px 0 0;font-weight:600;color:var(--g)}
+.blink{color:var(--red);letter-spacing:.04em;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.ulist li.ns .cbadge{background:var(--g2);color:var(--mut)}
+.nsch{grid-row:span 2;align-self:center;font-weight:700;font-size:13px;color:var(--amb);letter-spacing:.04em}
 :root[data-theme=dark] .uvenue{color:#7fd1b0}
 </style>
 <section class="band" id="search" style="padding-top:0">
@@ -171,13 +178,12 @@ body.admin .req{display:none}
       <span class="count" id="count"></span>
     </div>
     <p class="note"><span class="req">*</span> All three fields are required.</p>
-    <p class="note" id="srcNote" style="margin-top:4px">Loading results…</p>
+    <p class="note adm-note" id="srcNote" style="margin-top:4px">Loading results…</p>
   </form>
   <aside class="panel up" aria-labelledby="upTitle2">
-    <h3 class="ptitle" id="upTitle2">Upcoming courses</h3>
+    <h3 class="ptitle blink" id="upTitle2">UPCOMING COURSES</h3>
     <ul class="ulist" id="upList"></ul>
-    <p class="uvenue">At HRD Academy, Lahore</p>
-    <p class="note">Check here for the next course dates.</p>
+    <p class="uvenue">All courses at HRD Academy, Lahore</p>
   </aside>
  </div>
 </section>
@@ -542,14 +548,20 @@ $("fCourse").addEventListener("change",run);
 for(const id of["fName","fCode"])$(id).addEventListener("input",run);
 /* ===== Upcoming courses: edit this list for new courses ===== */
 const UPCOMING=[
- {course:"F.C",  start:"2026-12-14", trainer:"Abdul Basit"},
- {course:"MOSC", start:"2026-12-14", trainer:"Tahir Mahmood"}
+ {course:"MMSC-I"},
+ {course:"MMSC-II"},
+ {course:"MMSC-III"},
+ {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood"},
+ {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit"},
+ {course:"F.C Online"}
 ];
 {
-  const d=new Date(),today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
-  const past=new Date(d.getTime()-6*864e5),cut=past.getFullYear()+"-"+String(past.getMonth()+1).padStart(2,"0")+"-"+String(past.getDate()).padStart(2,"0");
-  const list=UPCOMING.filter(u=>u.start>=cut).sort((a,b)=>a.start<b.start?-1:1);
-  $("upList").innerHTML=list.length?list.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))}</span><span class="uby">By ${esc(u.trainer)}</span></li>`).join(""):'<li style="display:block">New course dates will be announced here.</li>';
+  const d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+  const today=f(d),cut=f(new Date(d.getTime()-6*864e5));
+  const sch=UPCOMING.filter(u=>u.start&&u.start>=cut).sort((a,b)=>a.start<b.start?-1:1);
+  const ns=UPCOMING.filter(u=>!(u.start&&u.start>=cut));
+  $("upList").innerHTML=sch.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))}</span><span class="uby">By ${esc(u.trainer)}</span></li>`).join("")
+    +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
 $("clear").onclick=()=>{$("form").reset();run();$("cert").innerHTML='<div class="empty-c">Search above and click a name to see the result here.</div>'};
 const mb=$("menuBtn"),dr=$("drop");
