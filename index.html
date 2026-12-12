@@ -94,9 +94,14 @@ nav.drop button:hover{background:var(--g2)}
 .wbtn{min-height:46px;padding:0 26px;border:0;border-radius:99px;background:#fff;color:#0e6b4f;font:700 16px Outfit,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .soon{color:var(--amb);font-weight:600;font-size:13px;white-space:nowrap}
 .dl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:var(--g);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
-.ntlist{list-style:none;margin:0 0 14px;padding:0;max-height:300px;overflow:auto}
+.ntlist{list-style:none;margin:0 0 14px;padding:0}
 .ntlist li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .ntlist li span{flex:1;font:600 19px/1.9 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;unicode-bidi:plaintext;text-align:start}
+.ntlist .ed{border:0;background:none;color:var(--g);cursor:pointer;min-height:36px;padding:0 8px;font-weight:600}
+.ntlist li.editing{flex-direction:column;align-items:stretch}
+.ebtns{display:flex;gap:8px;justify-content:flex-end}
+.ebtns button{min-height:38px;padding:0 16px;border-radius:8px;font-weight:600;cursor:pointer;border:1px solid var(--g)}
+.ebtns .ok{background:var(--g);color:#fff}.ebtns .cx{background:transparent;color:var(--g)}
 .ntlist li.empty span{font:14px Inter,sans-serif;color:var(--mut)}
 textarea{font:20px/1.9 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);resize:vertical;width:100%}
 .x{border:0;background:none;color:var(--red);cursor:pointer;min-height:36px;padding:0 8px;font-weight:600}
@@ -846,13 +851,22 @@ showNotices(NOTICES);
 let CUR_NOTICES=NOTICES.slice(),DB_OK=false;
 fetch("/api/notices?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){DB_OK=true;if(Array.isArray(j.notices)){CUR_NOTICES=j.notices;showNotices(CUR_NOTICES)}}}).catch(()=>{});
 /* Admin page: manage notices */
-let EDIT=[];
-function drawNt(){$("ntList").innerHTML=EDIT.length?EDIT.map((t,i)=>`<li><span dir="auto">${esc(t)}</span><button type="button" class="x" data-i="${i}">Delete</button></li>`).join(""):'<li class="empty"><span>No notices. The yellow bar will be hidden.</span></li>'}
-$("ntMenu").onclick=()=>{if(!needAdmin())return;EDIT=CUR_NOTICES.slice();drawNt();$("ntNew").value="";$("ntErr").textContent="";$("ntPassWrap").hidden=!!PASS;$("ntModal").classList.add("on")};
+let EDIT=[],EDI=-1;
+function drawNt(){$("ntList").innerHTML=EDIT.length?EDIT.map((t,i)=>i===EDI
+  ?`<li class="editing"><textarea id="ntEditBox" rows="3" dir="auto">${esc(t)}</textarea><span class="ebtns"><button type="button" class="ok" data-ok="${i}">Done</button><button type="button" class="cx" data-cx="${i}">Cancel</button></span></li>`
+  :`<li><span dir="auto">${esc(t)}</span><button type="button" class="ed" data-e="${i}">Edit</button><button type="button" class="x" data-i="${i}">Delete</button></li>`).join(""):'<li class="empty"><span>No notices. The yellow bar will be hidden.</span></li>';
+  if(EDI>-1){const t=$("ntEditBox");if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}}}
+$("ntMenu").onclick=()=>{if(!needAdmin())return;EDIT=CUR_NOTICES.slice();EDI=-1;drawNt();$("ntNew").value="";$("ntErr").textContent="";$("ntPassWrap").hidden=!!PASS;$("ntModal").classList.add("on")};
 $("ntClose").onclick=()=>$("ntModal").classList.remove("on");
-$("ntList").addEventListener("click",e=>{const b=e.target.closest(".x");if(b){EDIT.splice(+b.dataset.i,1);drawNt()}});
+$("ntList").addEventListener("click",e=>{
+  const x=e.target.closest(".x"),ed=e.target.closest(".ed"),ok=e.target.closest(".ok"),cx=e.target.closest(".cx");
+  if(x){EDIT.splice(+x.dataset.i,1);EDI=-1;drawNt()}
+  else if(ed){EDI=+ed.dataset.e;drawNt()}
+  else if(ok){const v=$("ntEditBox").value.trim();if(v)EDIT[+ok.dataset.ok]=v;else EDIT.splice(+ok.dataset.ok,1);EDI=-1;drawNt()}
+  else if(cx){EDI=-1;drawNt()}});
 $("ntAdd").onclick=()=>{const t=$("ntNew").value.trim();if(!t)return;EDIT.push(t);$("ntNew").value="";drawNt()};
 $("ntForm").addEventListener("submit",async e=>{e.preventDefault();if(!needAdmin())return;
+  if(EDI>-1){const v=$("ntEditBox").value.trim();if(v)EDIT[EDI]=v;else EDIT.splice(EDI,1);EDI=-1;drawNt()}
   const t=$("ntNew").value.trim();if(t){EDIT.push(t);$("ntNew").value="";drawNt()}
   const pass=PASS||$("ntPass").value;if(!pass){$("ntPassWrap").hidden=false;$("ntErr").textContent="Please confirm your password.";return}
   $("ntErr").textContent="Saving…";
