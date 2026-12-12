@@ -16,6 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0b1512);--paper:light-dark(#ffffff,#13211c);--ink:light-dark(#10231c,#e8f1ec);--mut:light-dark(#4d6359,#9db3a8);--line:light-dark(#d6e2dc,#25382f);--g:#0e6b4f;--g2:light-dark(#e3f1ea,#163028);--gold:#c99a2e;--red:#c8432f;--amb:#b7791f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
 .wrap{max-width:1200px;margin:0 auto}
@@ -93,6 +94,11 @@ nav.drop button:hover{background:var(--g2)}
 .wbtn{min-height:46px;padding:0 26px;border:0;border-radius:99px;background:#fff;color:#0e6b4f;font:700 16px Outfit,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .soon{color:var(--amb);font-weight:600;font-size:13px;white-space:nowrap}
 .dl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:var(--g);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
+.ntlist{list-style:none;margin:0 0 14px;padding:0;max-height:300px;overflow:auto}
+.ntlist li{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.ntlist li span{flex:1;font:600 19px/1.9 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;unicode-bidi:plaintext;text-align:start}
+.ntlist li.empty span{font:14px Inter,sans-serif;color:var(--mut)}
+textarea{font:20px/1.9 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",Inter,sans-serif;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--bg);color:var(--ink);resize:vertical;width:100%}
 .x{border:0;background:none;color:var(--red);cursor:pointer;min-height:36px;padding:0 8px;font-weight:600}
 .row2{display:flex;gap:8px}.row2 input{flex:1}
 nav.drop{display:none;position:absolute;right:max(5vw,16px);top:calc(100% - 6px);background:var(--paper);color:var(--ink);border-radius:12px;box-shadow:0 12px 30px rgba(0,0,0,.2);padding:6px;z-index:20;min-width:200px}
@@ -138,6 +144,7 @@ nav.drop a:hover{background:var(--g2)}
     <input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>
     <nav class="drop" id="drop">
       <button type="button" class="adm" id="upMenu">Upload Excel file</button>
+      <button type="button" class="adm" id="ntMenu">Manage notices</button>
       <button type="button" class="adm" id="trMenu">Add trainer</button>
       <button type="button" class="adm" id="clrUp">Remove uploaded files</button>
       <button type="button" id="totMenu">Total Results</button>
@@ -464,6 +471,18 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
   </div>
   <p class="err" id="inErr" role="alert"></p>
   <div class="acts"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="inCancel">Cancel</button></div>
+ </form>
+</div>
+<div class="modal" id="ntModal" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
+ <form class="mbox" id="ntForm" style="width:min(640px,100%)">
+  <h3 id="ntTitle">Manage notices</h3>
+  <p class="sub">These notices scroll in the yellow bar for everyone. Delete old ones, add new ones, then press <b>Save notices</b>.</p>
+  <ul class="ntlist" id="ntList"></ul>
+  <label class="f">New notice (Urdu or English)<textarea id="ntNew" rows="3" dir="auto" placeholder="یہاں نیا اعلان لکھیں"></textarea></label>
+  <div class="acts" style="margin-top:10px"><button class="btn ghost" type="button" id="ntAdd">+ Add to list</button></div>
+  <label class="f" id="ntPassWrap" hidden style="margin-top:14px">Confirm your password<input id="ntPass" type="password" autocomplete="current-password"></label>
+  <p class="err" id="ntErr" role="alert"></p>
+  <div class="acts"><button class="btn" type="submit">Save notices</button><button class="btn ghost" type="button" id="ntClose">Close</button></div>
  </form>
 </div>
 <div class="modal" id="trModal" role="dialog" aria-modal="true" aria-labelledby="trTitle">
@@ -824,8 +843,26 @@ function showNotices(list){
   const len=$("noticeText").textContent.length;$("noticeText").style.setProperty("--dur",Math.max(18,Math.round(len*0.28))+"s");
 }
 showNotices(NOTICES);
-if(NOTICE_CSV_URL)fetch(NOTICE_CSV_URL+(NOTICE_CSV_URL.includes("?")?"&":"?")+"t="+Date.now()).then(r=>r.ok?r.text():"").then(t=>{
-  const rows=parseCSV(t).map(r=>r[0]).filter(x=>x&&!/^notice$/i.test(x.trim()));if(rows.length)showNotices(rows)}).catch(()=>{});
+let CUR_NOTICES=NOTICES.slice(),DB_OK=false;
+fetch("/api/notices?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){DB_OK=true;if(Array.isArray(j.notices)){CUR_NOTICES=j.notices;showNotices(CUR_NOTICES)}}}).catch(()=>{});
+/* Admin page: manage notices */
+let EDIT=[];
+function drawNt(){$("ntList").innerHTML=EDIT.length?EDIT.map((t,i)=>`<li><span dir="auto">${esc(t)}</span><button type="button" class="x" data-i="${i}">Delete</button></li>`).join(""):'<li class="empty"><span>No notices. The yellow bar will be hidden.</span></li>'}
+$("ntMenu").onclick=()=>{if(!needAdmin())return;EDIT=CUR_NOTICES.slice();drawNt();$("ntNew").value="";$("ntErr").textContent="";$("ntPassWrap").hidden=!!PASS;$("ntModal").classList.add("on")};
+$("ntClose").onclick=()=>$("ntModal").classList.remove("on");
+$("ntList").addEventListener("click",e=>{const b=e.target.closest(".x");if(b){EDIT.splice(+b.dataset.i,1);drawNt()}});
+$("ntAdd").onclick=()=>{const t=$("ntNew").value.trim();if(!t)return;EDIT.push(t);$("ntNew").value="";drawNt()};
+$("ntForm").addEventListener("submit",async e=>{e.preventDefault();if(!needAdmin())return;
+  const t=$("ntNew").value.trim();if(t){EDIT.push(t);$("ntNew").value="";drawNt()}
+  const pass=PASS||$("ntPass").value;if(!pass){$("ntPassWrap").hidden=false;$("ntErr").textContent="Please confirm your password.";return}
+  $("ntErr").textContent="Saving…";
+  try{
+    const r=await fetch("/api/notices",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:STAFF.id,pass,notices:EDIT})});
+    if(r.status==401){$("ntErr").textContent="Wrong password.";$("ntPassWrap").hidden=false;return}
+    if(!r.ok){$("ntErr").textContent=r.status==503?"The notice database is not connected yet. Please finish the Vercel Storage step.":"Could not save. Please try again on the published website.";return}
+    const j=await r.json();PASS=pass;CUR_NOTICES=j.notices||EDIT.slice();showNotices(CUR_NOTICES);$("ntModal").classList.remove("on");toast("Notices saved for everyone");
+  }catch(err){$("ntErr").textContent="Could not save here. Please use the published website (rta-results.vercel.app)."}
+});
 /* ===== Faculty: add phone, email and picture (file name in the website folder) ===== */
 const FACULTY=[
  {name:"SIDDIQU E AKBAR",        title:"Principal (G.M)", phone:"0300-6899299", email:"", pic:"faculty/siddiqu.jpg", head:true},
@@ -920,7 +957,7 @@ const USERS=[
  {id:"basit", name:"Abdul Basit", title:"Manager HRD (RTA)", role:"Trainer", hash:"51acef1255e5facebc4f8f3c083839c4223a102afb85a00f59ea8211647a9d1c"},
  {id:"jaffar",name:"Syed Jaffar Raza Naqvi", title:"Trainer (RTA)", role:"Trainer", hash:"f1c4eb8002cab10802056791021fbc5c4ffb6a8635ab02ebee0b3f9ff931f274"}
 ];
-let ADMIN=false;
+let ADMIN=false,PASS="";
 $("inUser").innerHTML='<option value="">Choose your name</option>'+USERS.map(u=>`<option value="${esc(u.id)}">${esc(u.name)} (${esc(u.role)})</option>`).join("");
 function setUser(u){STAFF=u||null;ADMIN=!!u;document.body.classList.toggle("admin",ADMIN);
   $("authTxt").textContent=u?"Sign out":"Sign in";$("authBtn").title=u?"Sign out":"Staff sign in";
@@ -928,14 +965,14 @@ function setUser(u){STAFF=u||null;ADMIN=!!u;document.body.classList.toggle("admi
   try{u?sessionStorage.setItem("rta-user",u.id):sessionStorage.removeItem("rta-user")}catch(e){}
   run();if(CUR)card(CUR,false,document.body.classList.contains("vmode"))}
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-$("authBtn").onclick=()=>{if(STAFF){setUser(null);toast("Signed out");return}
+$("authBtn").onclick=()=>{if(STAFF){PASS="";setUser(null);toast("Signed out");return}
   $("inErr").textContent="";$("inForm").reset();$("inModal").classList.add("on");setTimeout(()=>$("inUser").focus(),50)};
 $("inMenu").onclick=()=>{if(!STAFF)$("authBtn").click()};
-$("outMenu").onclick=()=>{if(STAFF){setUser(null);toast("Signed out")}};
+$("outMenu").onclick=()=>{if(STAFF){PASS="";setUser(null);toast("Signed out")}};
 $("inCancel").onclick=()=>$("inModal").classList.remove("on");
 $("inForm").addEventListener("submit",async e=>{e.preventDefault();
   let u=null;try{const id=$("inUser").value.trim().toLowerCase(),h=await sha($("inPass").value);u=USERS.find(x=>x.id==id&&x.hash==h)||null}catch(err){}
-  if(u){$("inModal").classList.remove("on");setUser(u);welcome(u)}
+  if(u){PASS=$("inPass").value;$("inModal").classList.remove("on");setUser(u);welcome(u)}
   else $("inErr").textContent="Wrong password. Please try again."});
 {let id=null;try{id=sessionStorage.getItem("rta-user")}catch(e){}setUser(USERS.find(x=>x.id==id)||null)}
 const needAdmin=()=>{if(STAFF)return true;toast("Only signed-in trainers and the admin can do this.");return false};
