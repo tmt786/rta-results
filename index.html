@@ -575,9 +575,10 @@ const UPCOMING=[
 {
   const d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
   const today=f(d),cut=f(new Date(d.getTime()-6*864e5));
+  const wd=x=>{const [y,m,dd]=x.split("-").map(Number);return["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(y,m-1,dd).getDay()]};
   const sch=UPCOMING.filter(u=>u.start&&u.start>=cut).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
   const ns=UPCOMING.filter(u=>!(u.start&&u.start>=cut));
-  $("upList").innerHTML=sch.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))}</span><span class="uby">By ${esc(u.trainer)}</span></li>`).join("")
+  $("upList").innerHTML=sch.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})</span><span class="uby">By ${esc(u.trainer)}</span></li>`).join("")
     +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
