@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RTA Results</title>
-<meta name="claude:search" content="A results portal for a regional training academy. Visitors search course results by course, designation, name, code, date, trainer, zone or area, then open a congratulations card they can print or download as PDF; an admin signs in to upload result sheets. Green and white corporate look with a certificate-style result card, like an exam results website.">
+<meta name="claude:search" content="A results portal for a regional training academy. Visitors search course results by course, designation, name, code, date, trainer, zone or area, then open a result letter on the letterhead with a QR code, which they can print or download as PDF; an admin signs in to upload result sheets. Green and white corporate look with a certificate-style result card, like an exam results website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
@@ -120,13 +120,13 @@ nav.drop a:hover{background:var(--g2)}
       <button type="button" class="adm" id="clrUp">Remove uploaded files</button>
       <button type="button" id="dlMenu">Downloads</button>
       <a href="#search">Search results</a>
-      <a href="#result">Result card</a>
+      <a href="#result">Result letter</a>
     </nav>
   </div>
 </header>
 <div class="phead">
   <h2>COURSE RESULTS</h2>
-  <p>Choose your course and enter your name and code to view, print or download your result card.</p>
+  <p>Choose your course and enter your name and code to view, print or download your result letter.</p>
 </div>
 
 <style>
@@ -245,15 +245,38 @@ body.vmode #result{padding-top:28px}
 .chead .logo{width:46px;height:46px;font-size:14px;background:var(--g);color:#fff}
 .chead b{display:block;font:600 18px Outfit,sans-serif}.chead small{color:var(--mut)}
 @media print{
- @page{size:A4 portrait;margin:12mm}
+ @page{size:A4 portrait;margin:0}
  :root{color-scheme:light}
- body{background:#fff}
+ body{background:#fff;margin:0}
  body>*:not(#result){display:none!important}
- #result{padding:0}#result>.wrap>h3,.foot-act{display:none!important}
- .cert{box-shadow:none;margin:0;max-width:none;border:3px double #c99a2e}
+ #result{padding:0!important}#result>.wrap{max-width:none;margin:0}#result>.wrap>h3,.foot-act,.vbanner,.toast{display:none!important}
+ .letter{width:210mm;height:297mm;max-width:none;aspect-ratio:auto;box-shadow:none;border-radius:0;margin:0}
+ body:not(.admin) #cert{display:none!important}
+ body:not(.admin) #result::after{content:"Printing is allowed only after approval by the RTA admin.";display:block;padding:40mm 20mm;text-align:center;font:16pt Arial,sans-serif}
+ .cert{box-shadow:none;margin:0;max-width:none}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
 .empty-c{text-align:center;color:var(--mut);padding:30px}
+.letter{position:relative;container-type:inline-size;width:100%;max-width:794px;aspect-ratio:210/297;margin:0 auto;background:#fff center/100% 100% no-repeat;color:#161616;font-family:Calibri,Carlito,Inter,Arial,sans-serif;box-shadow:0 10px 40px rgba(0,0,0,.18);border-radius:4px;overflow:hidden}
+.ldept{position:absolute;top:4.6%;left:63.8%;color:#00a0de;font:700 3.15cqw/1.15 Arial,Helvetica,sans-serif}
+.lbody{position:absolute;top:15.2%;left:11.9%;right:11.9%;font-size:2.6cqw;line-height:1.35}
+.lbody p{margin:0 0 3.4cqw}
+.ldate{font-size:2.3cqw}
+.ltitle{margin:6.6cqw 0 6.2cqw;text-align:center;font:400 3.6cqw/1.2 Arial,Helvetica,sans-serif;text-decoration:underline;text-underline-offset:.5cqw}
+.lname{font-family:"Times New Roman",Times,serif;text-decoration:underline;text-underline-offset:.4cqw}
+.lbody u{text-underline-offset:.4cqw}
+.lcourse{text-align:center;font-weight:700;font-style:italic;font-size:3.15cqw;text-decoration:underline;margin:6cqw 0 4.6cqw!important}
+.lsig{position:absolute;top:69.3%;left:12.3%;font-size:2.4cqw;line-height:1.45}
+.lsig b{font-size:2.6cqw}
+.lqr{position:absolute;top:66%;right:11.5%;width:15.2%;display:flex;flex-direction:column;align-items:center;text-align:center;font-size:1.8cqw;color:#444}
+.lqr img{width:100%;aspect-ratio:1;background:#fff;border:1px solid #ddd}
+.lqr small{font-size:1.4cqw;margin-top:.4cqw;overflow-wrap:anywhere}
+.lfoot{position:absolute;bottom:4.2%;left:0;right:0;text-align:center;font:1.65cqw Arial,Helvetica,sans-serif;color:#333}
+#cert>.vbanner{max-width:794px;margin:0 auto 14px}
+#cert>.foot-act{margin-top:20px}
+.btn.wa{display:inline-flex;align-items:center;text-decoration:none;background:#1f9d55}
+.appr{text-align:center;color:var(--mut);font-size:14px;max-width:560px;margin:12px auto 0}
 .verify{display:flex;align-items:center;gap:16px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 .qr{width:112px;height:112px;flex:none;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px;display:grid;place-items:center;font-size:12px;color:var(--mut);text-align:center}
 .qr img{width:104px;height:104px;image-rendering:pixelated}
@@ -270,8 +293,8 @@ body.vmode #result{padding-top:28px}
 </style>
 <section class="band" id="result" style="padding-top:8px">
  <div class="wrap">
-  <h3 style="font-size:22px;margin-bottom:12px">Result card</h3>
-  <div class="cert" id="cert"><div class="empty-c">Search above and click a name to see the result here.</div></div>
+  <h3 style="font-size:22px;margin-bottom:12px">Result letter</h3>
+  <div id="cert"><div class="cert"><div class="empty-c">Search above and click a name to see your result letter here.</div></div></div>
  </div>
 </section>
 
@@ -349,49 +372,49 @@ const COURSES = ["MMSC-I","MMSC-II","MMSC-III","MOSC","F.C 5-Days","F.C Online"]
 
 /* Built-in results: F.C 5-Days, 9-13 Feb 2026 (from F.C_RESULT_09-02-2026.xlsx, CNIC left out) */
 const SAMPLE = [
- {"year": "2026", "name": "Muhammad Ahsan", "code": "3287687", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "68"},
- {"year": "2026", "name": "M, Arif khan", "code": "3288189", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
- {"year": "2026", "name": "Muhammad Naeem Butt", "code": "3534646", "desig": "Sales Representative", "zone": "LZC", "area": "9035", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
- {"year": "2026", "name": "Syed Noor Hassan", "code": "3288169", "desig": "Sales Representative", "zone": "LZW", "area": "9680", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
- {"year": "2026", "name": "Zaman Ali", "code": "3288126", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
- {"year": "2026", "name": "M. Wasil Mughal", "code": "3284574", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
- {"year": "2026", "name": "Rukhsana Bano", "code": "3284536", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
- {"year": "2026", "name": "Muzamil", "code": "3285790", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
- {"year": "2026", "name": "Muhammad Sohail", "code": "929002", "desig": "Sales Manager", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "73"},
- {"year": "2026", "name": "Rana Tanveer Ahmad Zia", "code": "3534155", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
- {"year": "2026", "name": "Shaffaq Noor", "code": "3534063", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "74"},
- {"year": "2026", "name": "Shagufta Kanwal", "code": "928583", "desig": "Sales Manager", "zone": "LZC", "area": "9075", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
- {"year": "2026", "name": "Rida Nazeer", "code": "3532920", "desig": "Sales Representative", "zone": "LZC", "area": "1099", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
- {"year": "2026", "name": "Amna Shabbir", "code": "3288051", "desig": "Sales Representative", "zone": "LZC", "area": "9021", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "70"},
- {"year": "2026", "name": "Shadab jabeen", "code": "3288255", "desig": "Sales Representative", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
- {"year": "2026", "name": "Anoshey Malik", "code": "3269451", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
- {"year": "2026", "name": "Fariha babar", "code": "3533965", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
- {"year": "2026", "name": "Muhammad Atif Shahzad", "code": "3531058", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "70"},
- {"year": "2026", "name": "Tahira Shaheen", "code": "3533730", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "74"},
- {"year": "2026", "name": "Isaac Khushi sunder", "code": "3534272", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
- {"year": "2026", "name": "Maria", "code": "3269912", "desig": "Sales Representative", "zone": "LZC", "area": "9019", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
- {"year": "2026", "name": "Kashaf Noor", "code": "3535402", "desig": "Sales Representative", "zone": "LZC", "area": "9019", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
- {"year": "2026", "name": "Sumaira Aslam", "code": "3286074", "desig": "Sales Representative", "zone": "LZW", "area": "2912", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
- {"year": "2026", "name": "Ayesha Shafiq", "code": "3284524", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
- {"year": "2026", "name": "Sonia Sohail", "code": "3533047", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
- {"year": "2026", "name": "Mehak shahzad", "code": "3533048", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "66"},
- {"year": "2026", "name": "Asma Parveen", "code": "3533027", "desig": "Sales Representative", "zone": "LZC", "area": "9038", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
- {"year": "2026", "name": "Muhammad Daniyal", "code": "3534211", "desig": "Sales Representative", "zone": "LZC", "area": "9038", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
- {"year": "2026", "name": "Shahbaz Siddiq", "code": "3287893", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "68"},
- {"year": "2026", "name": "Muhammad Ashraf", "code": "3287768", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
- {"year": "2026", "name": "Zulqarnain", "code": "3287829", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "81"},
- {"year": "2026", "name": "Waris Rehmat", "code": "5619179", "desig": "Sales Representative", "zone": "LZC", "area": "9046", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "85"},
- {"year": "2026", "name": "Erwan Baber", "code": "3531513", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "66"},
- {"year": "2026", "name": "Iftikhar Ali shakir", "code": "3534126", "desig": "Sales Representative", "zone": "LZC", "area": "9021", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "81"},
- {"year": "2026", "name": "Shahzad Masih", "code": "3283794", "desig": "Sales Representative", "zone": "LZW", "area": "2009", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
- {"year": "2026", "name": "Muhammad Naveed", "code": "3534291", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "83"},
- {"year": "2026", "name": "Sohail Abdul Khaliq", "code": "3534812", "desig": "Sales Representative", "zone": "LZC", "area": "1099", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "62"},
- {"year": "2026", "name": "Sara Jamal", "code": "3267713", "desig": "Sales Representative", "zone": "LZC", "area": "9059", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "73"},
- {"year": "2026", "name": "Muhammad Afzal", "code": "3534509", "desig": "Sales Representative", "zone": "LZW", "area": "9015", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "64"},
- {"year": "2026", "name": "Imran Raza", "code": "3285011", "desig": "Sales Representative", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "59"},
- {"year": "2026", "name": "Fatima Aslam", "code": "3267897", "desig": "Sales Representative", "zone": "LZC", "area": "4957", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "60"},
- {"year": "2026", "name": "Zobia Abbas", "code": "3276500", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "61"},
- {"year": "2026", "name": "Humaira Saeed", "code": "3284846", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "67"}
+ {"year": "2026", "name": "Muhammad Ahsan", "code": "3287687", "reg": "3287687", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "68"},
+ {"year": "2026", "name": "M, Arif khan", "code": "3288189", "reg": "3288189", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
+ {"year": "2026", "name": "Muhammad Naeem Butt", "code": "3534646", "reg": "3534646", "desig": "Sales Representative", "zone": "LZC", "area": "9035", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Syed Noor Hassan", "code": "3288169", "reg": "3288169", "desig": "Sales Representative", "zone": "LZW", "area": "9680", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
+ {"year": "2026", "name": "Zaman Ali", "code": "3288126", "reg": "3288126", "desig": "Sales Representative", "zone": "LZW", "area": "2088", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "M. Wasil Mughal", "code": "3284574", "reg": "3284574", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
+ {"year": "2026", "name": "Rukhsana Bano", "code": "3284536", "reg": "3284536", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Muzamil", "code": "3285790", "reg": "3285790", "desig": "Sales Representative", "zone": "LZW", "area": "2048", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
+ {"year": "2026", "name": "Muhammad Sohail", "code": "929002", "reg": "929002", "desig": "Sales Manager", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "73"},
+ {"year": "2026", "name": "Rana Tanveer Ahmad Zia", "code": "3534155", "reg": "3534155", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Shaffaq Noor", "code": "3534063", "reg": "3534063", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "74"},
+ {"year": "2026", "name": "Shagufta Kanwal", "code": "928583", "reg": "928583", "desig": "Sales Manager", "zone": "LZC", "area": "9075", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Rida Nazeer", "code": "3532920", "reg": "3532920", "desig": "Sales Representative", "zone": "LZC", "area": "1099", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
+ {"year": "2026", "name": "Amna Shabbir", "code": "3288051", "reg": "3288051", "desig": "Sales Representative", "zone": "LZC", "area": "9021", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "70"},
+ {"year": "2026", "name": "Shadab jabeen", "code": "3288255", "reg": "3288255", "desig": "Sales Representative", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Anoshey Malik", "code": "3269451", "reg": "3269451", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
+ {"year": "2026", "name": "Fariha babar", "code": "3533965", "reg": "3533965", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Muhammad Atif Shahzad", "code": "3531058", "reg": "3531058", "desig": "Sales Representative", "zone": "LZC", "area": "9041", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "70"},
+ {"year": "2026", "name": "Tahira Shaheen", "code": "3533730", "reg": "3533730", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "74"},
+ {"year": "2026", "name": "Isaac Khushi sunder", "code": "3534272", "reg": "3534272", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
+ {"year": "2026", "name": "Maria", "code": "3269912", "reg": "3269912", "desig": "Sales Representative", "zone": "LZC", "area": "9019", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
+ {"year": "2026", "name": "Kashaf Noor", "code": "3535402", "reg": "3535402", "desig": "Sales Representative", "zone": "LZC", "area": "9019", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "FAIL", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "10"},
+ {"year": "2026", "name": "Sumaira Aslam", "code": "3286074", "reg": "3286074", "desig": "Sales Representative", "zone": "LZW", "area": "2912", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Ayesha Shafiq", "code": "3284524", "reg": "3284524", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "78"},
+ {"year": "2026", "name": "Sonia Sohail", "code": "3533047", "reg": "3533047", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Mehak shahzad", "code": "3533048", "reg": "3533048", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "66"},
+ {"year": "2026", "name": "Asma Parveen", "code": "3533027", "reg": "3533027", "desig": "Sales Representative", "zone": "LZC", "area": "9038", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Muhammad Daniyal", "code": "3534211", "reg": "3534211", "desig": "Sales Representative", "zone": "LZC", "area": "9038", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "72"},
+ {"year": "2026", "name": "Shahbaz Siddiq", "code": "3287893", "reg": "3287893", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "68"},
+ {"year": "2026", "name": "Muhammad Ashraf", "code": "3287768", "reg": "3287768", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "76"},
+ {"year": "2026", "name": "Zulqarnain", "code": "3287829", "reg": "3287829", "desig": "Sales Representative", "zone": "LZW", "area": "2085", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "81"},
+ {"year": "2026", "name": "Waris Rehmat", "code": "5619179", "reg": "5619179", "desig": "Sales Representative", "zone": "LZC", "area": "9046", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "85"},
+ {"year": "2026", "name": "Erwan Baber", "code": "3531513", "reg": "3531513", "desig": "Sales Representative", "zone": "LZC", "area": "9001", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "66"},
+ {"year": "2026", "name": "Iftikhar Ali shakir", "code": "3534126", "reg": "3534126", "desig": "Sales Representative", "zone": "LZC", "area": "9021", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "81"},
+ {"year": "2026", "name": "Shahzad Masih", "code": "3283794", "reg": "3283794", "desig": "Sales Representative", "zone": "LZW", "area": "2009", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "77"},
+ {"year": "2026", "name": "Muhammad Naveed", "code": "3534291", "reg": "3534291", "desig": "Sales Representative", "zone": "LZC", "area": "9051", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "83"},
+ {"year": "2026", "name": "Sohail Abdul Khaliq", "code": "3534812", "reg": "3534812", "desig": "Sales Representative", "zone": "LZC", "area": "1099", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "62"},
+ {"year": "2026", "name": "Sara Jamal", "code": "3267713", "reg": "3267713", "desig": "Sales Representative", "zone": "LZC", "area": "9059", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "73"},
+ {"year": "2026", "name": "Muhammad Afzal", "code": "3534509", "reg": "3534509", "desig": "Sales Representative", "zone": "LZW", "area": "9015", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "64"},
+ {"year": "2026", "name": "Imran Raza", "code": "3285011", "reg": "3285011", "desig": "Sales Representative", "zone": "LZW", "area": "2091", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "59"},
+ {"year": "2026", "name": "Fatima Aslam", "code": "3267897", "reg": "3267897", "desig": "Sales Representative", "zone": "LZC", "area": "4957", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "60"},
+ {"year": "2026", "name": "Zobia Abbas", "code": "3276500", "reg": "3276500", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "61"},
+ {"year": "2026", "name": "Humaira Saeed", "code": "3284846", "reg": "3284836", "desig": "Sales Representative", "zone": "LZW", "area": "2077", "course": "F.C 5-Days", "from": "2026-02-09", "to": "2026-02-13", "result": "PASS", "venue": "HRD Lahore", "trainer": "Tahir Mahmood", "marks": "67"}
 ];
 
 const $=id=>document.getElementById(id);
@@ -470,29 +493,73 @@ let DL=null;
 try{if(window.claude&&typeof window.claude.use=="function")window.claude.use("downloads").then(d=>{DL=d}).catch(()=>{})}catch(e){}
 function loadLib(src,test){return test()?Promise.resolve():new Promise((ok,bad)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=bad;document.head.appendChild(s)})}
 const QR_LIB="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+/* ===== Letter settings ===== */
+const COURSE_TITLE={"F.C 5-Days":"FOUNDATION COURSE (5-DAYS)","F.C Online":"FOUNDATION COURSE (ONLINE)","MOSC":"M.O.S.C COURSE","MMSC-I":"MMSC-I COURSE","MMSC-II":"MMSC-II COURSE","MMSC-III":"MMSC-III COURSE"};
+const TRAINER_TITLE={"Tahir Mahmood":"Manager HRD","Abdul Basit":"Manager HRD","Syed Jaffar Raza Naqvi":""};
+const LETTERHEAD="letterhead.jpg";
+/* WhatsApp number that receives print-approval requests (international format, no + or spaces) */
+const APPROVAL_WHATSAPP="923234215742";
+const approvalLink=o=>"https://wa.me/"+APPROVAL_WHATSAPP+"?text="+encodeURIComponent("Assalam o Alaikum. Please approve printing of my RTA result letter.\nName: "+o.name+"\nCode: "+o.code+"\nCourse: "+o.course+" ("+dmy(o.from)+")\nCertificate No: "+certNo(o));
+const dmy=iso=>{const m=String(iso||"").match(/^(\d{4})-(\d{2})-(\d{2})$/);return m?m[3]+"-"+m[2]+"-"+m[1]:String(iso||"")};
+const todayISO=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const SHORT_DESIG={"Sales Representative":"S.R","Sales Manager":"S.M","Senior Sales Manager":"S.S.M"};
+const sd=d=>SHORT_DESIG[d]||d||"-";
+const courseTitle=c=>COURSE_TITLE[c]||String(c||"").toUpperCase();
+/* Signatory: the signed-in trainer, otherwise the course trainer */
+function signer(o){
+  if(STAFF)return{name:STAFF.name,title:STAFF.title||""};
+  return{name:o.trainer||"",title:TRAINER_TITLE[o.trainer]?TRAINER_TITLE[o.trainer]+" (RTA)":"RTA"};
+}
+async function qrPNG(o){
+  await loadLib(QR_LIB,()=>window.qrcode);
+  const q=qrcode(0,"M");q.addData(siteURL()+"#"+vHash(o));q.make();
+  const n=q.getModuleCount(),cell=8,pad=2,cv=document.createElement("canvas");cv.width=cv.height=(n+pad*2)*cell;
+  const c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.fillStyle="#000";
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++)if(q.isDark(r,k))c.fillRect((k+pad)*cell,(r+pad)*cell,cell,cell);
+  return cv.toDataURL("image/png");
+}
 async function drawQR(o){
-  const img=$("qrImg");if(!img)return;
-  try{await loadLib(QR_LIB,()=>window.qrcode);
-    const q=qrcode(0,"M");q.addData(siteURL()+"#"+vHash(o));q.make();
-    if(CUR===o&&$("qrImg"))$("qrImg").src=q.createDataURL(4,2);
-  }catch(e){const b=$("qrBox");if(b)b.textContent="QR code could not load"}
+  try{const u=await qrPNG(o);if(CUR===o&&$("qrImg"))$("qrImg").src=u}
+  catch(e){const b=$("qrBox");if(b)b.textContent="QR code could not load"}
+}
+function imgData(src){
+  const viaImg=new Promise((ok,bad)=>{const im=new Image();im.onload=()=>{try{const c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext("2d").drawImage(im,0,0);ok(c.toDataURL("image/jpeg",0.85))}catch(e){bad(e)}};im.onerror=bad;im.src=src});
+  return viaImg.catch(()=>fetch(src).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new Promise((ok,bad)=>{const f=new FileReader();f.onload=()=>ok(f.result);f.onerror=bad;f.readAsDataURL(b)})));
 }
 async function downloadPDF(){
-  if(!CUR)return;toast("Making PDF…");
-  let pdf,fname="Result "+String(CUR.name).replace(/[^A-Za-z0-9 ]/g,"").trim()+" "+CUR.code+".pdf";
+  const o=CUR;if(!o)return;if(!STAFF){toast("Printing and downloading need approval from the RTA admin.");return}toast("Making PDF…");
+  let pdf;const fname="Result Letter "+String(o.name).replace(/[^A-Za-z0-9 ]/g,"").trim()+" "+o.code+".pdf";
   try{
-    await loadLib("https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js",()=>window.html2canvas);
     await loadLib("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",()=>window.jspdf);
-    const el=$("cert"),hide=el.querySelectorAll(".foot-act,.vbanner");hide.forEach(x=>x.style.display="none");
-    document.documentElement.setAttribute("data-pdf","1");
-    const cv=await html2canvas(el,{scale:2,backgroundColor:"#ffffff",useCORS:true});
-    document.documentElement.removeAttribute("data-pdf");hide.forEach(x=>x.style.display="");
+    const [bg,qr]=await Promise.all([imgData(LETTERHEAD).catch(()=>null),qrPNG(o).catch(()=>null)]);
     pdf=new jspdf.jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-    let w=190,h=cv.height*w/cv.width;if(h>277){h=277;w=cv.width*h/cv.height}
-    pdf.addImage(cv.toDataURL("image/jpeg",0.95),"JPEG",(210-w)/2,10,w,h);
+    if(bg)pdf.addImage(bg,"JPEG",0,0,210,297);
+    const L=25,R=185;let y;
+    const und=(x,yy,w)=>{pdf.setLineWidth(.3);pdf.line(x,yy+1,x+w,yy+1)};
+    pdf.setTextColor(0,160,222);pdf.setFont("helvetica","bold");pdf.setFontSize(14);
+    pdf.text("HUMAN RESOURCE",134,17);pdf.text("DEVELOPMENT",134,23.5);
+    pdf.setTextColor(20,20,20);pdf.setFont("helvetica","normal");pdf.setFontSize(11);
+    pdf.text("Date. "+dmy(todayISO()),L,50);
+    pdf.setFontSize(17);const t="TO WHOM IT MAY CONCERN",tw=pdf.getTextWidth(t);pdf.text(t,105-tw/2,77);und(105-tw/2,77,tw);
+    pdf.setFontSize(12.5);y=98;
+    pdf.setFont("helvetica","normal");const pre="This is to certify that ";pdf.text(pre,L,y);
+    pdf.setFont("times","bold");const nm=String(o.name).toUpperCase(),lines=pdf.splitTextToSize(nm,R-L-pdf.getTextWidth(pre)-2);
+    let x0=L+pdf.getTextWidth(pre);lines.forEach((ln,i)=>{const xx=i?L:x0;pdf.text(ln,xx,y);und(xx,y,pdf.getTextWidth(ln));if(i<lines.length-1)y+=7});
+    y+=13;let x=L;
+    const seg=(txt,bold,u)=>{pdf.setFont(bold?"helvetica":"helvetica",bold?"bold":"normal");pdf.text(txt,x,y);const w=pdf.getTextWidth(txt);if(u)und(x,y,w);x+=w};
+    seg("Designation:  ");seg(sd(o.desig),true,true);seg("    Code No. ");seg(String(o.code),true,true);if(o.area){seg("    Area Code. ");seg(String(o.area),true,true)}
+    y+=12;x=L;
+    if(o.reg){seg("Registration No. ");seg(String(o.reg),true,true);seg("  has successfully Completed.")}else seg("has successfully Completed.");
+    y+=20;pdf.setFont("helvetica","bolditalic");pdf.setFontSize(15);const ct=courseTitle(o.course),cw=pdf.getTextWidth(ct);pdf.text(ct,105-cw/2,y);und(105-cw/2,y,cw);
+    y+=17;pdf.setFontSize(12.5);x=L;seg("Class was held at ");seg(o.venue||"-",true);seg("  Dated: "+dmy(o.from)+(o.to&&o.to!=o.from?" to "+dmy(o.to):""));
+    y+=7;x=L;const tt=TRAINER_TITLE[o.trainer];seg("Course Leader "+(o.trainer||"-")+(tt?" ( "+tt+")":""));
+    const s=signer(o);pdf.setFont("helvetica","bold");pdf.setFontSize(12.5);pdf.text(s.name,L+1,214);
+    pdf.setFont("helvetica","normal");pdf.setFontSize(11);if(s.title)pdf.text(s.title,L+1,220);pdf.text("Central Region Lahore.",L,226);
+    if(qr){pdf.addImage(qr,"PNG",152,196,32,32);pdf.setFontSize(8.5);pdf.setTextColor(70,70,70);pdf.text("Scan to verify",168,232,{align:"center"});pdf.setFontSize(7);pdf.text(certNo(o),168,236,{align:"center"})}
+    pdf.setTextColor(40,40,40);pdf.setFontSize(8);pdf.text("Lahore Zone Western  State Life Building #1, 2nd Floor, 23-Shahrah-e-Qaid-e-Azam, Lahore",105,283.5,{align:"center"});
   }catch(e){toast("Could not make the PDF. Please try again.");return}
   if(DL){
-    try{await DL.save({filename:fname,data:pdf.output("blob")});toast("PDF saved");}
+    try{await DL.save({filename:fname,data:pdf.output("blob")});toast("PDF saved")}
     catch(e){toast(e&&e.code=="declined"?"Download cancelled":"Download is not available here. It works on the published website.")}
     return;
   }
@@ -500,52 +567,53 @@ async function downloadPDF(){
 }
 function card(o,scroll,verified){
   CUR=o;const r=o.result;
-  const top=`<div class="chead"><div class="logo" aria-hidden="true">RTA</div><div><b>Regional Training Academy</b><small>Central Region, Lahore · Course result</small></div></div>`;
   const vb=verified?`<div class="vbanner ok"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><b>Verified.</b> This result is in the official RTA records.</span></div>`:"";
+  const back=`<button class="btn ghost" type="button" id="back">${verified?"Go to RTA Results search":"Back to search"}</button>`;
   if(r!="Pass"){
     CUR=null;
-    $("cert").innerHTML=`${vb}${top}
+    $("cert").innerHTML=`<div class="cert">${vb}
+     <div class="chead"><div class="logo" aria-hidden="true">RTA</div><div><b>Regional Training Academy</b><small>Central Region, Lahore · Course result</small></div></div>
      <div class="who">
        <div class="kv"><b>Name</b><span>${esc(o.name)}</span></div>
        <div class="kv"><b>Code</b><span>${esc(o.code)}</span></div>
        <div class="kv"><b>Course</b><span>${esc(o.course)}</span></div>
        <div class="kv"><b>Result</b><span><span class="pill ${esc(r)}">${esc(r)}</span></span></div>
      </div>
-     <p class="nocard">A result card is issued only to students who have successfully completed the course.</p>
-     <div class="foot-act"><button class="btn ghost" type="button" id="back">${verified?"Go to RTA Results search":"Back to search"}</button></div>`;
-    $("back").onclick=()=>verified?exitVerify():$("search").scrollIntoView({behavior:"smooth"});
-    if(scroll)$("result").scrollIntoView({behavior:"smooth"});return;
+     <p class="nocard">A result letter is issued only to students who have successfully completed the course.</p>
+     <div class="foot-act">${back}</div></div>`;
+  }else{
+    const s=signer(o),tt=TRAINER_TITLE[o.trainer];
+    $("cert").innerHTML=`${vb}
+    <div class="letter" id="letter" style="background-image:url('${LETTERHEAD}')">
+      <div class="ldept">HUMAN RESOURCE<br>DEVELOPMENT</div>
+      <div class="lbody">
+        <p class="ldate">Date. ${esc(dmy(todayISO()))}</p>
+        <h4 class="ltitle">TO WHOM IT MAY CONCERN</h4>
+        <p>This is to certify that <b class="lname">${esc(String(o.name).toUpperCase())}</b></p>
+        <p>Designation: <b><u>${esc(sd(o.desig))}</u></b>&nbsp;&nbsp; Code No. <b><u>${esc(o.code)}</u></b>${o.area?`&nbsp;&nbsp; Area Code. <b><u>${esc(o.area)}</u></b>`:""}</p>
+        <p>${o.reg?`Registration No. <b><u>${esc(o.reg)}</u></b>&nbsp; `:""}has successfully Completed.</p>
+        <p class="lcourse">${esc(courseTitle(o.course))}</p>
+        <p>Class was held at <b>${esc(o.venue||"-")}</b> Dated: ${esc(dmy(o.from))}${o.to&&o.to!=o.from?" to "+esc(dmy(o.to)):""}<br>Course Leader ${esc(o.trainer||"-")}${tt?" ( "+esc(tt)+")":""}</p>
+      </div>
+      <div class="lsig"><b>${esc(s.name)}</b>${s.title?`<br>${esc(s.title)}`:""}<br>Central Region Lahore.</div>
+      <div class="lqr" id="qrBox"><img id="qrImg" alt="QR code to verify this result"><span>Scan to verify</span><small>${esc(certNo(o))}</small></div>
+      <div class="lfoot">Lahore Zone Western&nbsp; State Life Building #1, 2nd Floor, 23-Shahrah-e-Qaid-e-Azam, Lahore</div>
+    </div>
+    ${STAFF?`<div class="foot-act"><button class="btn" type="button" id="prBtn">Print</button><button class="btn" type="button" id="dlBtn">Download PDF</button>${back}</div>`
+      :`<div class="foot-act"><a class="btn wa" href="${approvalLink(o)}" target="_blank" rel="noopener">Request print approval</a>${back}</div>
+        <p class="appr">Printing and downloading are allowed only after approval by the RTA admin. Tap <b>Request print approval</b> to send your details on WhatsApp (0323-4215742).</p>`}`;
+    if(STAFF){
+      $("prBtn").onclick=()=>{try{window.print()}catch(e){toast("Printing is not available here. It works on the published website.")}};
+      $("dlBtn").onclick=downloadPDF;
+    }
+    drawQR(o);
   }
-  $("cert").innerHTML=`${vb}${top}
-   <div class="who">
-     <div class="kv"><b>Name</b><span>${esc(o.name)}</span></div>
-     <div class="kv"><b>Code</b><span>${esc(o.code)}</span></div>
-     <div class="kv"><b>Designation</b><span>${esc(o.desig)}</span></div>
-     <div class="kv"><b>Zone</b><span>${esc(o.zone)}${o.area?" · "+esc(o.area):""}</span></div>
-   </div>
-   <div class="congo"><h3 class="Pass">CONGRATULATIONS</h3><div class="name">${esc(o.name)}</div><div class="line"></div><p>has <strong>Successfully Completed</strong> the <strong>${esc(o.course)}</strong> course</p></div>
-   <div class="who">
-     <div class="kv"><b>Course</b><span>${esc(o.course)}</span></div>
-     <div class="kv"><b>Period</b><span class="nowrap">From ${esc(show(o.from))}</span> <span class="nowrap">to ${esc(show(o.to))}</span></div>
-     <div class="kv"><b>Venue</b><span>${esc(o.venue)}</span></div>
-     <div class="kv"><b>Course trainer</b><span>${esc(o.trainer)}</span></div>
-     ${o.marks?`<div class="kv"><b>Total marks</b><span>${esc(o.marks)}</span></div>`:""}
-   </div>
-   <div class="verify">
-     <div class="qr" id="qrBox"><img id="qrImg" alt="QR code to verify this result" width="104" height="104"></div>
-     <div class="vtext"><b>Scan to verify</b><span>Scan this QR code to check this result on the official RTA Results website.</span><span class="cno">Certificate No. ${esc(certNo(o))}</span></div>
-     ${SEAL}
-   </div>
-   <div class="foot-act"><button class="btn" type="button" id="prBtn">Print</button><button class="btn" type="button" id="dlBtn">Download PDF</button><button class="btn ghost" type="button" id="back">${verified?"Go to RTA Results search":"Back to search"}</button></div>`;
   $("back").onclick=()=>verified?exitVerify():$("search").scrollIntoView({behavior:"smooth"});
-  $("prBtn").onclick=()=>{try{window.print()}catch(e){toast("Printing is not available here. It works on the published website.")}};
-  $("dlBtn").onclick=downloadPDF;
-  drawQR(o);
   if(scroll)$("result").scrollIntoView({behavior:"smooth"});
 }
 /* Opening a QR link: #v-<code>-<course>-<date> */
 function exitVerify(){document.body.classList.remove("vmode");if(location.hash)location.hash="";
-  $("cert").innerHTML='<div class="empty-c">Search above and click a name to see the result here.</div>';CUR=null;window.scrollTo(0,0)}
+  $("cert").innerHTML='<div class="cert"><div class="empty-c">Search above and click a name to see your result letter here.</div></div>';CUR=null;window.scrollTo(0,0)}
 function checkHash(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(!h.startsWith("v-")){document.body.classList.remove("vmode");return}
@@ -583,7 +651,7 @@ const UPCOMING=[
     +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
-$("clear").onclick=()=>{$("form").reset();run();$("cert").innerHTML='<div class="empty-c">Search above and click a name to see the result here.</div>'};
+$("clear").onclick=()=>{$("form").reset();run();$("cert").innerHTML='<div class="cert"><div class="empty-c">Search above and click a name to see your result letter here.</div></div>'};
 const mb=$("menuBtn"),dr=$("drop");
 mb.onclick=()=>{const o=dr.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
 document.addEventListener("click",e=>{if(dr.classList.contains("open")&&!dr.contains(e.target)&&!mb.contains(e.target)){dr.classList.remove("open");mb.setAttribute("aria-expanded",false)}});
@@ -622,16 +690,16 @@ $("refBtn").onclick=()=>{const b=$("refBtn");b.classList.add("spin");
 /* ===== Staff sign in: only the admin and trainers can upload, add, remove or change =====
    To add a trainer: copy one line, change id, name and hash (SHA-256 of the password). */
 const USERS=[
- {id:"admin", name:"Tahir Mahmood", role:"Admin",   hash:"b958bea4209b7a50f40395f7ec276379ca25f1663d7a5658640d824c8a492177"},
- {id:"basit", name:"Abdul Basit",   role:"Trainer", hash:"51acef1255e5facebc4f8f3c083839c4223a102afb85a00f59ea8211647a9d1c"},
- {id:"jaffar",name:"Syed Jaffar Raza Naqvi", role:"Trainer", hash:"f1c4eb8002cab10802056791021fbc5c4ffb6a8635ab02ebee0b3f9ff931f274"}
+ {id:"admin", name:"Tahir Mahmood", title:"Manager LZW (RTA)", role:"Admin",   hash:"b958bea4209b7a50f40395f7ec276379ca25f1663d7a5658640d824c8a492177"},
+ {id:"basit", name:"Abdul Basit", title:"Manager HRD (RTA)", role:"Trainer", hash:"51acef1255e5facebc4f8f3c083839c4223a102afb85a00f59ea8211647a9d1c"},
+ {id:"jaffar",name:"Syed Jaffar Raza Naqvi", title:"Trainer (RTA)", role:"Trainer", hash:"f1c4eb8002cab10802056791021fbc5c4ffb6a8635ab02ebee0b3f9ff931f274"}
 ];
 let ADMIN=false;
 function setUser(u){STAFF=u||null;ADMIN=!!u;document.body.classList.toggle("admin",ADMIN);
   $("authTxt").textContent=u?"Sign out":"Sign in";$("authBtn").title=u?"Sign out":"Staff sign in";
   $("staffWho").textContent=u?"Signed in as "+u.name+" ("+u.role+") · you can upload results and manage trainers from the menu":"";
   try{u?sessionStorage.setItem("rta-user",u.id):sessionStorage.removeItem("rta-user")}catch(e){}
-  run()}
+  run();if(CUR)card(CUR,false,document.body.classList.contains("vmode"))}
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 $("authBtn").onclick=()=>{if(STAFF){setUser(null);toast("Signed out");return}
   $("inErr").textContent="";$("inForm").reset();$("inModal").classList.add("on");setTimeout(()=>$("inUser").focus(),50)};
@@ -705,7 +773,7 @@ function readResultSheet(rows){
     if(days.length){let s=0,any=false;for(const d of days){const v=parseFloat(r[d]);if(!isNaN(v)){s+=v;any=true}}if(any)marks=String(s)}
     else if(C.total>=0)marks=String(r[C.total]||"");
     const dz=norm(r[C.desig]),z=String(r[C.zone]??"").trim();
-    list.push({name,code,desig:DESIG[dz]||String(r[C.desig]??"").trim(),zone:ZONES[norm(z)]||z.toUpperCase(),
+    list.push({name,code,reg:C.reg>=0?String(r[C.reg]??"").trim():"",desig:DESIG[dz]||String(r[C.desig]??"").trim(),zone:ZONES[norm(z)]||z.toUpperCase(),
       area:String(r[C.area]??"").trim(),result:String(r[C.result]??"").trim(),marks});
   }
   return{list,meta};
