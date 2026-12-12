@@ -129,7 +129,7 @@ nav.drop a:hover{background:var(--g2)}
 </header>
 <div class="phead">
   <h2>COURSE RESULTS</h2>
-  <p>Choose your course and enter your name and code to view, print or download your result letter.</p>
+  <p>Choose your course, then type your name or code to find your result letter.</p>
 </div>
 
 <style>
@@ -144,6 +144,7 @@ nav.drop a:hover{background:var(--g2)}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--mut)}
 .req{color:var(--red);font-weight:700}
+.opt{color:var(--mut);font-weight:400;font-size:13px}
 .f input,.f select{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .btn{height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
@@ -179,8 +180,8 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
     <h3 class="ptitle">Search your result</h3>
     <div class="grid g3">
       <label class="f"><span>By course <span class="req" aria-hidden="true">*</span></span><select id="fCourse" aria-required="true"><option value="">Choose course</option></select></label>
-      <label class="f"><span>By name <span class="req" aria-hidden="true">*</span></span><input id="fName" aria-required="true" type="search" placeholder="Type your name" autocomplete="off"></label>
-      <label class="f"><span>By code <span class="req" aria-hidden="true">*</span></span><input id="fCode" aria-required="true" type="search" inputmode="numeric" placeholder="Your code no." autocomplete="off"></label>
+      <label class="f"><span>By name <span class="opt">(optional)</span></span><input id="fName" type="search" placeholder="Type your name" autocomplete="off"></label>
+      <label class="f"><span>By code <span class="opt">(optional)</span></span><input id="fCode" type="search" inputmode="numeric" placeholder="Your code no." autocomplete="off"></label>
     </div>
     <div class="acts">
       <button class="btn" type="submit">Search</button>
@@ -188,7 +189,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
       <span class="count" id="count"></span>
     </div>
     <p class="avail" id="avail">Year-2025 and 2026 Data Available</p>
-    <p class="note"><span class="req">*</span> All three fields are required.</p>
+    <p class="note"><span class="req">*</span> Course is required. Name and code help you find your result faster.</p>
     <p class="note adm-note" id="srcNote" style="margin-top:4px">Loading results…</p>
   </form>
   <aside class="panel up" aria-labelledby="upTitle2">
@@ -467,7 +468,7 @@ function setup(){
 }
 function run(){
   const c=norm($("fCourse").value),n=$("fName").value.trim().toLowerCase(),k=norm($("fCode").value);
-  NEED=!c||n.length<2||k.length<3;
+  NEED=!c;
   if(NEED){LAST=[];PAGE=0;draw();return}
   const out=DATA.filter(o=>(!c||norm(o.course)==c)&&(!n||o.name.toLowerCase().includes(n))
     &&(!k||(STAFF?norm(o.code).includes(k):norm(o.code)==k)));
@@ -481,7 +482,7 @@ function draw(){
   $("count").textContent=NEED?"":n?("Showing "+(a+1)+"–"+(a+list.length)+" of "+n+" records"):"No records found";
   $("pager").innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" class="pg${i==PAGE?" on":""}" data-p="${i}" aria-current="${i==PAGE?"page":"false"}">${i*PER+1}–${Math.min((i+1)*PER,n)}</button>`).join(""):"";
   $("tbody").innerHTML=n?list.map(o=>`<tr class="row" data-i="${DATA.indexOf(o)}"><td><button class="nm" type="button">${esc(o.name)}</button></td><td class="nowrap">${esc(o.code)}</td><td>${esc(o.desig)}</td><td>${esc(o.zone)}</td><td class="nowrap">${esc(o.course)}</td><td class="nowrap">${esc(show(o.from))}</td><td><span class="pill ${esc(o.result)}">${esc(o.result)}</span></td></tr>`).join("")
-    :NEED?`<tr><td colspan="7" class="empty">Please choose your <b>Course</b> and enter your <b>Name</b> and <b>Code</b> to see your result.</td></tr>`
+    :NEED?`<tr><td colspan="7" class="empty">Please choose your <b>Course</b> to see results. You can also type your <b>Name</b> or <b>Code</b>.</td></tr>`
     :`<tr><td colspan="7" class="empty">No result found. Please check the course, the spelling of your name and your code.</td></tr>`;
 }
 $("pager").addEventListener("click",e=>{const b=e.target.closest(".pg");if(!b)return;PAGE=+b.dataset.p;draw();
