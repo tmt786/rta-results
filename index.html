@@ -685,19 +685,19 @@ $("fCourse").addEventListener("change",run);
 for(const id of["fName","fCode"])$(id).addEventListener("input",run);
 /* ===== Faculty: add phone, email and picture (file name in the website folder) ===== */
 const FACULTY=[
- {name:"SIDDIQU E AKBAR",        title:"Principal (G.M)", phone:"", email:"", pic:"", head:true},
+ {name:"SIDDIQU E AKBAR",        title:"Principal (G.M)", phone:"0300-6899299", email:"", pic:"", head:true},
  {name:"TAHIR MAHMOOD",          title:"Manager HRD",     phone:"0323-4215742", email:"tmt786@gmail.com", pic:""},
  {name:"ABDUL BASIT",            title:"Manager HRD",     phone:"0300-4705056", email:"", pic:""},
- {name:"SYED JAFFAR RAZA NAQVI", title:"Trainer",         phone:"", email:"", pic:""},
- {name:"ASHRAF ALI",             title:"Trainer",         phone:"", email:"", pic:""},
- {name:"SAJAWAL",                title:"Trainer",         phone:"", email:"", pic:""},
- {name:"NAZAR MUHAMMAD",         title:"Trainer",         phone:"", email:"", pic:""},
- {name:"ANEES",                  title:"Trainer",         phone:"", email:"", pic:""},
- {name:"GEORGE BHATTI",          title:"Trainer",         phone:"", email:"", pic:""}
+ {name:"SYED JAFFAR RAZA NAQVI", title:"Trainer",         phone:"0300-4136578", email:"", pic:""},
+ {name:"ASHRAF ALI",             title:"",         phone:"", email:"", pic:""},
+ {name:"SAJAWAL",                title:"",         phone:"", email:"", pic:""},
+ {name:"NAZAR MUHAMMAD",         title:"",         phone:"", email:"", pic:""},
+ {name:"ANEES",                  title:"",         phone:"", email:"", pic:""},
+ {name:"GEORGE BHATTI",          title:"",         phone:"", email:"", pic:""}
 ];
 const initials=n=>String(n).split(/\s+/).filter(w=>w.length>1&&!/^(E|SYED)$/i.test(w)).slice(0,2).map(w=>w[0]).join("")||String(n)[0];
 $("facMenu").onclick=()=>{
-  $("facList").innerHTML=FACULTY.map(f=>`<li class="${f.head?"head":""}"><span class="fav">${f.pic?`<img src="${encodeURI(f.pic)}" alt="">`:esc(initials(f.name))}</span><span><div class="fname">${esc(f.name)}</div><div class="ftitle">${esc(f.title)}</div>${f.phone||f.email?`<div class="fcon">${f.phone?`<a href="tel:${esc(f.phone.replace(/[^0-9+]/g,""))}">${esc(f.phone)}</a>`:""}${f.email?`<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>`:""}</div>`:""}</span></li>`).join("");
+  $("facList").innerHTML=FACULTY.map(f=>`<li class="${f.head?"head":""}"><span class="fav">${f.pic?`<img src="${encodeURI(f.pic)}" alt="">`:esc(initials(f.name))}</span><span><div class="fname">${esc(f.name)}</div>${f.title?`<div class="ftitle">${esc(f.title)}</div>`:""}${f.phone||f.email?`<div class="fcon">${f.phone?`<a href="tel:${esc(f.phone.replace(/[^0-9+]/g,""))}">${esc(f.phone)}</a>`:""}${f.email?`<a href="mailto:${esc(f.email)}">${esc(f.email)}</a>`:""}</div>`:""}</span></li>`).join("");
   $("facModal").classList.add("on")};
 $("facClose").onclick=()=>$("facModal").classList.remove("on");
 /* ===== Downloads: put each file in the website folder and write its file name ===== */
