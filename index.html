@@ -6,7 +6,7 @@
 <title>RTA Results</title>
 <meta name="claude:search" content="A results portal for a regional training academy. Visitors search course results by course, designation, name, code, date, trainer, zone or area, then open a result letter on the letterhead with a QR code, which they can print or download as PDF; an admin signs in to upload result sheets. Green and white corporate look with a certificate-style result card, like an exam results website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Amiri+Quran&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Amiri+Quran&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: formal, proud, clear — an official results office
    IDEA: a printed course-completion certificate pinned beside a results register
@@ -111,6 +111,7 @@ nav.drop a:hover{background:var(--g2)}
 @media(min-width:861px){.ayat{flex:0 1 380px}}
 @media(max-width:860px){.ayat{flex:1 1 100%;margin:8px 0 0;order:3}.tools{order:2;margin-left:auto}}
 </style>
+<div class="stick" id="stick">
 <header>
   <div class="admin-bar" id="staffWho"></div>
   <div class="top">
@@ -149,6 +150,34 @@ nav.drop a:hover{background:var(--g2)}
     </nav>
   </div>
 </header>
+<style>
+html{scroll-padding-top:110px}
+@media(max-width:600px){html{scroll-padding-top:110px}}
+.stick{position:sticky;top:0;z-index:40;box-shadow:0 4px 14px rgba(0,40,90,.18)}
+header .ayat,header .kick,header .brand p,header .logo,header .top,header .tools,header .brand h1{transition:all .25s ease}
+.stick.compact .ayat,.stick.compact .kick,.stick.compact .brand p,.stick.compact .admin-bar{display:none!important}
+.stick.compact .top{padding-top:6px;padding-bottom:6px}
+.stick.compact .tools{flex-direction:row}
+.stick.compact .logo{width:42px;height:42px;font-size:13px}
+.stick.compact .brand h1{font-size:clamp(17px,2.2vw,24px);white-space:nowrap}
+.stick.compact .brand{flex:1 1 0}
+@media(max-width:600px){.stick.compact .brand h1{font-size:15px;white-space:normal;line-height:1.2}.stick.compact .top{flex-wrap:nowrap;gap:10px}.stick.compact .tools{gap:4px}.stick.compact .icon-btn,.stick.compact .menu-btn{width:36px;height:36px;min-width:36px}}
+.stick.compact .ntrack{min-height:38px}.stick.compact .nmove{line-height:2;font-size:16px}.stick.compact .nlabel{line-height:1.9;font-size:15px}
+@media print{.stick{position:static;box-shadow:none}}
+.notice{display:flex;align-items:stretch;background:#fff4c2;border-bottom:2px solid #e0b726;overflow:hidden;direction:ltr}
+.nlabel{flex:none;order:2;display:flex;align-items:center;gap:6px;background:#c62828;color:#fff;padding:0 16px;font:700 17px "Noto Nastaliq Urdu",serif;line-height:2.2;position:relative;z-index:1;box-shadow:-6px 0 12px rgba(0,0,0,.15)}
+.ntrack{flex:1;order:1;overflow:hidden;position:relative;min-height:46px;display:flex;align-items:center}
+.nmove{display:inline-block;white-space:nowrap;padding:0 20px;font:500 18px "Noto Nastaliq Urdu",serif;line-height:2.3;color:#5a1a00;direction:rtl;animation:nscroll var(--dur,30s) linear infinite;will-change:transform}
+.notice:hover .nmove{animation-play-state:paused}
+.nsep{color:#c62828;margin:0 18px}
+@keyframes nscroll{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
+@media (prefers-reduced-motion:reduce){.nmove{animation:none!important;white-space:normal;transform:none}}
+</style>
+<div class="notice" id="notice" aria-label="Notice">
+  <div class="ntrack"><div class="nmove" id="noticeText"></div></div>
+  <div class="nlabel">اعلان</div>
+</div>
+</div>
 <div class="phead">
   <h2>COURSE RESULTS</h2>
   <p>Choose your course, then type your name or code to find your result letter.</p>
@@ -776,6 +805,26 @@ function welcome(u){
 }
 $("welBtn").onclick=()=>$("wel").classList.remove("on");
 $("wel").addEventListener("click",e=>{if(e.target.id=="wel")$("wel").classList.remove("on")});
+/* Banner stays on top; it turns slim after scrolling down */
+{let on=false;const st=$("stick");addEventListener("scroll",()=>{const y=scrollY;if(!on&&y>90){on=true;st.classList.add("compact")}else if(on&&y<20){on=false;st.classList.remove("compact")}},{passive:true})}
+/* ===== Scrolling notice (Urdu). Admin edits the notice sheet; until it is connected, edit NOTICES here ===== */
+const NOTICES=[
+ "ایف سی (5 دن) اور ایم او ایس سی کورسز 14 دسمبر 2026 بروز پیر سے ایچ آر ڈی اکیڈمی، 23-مال روڈ، جی پی او چوک، لاہور میں شروع ہو رہے ہیں۔",
+ "اپنا رزلٹ دیکھنے کے لیے کورس منتخب کریں اور اپنا نام یا کوڈ لکھیں۔",
+ "رجسٹریشن فارم مینو میں Downloads سے حاصل کریں۔"
+];
+/* Google Sheet (published as CSV) with one notice per row in column A. Leave empty to use NOTICES above. */
+const NOTICE_CSV_URL="";
+function showNotices(list){
+  list=list.map(x=>String(x||"").trim()).filter(Boolean);
+  if(!list.length){$("notice").style.display="none";return}
+  $("notice").style.display="";
+  $("noticeText").innerHTML=list.map(esc).join('<span class="nsep">✦</span>');
+  const len=$("noticeText").textContent.length;$("noticeText").style.setProperty("--dur",Math.max(18,Math.round(len*0.28))+"s");
+}
+showNotices(NOTICES);
+if(NOTICE_CSV_URL)fetch(NOTICE_CSV_URL+(NOTICE_CSV_URL.includes("?")?"&":"?")+"t="+Date.now()).then(r=>r.ok?r.text():"").then(t=>{
+  const rows=parseCSV(t).map(r=>r[0]).filter(x=>x&&!/^notice$/i.test(x.trim()));if(rows.length)showNotices(rows)}).catch(()=>{});
 /* ===== Faculty: add phone, email and picture (file name in the website folder) ===== */
 const FACULTY=[
  {name:"SIDDIQU E AKBAR",        title:"Principal (G.M)", phone:"0300-6899299", email:"", pic:"faculty/siddiqu.jpg", head:true},
