@@ -6,7 +6,7 @@
 <title>RTA Results</title>
 <meta name="claude:search" content="A results portal for a regional training academy. Visitors search course results by course, designation, name, code, date, trainer, zone or area, then open a congratulations card they can print or download as PDF; an admin signs in to upload result sheets. Green and white corporate look with a certificate-style result card, like an exam results website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Amiri+Quran&display=swap" rel="stylesheet">
 <style>
 /* VOICE: formal, proud, clear — an official results office
    IDEA: a printed course-completion certificate pinned beside a results register
@@ -31,7 +31,7 @@ button,input,select{font:inherit;font-size:16px}
 <body>
 
 <style>
-header{background:var(--g);color:#fff}
+header{color:#fff;position:relative;background-color:#0b5a42;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.07' stroke-width='1.2'%3E%3Cpath d='M32 6l7.5 18.5L58 32l-18.5 7.5L32 58l-7.5-18.5L6 32l18.5-7.5z'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3Crect x='17' y='17' width='30' height='30'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#0e6b4f 0%,#0a4f3a 60%,#083d2d 100%);border-bottom:4px solid var(--gold)}
 .top{display:flex;align-items:center;gap:16px;padding:14px max(5vw,16px);position:relative}
 .logo{width:58px;height:58px;flex:none;border-radius:50%;background:#fff;color:var(--g);display:grid;place-items:center;font:700 18px Outfit,sans-serif;box-shadow:0 0 0 3px var(--gold)}
 .brand{flex:1}
@@ -74,10 +74,19 @@ nav.drop{display:none;position:absolute;right:max(5vw,16px);top:calc(100% - 6px)
 nav.drop.open{display:block}
 nav.drop a{display:block;padding:12px 14px;border-radius:8px;color:inherit;text-decoration:none}
 nav.drop a:hover{background:var(--g2)}
-.hero{padding:6px max(5vw,16px) 28px}
-.hero h2{font-size:clamp(34px,6vw,52px);letter-spacing:.06em}
-.hero h2::after{content:"";display:block;width:120px;height:3px;background:var(--gold);margin-top:10px}
-.hero p{margin:10px 0 0;opacity:.9;max-width:60ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding:10px max(5vw,16px) 44px;max-width:1300px;margin:0 auto}
+.kick{display:inline-block;font-size:13px;font-weight:600;color:#f3d991;border:1px solid rgba(243,217,145,.45);border-radius:99px;padding:3px 12px;margin-bottom:12px}
+.hero h2{font-size:clamp(32px,5vw,50px);letter-spacing:.01em}
+.hero h2::after{content:"";display:block;width:96px;height:3px;background:var(--gold);margin-top:14px}
+.hero p{margin:14px 0 0;opacity:.92;max-width:52ch;font-size:16px}
+.ayat{position:relative;text-align:center;padding:22px 20px 18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(201,154,46,.55);box-shadow:inset 0 0 0 6px rgba(201,154,46,.08)}
+.ayat::before,.ayat::after{content:"";position:absolute;width:26px;height:26px;border:2px solid var(--gold);opacity:.9}
+.ayat::before{top:8px;left:8px;border-right:0;border-bottom:0;border-top-left-radius:8px}
+.ayat::after{bottom:8px;right:8px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.ar{font-family:"Amiri Quran",Amiri,"Traditional Arabic",serif;font-size:clamp(40px,6vw,62px);line-height:1.5;color:#f3d991;direction:rtl;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.tr{font-size:15px;opacity:.95;margin-top:2px}
+.ref{font-size:13px;opacity:.75;margin-top:2px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:20px;padding-bottom:36px}}
 </style>
 <header>
   <div class="admin-bar" id="staffWho"></div>
@@ -106,8 +115,16 @@ nav.drop a:hover{background:var(--g2)}
     </nav>
   </div>
   <div class="hero">
-    <h2>RESULTS</h2>
-    <p>Find a course result by any detail below. Click a name to see the result card.</p>
+    <div>
+      <span class="kick">Official results portal</span>
+      <h2>Course Results</h2>
+      <p>Choose your course and enter your name and code to view, print or download your result card.</p>
+    </div>
+    <div class="ayat" lang="ar">
+      <div class="ar">رَّبِّ زِدْنِي عِلْمًا</div>
+      <div class="tr">"My Lord, increase me in knowledge."</div>
+      <div class="ref">Surah Ta-Ha 20:114</div>
+    </div>
   </div>
 </header>
 
@@ -117,7 +134,7 @@ nav.drop a:hover{background:var(--g2)}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--mut)}
-.req{color:var(--red);font-weight:500;font-size:13px}
+.req{color:var(--red);font-weight:700}
 body.admin .req{display:none}
 .f input,.f select{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
@@ -126,28 +143,43 @@ body.admin .req{display:none}
 :root[data-theme=dark] .btn.ghost{color:#7fd1b0;border-color:#7fd1b0}
 .count{margin-left:auto;color:var(--mut);font-size:14px}
 .note{font-size:13px;color:var(--mut);margin:12px 0 0}
+.sgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.ptitle{font-size:20px;margin-bottom:14px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:700px){.g3{grid-template-columns:minmax(0,1fr)}}
+.up{border-top:4px solid var(--gold)}
+.ulist{list-style:none;margin:0;padding:0}
+.ulist li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ulist li:first-child{padding-top:0}
+.cbadge{grid-row:span 2;align-self:center;background:var(--g);color:#fff;font:600 15px Outfit,sans-serif;border-radius:10px;padding:10px 12px;min-width:64px;text-align:center}
+.uwhen{font-weight:600}.uby{color:var(--mut);font-size:14px}
+.uvenue{margin:12px 0 0;font-weight:600;color:var(--g)}
+:root[data-theme=dark] .uvenue{color:#7fd1b0}
 </style>
 <section class="band" id="search" style="padding-top:0">
- <div class="wrap">
+ <div class="wrap sgrid">
   <form class="panel" id="form">
-    <div class="grid">
-      <label class="f">By course <span class="req">(required)</span><select id="fCourse" aria-required="true"><option value="">All courses</option></select></label>
-      <label class="f">By designation<select id="fDesig"><option value="">All designations</option></select></label>
-      <label class="f">By name <span class="req">(required)</span><input id="fName" aria-required="true" type="search" placeholder="Type a name" autocomplete="off"></label>
-      <label class="f">By code<input id="fCode" type="search" placeholder="e.g. 10452" autocomplete="off"></label>
-      <label class="f">By date<input id="fDate" type="date"></label>
-      <label class="f">By trainer<select id="fTrainer"><option value="">All trainers</option></select></label>
-      <label class="f">By zone<select id="fZone"><option value="">All zones</option></select></label>
-      <label class="f">By area<input id="fArea" type="search" placeholder="Area code" autocomplete="off"></label>
-      <label class="f">By year<select id="fYear"><option value="">All years</option></select></label>
+    <h3 class="ptitle">Search your result</h3>
+    <div class="grid g3">
+      <label class="f"><span>By course <span class="req" aria-hidden="true">*</span></span><select id="fCourse" aria-required="true"><option value="">Choose course</option></select></label>
+      <label class="f"><span>By name <span class="req" aria-hidden="true">*</span></span><input id="fName" aria-required="true" type="search" placeholder="Type your name" autocomplete="off"></label>
+      <label class="f"><span>By code <span class="req" aria-hidden="true">*</span></span><input id="fCode" aria-required="true" type="search" inputmode="numeric" placeholder="Your code no." autocomplete="off"></label>
     </div>
     <div class="acts">
       <button class="btn" type="submit">Search</button>
       <button class="btn ghost" type="button" id="clear">Clear</button>
       <span class="count" id="count"></span>
     </div>
-    <p class="note" id="srcNote">Loading results…</p>
+    <p class="note"><span class="req">*</span> All three fields are required.</p>
+    <p class="note" id="srcNote" style="margin-top:4px">Loading results…</p>
   </form>
+  <aside class="panel up" aria-labelledby="upTitle2">
+    <h3 class="ptitle" id="upTitle2">Upcoming courses</h3>
+    <ul class="ulist" id="upList"></ul>
+    <p class="uvenue">At HRD Academy, Lahore</p>
+    <p class="note">Check here for the next course dates.</p>
+  </aside>
  </div>
 </section>
 
@@ -381,19 +413,15 @@ function fillSelect(el,vals){const cur=el.value;el.length=1;for(const v of vals)
 function uniq(k){return[...new Set(DATA.map(o=>o[k]).filter(Boolean))].sort()}
 function setup(){
   fillSelect($("fCourse"),[...new Set([...COURSES,...uniq("course")])]);
-  fillSelect($("fDesig"),uniq("desig"));fillSelect($("fTrainer"),uniq("trainer"));
-  fillSelect($("fZone"),uniq("zone"));fillSelect($("fYear"),uniq("year").reverse());
+
   run();
 }
 function run(){
-  const c=norm($("fCourse").value),d=$("fDesig").value,n=$("fName").value.trim().toLowerCase(),
-        k=$("fCode").value.trim().toLowerCase(),dt=$("fDate").value,t=$("fTrainer").value,
-        z=$("fZone").value,a=$("fArea").value.trim().toLowerCase(),y=$("fYear").value;
-  NEED=!STAFF&&(!c||n.length<2);
+  const c=norm($("fCourse").value),n=$("fName").value.trim().toLowerCase(),k=norm($("fCode").value);
+  NEED=!STAFF&&(!c||n.length<2||k.length<3);
   if(NEED){LAST=[];PAGE=0;draw();return}
-  const out=DATA.filter(o=>(!c||norm(o.course)==c)&&(!d||o.desig==d)&&(!n||o.name.toLowerCase().includes(n))
-    &&(!k||String(o.code).toLowerCase().includes(k))&&(!dt||(o.from<=dt&&dt<=o.to))&&(!t||o.trainer==t)
-    &&(!z||o.zone==z)&&(!a||o.area.toLowerCase().includes(a))&&(!y||o.year==y));
+  const out=DATA.filter(o=>(!c||norm(o.course)==c)&&(!n||o.name.toLowerCase().includes(n))
+    &&(!k||(STAFF?norm(o.code).includes(k):norm(o.code)==k)));
   LAST=out;PAGE=0;draw();
   if(out.length==1)card(out[0],false);
 }
@@ -404,8 +432,8 @@ function draw(){
   $("count").textContent=NEED?"":n?("Showing "+(a+1)+"–"+(a+list.length)+" of "+n+" records"):"No records found";
   $("pager").innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" class="pg${i==PAGE?" on":""}" data-p="${i}" aria-current="${i==PAGE?"page":"false"}">${i*PER+1}–${Math.min((i+1)*PER,n)}</button>`).join(""):"";
   $("tbody").innerHTML=n?list.map(o=>`<tr class="row" data-i="${DATA.indexOf(o)}"><td><button class="nm" type="button">${esc(o.name)}</button></td><td class="nowrap">${esc(o.code)}</td><td>${esc(o.desig)}</td><td>${esc(o.zone)}</td><td class="nowrap">${esc(o.course)}</td><td class="nowrap">${esc(show(o.from))}</td><td><span class="pill ${esc(o.result)}">${esc(o.result)}</span></td></tr>`).join("")
-    :NEED?`<tr><td colspan="7" class="empty">Please choose a <b>Course</b> and type a <b>Name</b> (at least 2 letters) to see results.</td></tr>`
-    :`<tr><td colspan="7" class="empty">No result found. Check the course and the spelling of the name.</td></tr>`;
+    :NEED?`<tr><td colspan="7" class="empty">Please choose your <b>Course</b> and enter your <b>Name</b> and <b>Code</b> to see your result.</td></tr>`
+    :`<tr><td colspan="7" class="empty">No result found. Please check the course, the spelling of your name and your code.</td></tr>`;
 }
 $("pager").addEventListener("click",e=>{const b=e.target.closest(".pg");if(!b)return;PAGE=+b.dataset.p;draw();
   document.querySelector(".reg").scrollIntoView({behavior:"smooth",block:"start"})});
@@ -511,8 +539,19 @@ window.addEventListener("hashchange",checkHash);
 
 $("tbody").addEventListener("click",e=>{const tr=e.target.closest("tr.row");if(tr)card(DATA[+tr.dataset.i],true)});
 $("form").addEventListener("submit",e=>{e.preventDefault();run()});
-for(const id of["fCourse","fDesig","fDate","fTrainer","fZone","fYear"])$(id).addEventListener("change",run);
-for(const id of["fName","fCode","fArea"])$(id).addEventListener("input",run);
+$("fCourse").addEventListener("change",run);
+for(const id of["fName","fCode"])$(id).addEventListener("input",run);
+/* ===== Upcoming courses: edit this list for new courses ===== */
+const UPCOMING=[
+ {course:"F.C",  start:"2026-12-14", trainer:"Abdul Basit"},
+ {course:"MOSC", start:"2026-12-14", trainer:"Tahir Mahmood"}
+];
+{
+  const d=new Date(),today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const past=new Date(d.getTime()-6*864e5),cut=past.getFullYear()+"-"+String(past.getMonth()+1).padStart(2,"0")+"-"+String(past.getDate()).padStart(2,"0");
+  const list=UPCOMING.filter(u=>u.start>=cut).sort((a,b)=>a.start<b.start?-1:1);
+  $("upList").innerHTML=list.length?list.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))}</span><span class="uby">By ${esc(u.trainer)}</span></li>`).join(""):'<li style="display:block">New course dates will be announced here.</li>';
+}
 $("clear").onclick=()=>{$("form").reset();run();$("cert").innerHTML='<div class="empty-c">Search above and click a name to see the result here.</div>'};
 const mb=$("menuBtn"),dr=$("drop");
 mb.onclick=()=>{const o=dr.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
