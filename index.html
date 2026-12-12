@@ -80,7 +80,7 @@ nav.drop a:hover{background:var(--g2)}
 .hero p{margin:10px 0 0;opacity:.9;max-width:60ch}
 </style>
 <header>
-  <div class="admin-bar">Admin mode: you can upload results and manage trainers from the menu</div>
+  <div class="admin-bar" id="staffWho"></div>
   <div class="top">
     <div class="logo" aria-hidden="true">RTA</div>
     <div class="brand">
@@ -118,6 +118,8 @@ nav.drop a:hover{background:var(--g2)}
 @media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.grid{grid-template-columns:minmax(0,1fr)}}
 label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:var(--mut)}
+.req{color:var(--red);font-weight:500;font-size:13px}
+body.admin .req{display:none}
 .f input,.f select{height:46px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);color:var(--ink)}
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
 .btn{height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
@@ -130,9 +132,9 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
  <div class="wrap">
   <form class="panel" id="form">
     <div class="grid">
-      <label class="f">By course<select id="fCourse"><option value="">All courses</option></select></label>
+      <label class="f">By course <span class="req">(required)</span><select id="fCourse" aria-required="true"><option value="">All courses</option></select></label>
       <label class="f">By designation<select id="fDesig"><option value="">All designations</option></select></label>
-      <label class="f">By name<input id="fName" type="search" placeholder="Type a name" autocomplete="off"></label>
+      <label class="f">By name <span class="req">(required)</span><input id="fName" aria-required="true" type="search" placeholder="Type a name" autocomplete="off"></label>
       <label class="f">By code<input id="fCode" type="search" placeholder="e.g. 10452" autocomplete="off"></label>
       <label class="f">By date<input id="fDate" type="date"></label>
       <label class="f">By trainer<select id="fTrainer"><option value="">All trainers</option></select></label>
@@ -165,10 +167,12 @@ tr.row:hover td{background:var(--g2)}
 .pg{min-height:44px;min-width:80px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-weight:600;cursor:pointer;white-space:nowrap}
 .pg:hover{border-color:var(--g)}
 .pg.on{background:var(--g);border-color:var(--g);color:#fff}
+body.vmode #search,body.vmode #list,body.vmode .hero p,body.vmode #result>.wrap>h3{display:none}
+body.vmode #result{padding-top:28px}
 .empty{padding:36px;text-align:center;color:var(--mut)}
 .nowrap{white-space:nowrap}
 </style>
-<section class="band" style="padding-top:0">
+<section class="band" id="list" style="padding-top:0">
  <div class="wrap">
   <h3 style="font-size:22px;margin-bottom:12px">Results</h3>
   <div class="reg scroll">
@@ -235,7 +239,8 @@ footer{background:var(--g);color:#fff;margin-top:20px}
 footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px}
 footer h3{font-size:20px;margin-bottom:8px}
 footer p{margin:0 0 8px;opacity:.9;font-size:15px}
-.credit{border-top:1px solid rgba(255,255,255,.25);padding:14px max(5vw,16px);font-size:14px;text-align:center}
+.credit{border-top:1px solid rgba(255,255,255,.25);padding:14px max(5vw,16px);font-size:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.me{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);flex:none}
 @media(max-width:700px){footer .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
 <div class="modal" id="upModal" role="dialog" aria-modal="true" aria-labelledby="upTitle">
@@ -256,10 +261,10 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
 </div>
 <div class="modal" id="inModal" role="dialog" aria-modal="true" aria-labelledby="inTitle">
  <form class="mbox" id="inForm" style="width:min(420px,100%)">
-  <h3 id="inTitle">Admin sign in</h3>
-  <p class="sub">Only the admin can upload results and manage trainers. Everyone else can search, view, print and download results.</p>
+  <h3 id="inTitle">Staff sign in</h3>
+  <p class="sub">For the admin and trainers only. Signed-in staff can upload results and manage trainers. Everyone else can search, view, print and download results.</p>
   <div class="mgrid" style="grid-template-columns:minmax(0,1fr)">
-   <label class="f">Username<input id="inUser" type="text" autocomplete="username" required></label>
+   <label class="f">ID<input id="inUser" type="text" autocomplete="username" required></label>
    <label class="f">Password<input id="inPass" type="password" autocomplete="current-password" required></label>
   </div>
   <p class="err" id="inErr" role="alert"></p>
@@ -288,7 +293,7 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
       <p>Training Academy, Mall Road, Lahore</p>
     </div>
   </div></div>
-  <div class="credit">Created by Tahir Mahmood (Manager HRD) · RTA Central Region Lahore</div>
+  <div class="credit"><img class="me" src="data:image/jpeg;base64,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" alt="Tahir Mahmood" width="40" height="40"><span>Created by Tahir Mahmood (Manager HRD) · RTA Central Region Lahore</span></div>
 </footer>
 
 <script>
@@ -390,27 +395,30 @@ function run(){
   const c=norm($("fCourse").value),d=$("fDesig").value,n=$("fName").value.trim().toLowerCase(),
         k=$("fCode").value.trim().toLowerCase(),dt=$("fDate").value,t=$("fTrainer").value,
         z=$("fZone").value,a=$("fArea").value.trim().toLowerCase(),y=$("fYear").value;
+  NEED=!STAFF&&(!c||n.length<2);
+  if(NEED){LAST=[];PAGE=0;draw();return}
   const out=DATA.filter(o=>(!c||norm(o.course)==c)&&(!d||o.desig==d)&&(!n||o.name.toLowerCase().includes(n))
     &&(!k||String(o.code).toLowerCase().includes(k))&&(!dt||(o.from<=dt&&dt<=o.to))&&(!t||o.trainer==t)
     &&(!z||o.zone==z)&&(!a||o.area.toLowerCase().includes(a))&&(!y||o.year==y));
   LAST=out;PAGE=0;draw();
   if(out.length==1)card(out[0],false);
 }
-const PER=25;let LAST=[],PAGE=0;
+const PER=25;let LAST=[],PAGE=0,NEED=true,STAFF=null;
 function draw(){
   const out=LAST,n=out.length,pages=Math.ceil(n/PER);if(PAGE>=pages)PAGE=Math.max(0,pages-1);
   const a=PAGE*PER,list=out.slice(a,a+PER);
-  $("count").textContent=n?("Showing "+(a+1)+"–"+(a+list.length)+" of "+n+" records"):"0 of "+DATA.length+" records";
+  $("count").textContent=NEED?"":n?("Showing "+(a+1)+"–"+(a+list.length)+" of "+n+" records"):"No records found";
   $("pager").innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" class="pg${i==PAGE?" on":""}" data-p="${i}" aria-current="${i==PAGE?"page":"false"}">${i*PER+1}–${Math.min((i+1)*PER,n)}</button>`).join(""):"";
   $("tbody").innerHTML=n?list.map(o=>`<tr class="row" data-i="${DATA.indexOf(o)}"><td><button class="nm" type="button">${esc(o.name)}</button></td><td class="nowrap">${esc(o.code)}</td><td>${esc(o.desig)}</td><td>${esc(o.zone)}</td><td class="nowrap">${esc(o.course)}</td><td class="nowrap">${esc(show(o.from))}</td><td><span class="pill ${esc(o.result)}">${esc(o.result)}</span></td></tr>`).join("")
-    :`<tr><td colspan="7" class="empty">No result found. Try fewer search details.</td></tr>`;
+    :NEED?`<tr><td colspan="7" class="empty">Please choose a <b>Course</b> and type a <b>Name</b> (at least 2 letters) to see results.</td></tr>`
+    :`<tr><td colspan="7" class="empty">No result found. Check the course and the spelling of the name.</td></tr>`;
 }
 $("pager").addEventListener("click",e=>{const b=e.target.closest(".pg");if(!b)return;PAGE=+b.dataset.p;draw();
   document.querySelector(".reg").scrollIntoView({behavior:"smooth",block:"start"})});
 const SEAL=`<svg class="seal" viewBox="0 0 100 100" aria-hidden="true"><g fill="#c99a2e">${Array.from({length:24},(_,i)=>`<circle cx="${50+44*Math.cos(i*Math.PI/12)}" cy="${50+44*Math.sin(i*Math.PI/12)}" r="7"/>`).join("")}<circle cx="50" cy="50" r="43"/></g><circle cx="50" cy="50" r="34" fill="none" stroke="#fff" stroke-width="2"/><text x="50" y="47" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="700" font-size="17" fill="#fff">RTA</text><text x="50" y="64" text-anchor="middle" font-family="Inter,sans-serif" font-size="9" fill="#fff">LAHORE</text></svg>`;
 let CUR=null;
 /* ===== Website address used inside the QR code. After putting the site on Vercel, write its address here, e.g. "https://rta-results.vercel.app/" ===== */
-const SITE_URL="";
+const SITE_URL="https://rta-results.vercel.app/";
 const PREVIEW_URL="https://claude.ai/artifact/RgYb7VMTdYoQJW19p6z2gf";
 const siteURL=()=>SITE_URL||(/^https?:$/.test(location.protocol)&&!/claude|anthropic|usercontent/.test(location.hostname)?location.origin+location.pathname:PREVIEW_URL);
 const ckey=c=>norm(c);
@@ -463,8 +471,8 @@ function card(o,scroll,verified){
        <div class="kv"><b>Result</b><span><span class="pill ${esc(r)}">${esc(r)}</span></span></div>
      </div>
      <p class="nocard">A result card is issued only to students who have successfully completed the course.</p>
-     <div class="foot-act"><button class="btn ghost" type="button" id="back">Back to search</button></div>`;
-    $("back").onclick=()=>$("search").scrollIntoView({behavior:"smooth"});
+     <div class="foot-act"><button class="btn ghost" type="button" id="back">${verified?"Go to RTA Results search":"Back to search"}</button></div>`;
+    $("back").onclick=()=>verified?exitVerify():$("search").scrollIntoView({behavior:"smooth"});
     if(scroll)$("result").scrollIntoView({behavior:"smooth"});return;
   }
   $("cert").innerHTML=`${vb}${top}
@@ -487,19 +495,23 @@ function card(o,scroll,verified){
      <div class="vtext"><b>Scan to verify</b><span>Scan this QR code to check this result on the official RTA Results website.</span><span class="cno">Certificate No. ${esc(certNo(o))}</span></div>
      ${SEAL}
    </div>
-   <div class="foot-act"><button class="btn" type="button" id="prBtn">Print</button><button class="btn" type="button" id="dlBtn">Download PDF</button><button class="btn ghost" type="button" id="back">Back to search</button></div>`;
-  $("back").onclick=()=>$("search").scrollIntoView({behavior:"smooth"});
+   <div class="foot-act"><button class="btn" type="button" id="prBtn">Print</button><button class="btn" type="button" id="dlBtn">Download PDF</button><button class="btn ghost" type="button" id="back">${verified?"Go to RTA Results search":"Back to search"}</button></div>`;
+  $("back").onclick=()=>verified?exitVerify():$("search").scrollIntoView({behavior:"smooth"});
   $("prBtn").onclick=()=>{try{window.print()}catch(e){toast("Printing is not available here. It works on the published website.")}};
   $("dlBtn").onclick=downloadPDF;
   drawQR(o);
   if(scroll)$("result").scrollIntoView({behavior:"smooth"});
 }
 /* Opening a QR link: #v-<code>-<course>-<date> */
+function exitVerify(){document.body.classList.remove("vmode");if(location.hash)location.hash="";
+  $("cert").innerHTML='<div class="empty-c">Search above and click a name to see the result here.</div>';CUR=null;window.scrollTo(0,0)}
 function checkHash(){
-  const h=decodeURIComponent(location.hash.slice(1));if(!h.startsWith("v-"))return;
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(!h.startsWith("v-")){document.body.classList.remove("vmode");return}
+  document.body.classList.add("vmode");
   const o=DATA.find(x=>vHash(x)==h);
   if(o)card(o,true,true);
-  else{CUR=null;$("cert").innerHTML=`<div class="vbanner bad"><span><b>Not found.</b> This certificate is not in the RTA records. Please contact the Academy.</span></div>`;$("result").scrollIntoView({behavior:"smooth"})}
+  else{CUR=null;$("cert").innerHTML=`<div class="vbanner bad"><span><b>Not found.</b> This certificate is not in the RTA records. Please contact the Academy.</span></div><div class="foot-act"><button class="btn ghost" type="button" id="back">Go to RTA Results search</button></div>`;$("back").onclick=exitVerify;$("result").scrollIntoView({behavior:"smooth"})}
 }
 window.addEventListener("hashchange",checkHash);
 
@@ -543,24 +555,29 @@ function loadSheet(){
 $("refBtn").onclick=()=>{const b=$("refBtn");b.classList.add("spin");
   loadSheet().then(()=>{setTimeout(()=>b.classList.remove("spin"),400);toast("Results refreshed: "+DATA.length+" records")})};
 
-/* ===== Admin sign in (only the admin can upload or change) ===== */
-const ADMIN_USER="admin";
-const ADMIN_HASH="b958bea4209b7a50f40395f7ec276379ca25f1663d7a5658640d824c8a492177"; /* password: RTA@2026 */
+/* ===== Staff sign in: only the admin and trainers can upload, add, remove or change =====
+   To add a trainer: copy one line, change id, name and hash (SHA-256 of the password). */
+const USERS=[
+ {id:"admin", name:"Tahir Mahmood", role:"Admin",   hash:"b958bea4209b7a50f40395f7ec276379ca25f1663d7a5658640d824c8a492177"},
+ {id:"basit", name:"Abdul Basit",   role:"Trainer", hash:"51acef1255e5facebc4f8f3c083839c4223a102afb85a00f59ea8211647a9d1c"},
+ {id:"jaffar",name:"Syed Jaffar Raza Naqvi", role:"Trainer", hash:"f1c4eb8002cab10802056791021fbc5c4ffb6a8635ab02ebee0b3f9ff931f274"}
+];
 let ADMIN=false;
-try{ADMIN=sessionStorage.getItem("rta-admin")==="1"}catch(e){}
-function setAdmin(on){ADMIN=on;document.body.classList.toggle("admin",on);
-  $("authTxt").textContent=on?"Sign out":"Sign in";$("authBtn").title=on?"Sign out":"Admin sign in";
-  try{on?sessionStorage.setItem("rta-admin","1"):sessionStorage.removeItem("rta-admin")}catch(e){}}
+function setUser(u){STAFF=u||null;ADMIN=!!u;document.body.classList.toggle("admin",ADMIN);
+  $("authTxt").textContent=u?"Sign out":"Sign in";$("authBtn").title=u?"Sign out":"Staff sign in";
+  $("staffWho").textContent=u?"Signed in as "+u.name+" ("+u.role+") · you can upload results and manage trainers from the menu":"";
+  try{u?sessionStorage.setItem("rta-user",u.id):sessionStorage.removeItem("rta-user")}catch(e){}
+  run()}
 async function sha(t){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
-$("authBtn").onclick=()=>{if(ADMIN){setAdmin(false);toast("Signed out");return}
+$("authBtn").onclick=()=>{if(STAFF){setUser(null);toast("Signed out");return}
   $("inErr").textContent="";$("inForm").reset();$("inModal").classList.add("on");setTimeout(()=>$("inUser").focus(),50)};
 $("inCancel").onclick=()=>$("inModal").classList.remove("on");
 $("inForm").addEventListener("submit",async e=>{e.preventDefault();
-  let ok=false;try{ok=$("inUser").value.trim().toLowerCase()==ADMIN_USER&&await sha($("inPass").value)==ADMIN_HASH}catch(err){}
-  if(ok){$("inModal").classList.remove("on");setAdmin(true);toast("Welcome, Admin")}
-  else $("inErr").textContent="Wrong username or password."});
-setAdmin(ADMIN);
-const needAdmin=()=>{if(ADMIN)return true;toast("Only the admin can do this. Please sign in.");return false};
+  let u=null;try{const id=$("inUser").value.trim().toLowerCase(),h=await sha($("inPass").value);u=USERS.find(x=>x.id==id&&x.hash==h)||null}catch(err){}
+  if(u){$("inModal").classList.remove("on");setUser(u);toast("Welcome, "+u.name)}
+  else $("inErr").textContent="Wrong ID or password."});
+{let id=null;try{id=sessionStorage.getItem("rta-user")}catch(e){}setUser(USERS.find(x=>x.id==id)||null)}
+const needAdmin=()=>{if(STAFF)return true;toast("Only signed-in trainers and the admin can do this.");return false};
 
 /* ===== Trainers list (add / remove, saved on this device) ===== */
 const TKEY="rta-trainers-v1";
@@ -665,7 +682,7 @@ $("fileIn").addEventListener("change",async e=>{
     $("mCourse").innerHTML=COURSES.map(c=>`<option>${esc(c)}</option>`).join("");$("mCourse").value=meta.course||COURSES[0];
     $("mVenue").value=meta.venue||"Training Academy, Mall Road, Lahore";
     $("mFrom").value=meta.from||"";$("mTo").value=meta.to||meta.from||"";
-    fillTrainerSel(meta.trainer);
+    fillTrainerSel(meta.trainer||(STAFF&&STAFF.role=="Trainer"?STAFF.name:""));
     $("upModal").classList.add("on");
   }catch(err){toast("Could not read this file. Please upload an .xlsx or .csv file.")}
 });
