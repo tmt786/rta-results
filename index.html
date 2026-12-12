@@ -178,7 +178,8 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .ulist li:first-child{padding-top:0}
 .cbadge{grid-row:span 2;align-self:center;background:#c62828;box-shadow:0 2px 0 #8e1b1b;color:#fff;font:600 14px Outfit,sans-serif;border-radius:10px;padding:9px 10px;min-width:92px;text-align:center;white-space:nowrap}
 .ulist li{align-items:center}
-.uwhen{font-weight:600}.uby{color:var(--mut);font-size:14px}
+.uwhen{font-weight:600}
+.uph{color:#c62828;font-weight:700;text-decoration:none;white-space:nowrap}.uby{color:var(--mut);font-size:14px}
 .ulist li.vnote{display:block;font-weight:600;color:var(--g);background:var(--g2);border-radius:10px;padding:10px 12px;margin:10px 0;border:0;text-align:center;font-size:14px}
 .blink{text-align:center;background:#ffd84d;color:#b3261e;border-radius:10px;padding:10px 12px;letter-spacing:.06em;box-shadow:0 2px 0 #e0b726;animation:blink 1.2s ease-in-out infinite}
 @keyframes blink{0%,100%{color:#b3261e}50%{color:rgba(179,38,30,.15)}}
@@ -686,7 +687,7 @@ for(const id of["fName","fCode"])$(id).addEventListener("input",run);
 const FACULTY=[
  {name:"SIDDIQU E AKBAR",        title:"Principal (G.M)", phone:"", email:"", pic:"", head:true},
  {name:"TAHIR MAHMOOD",          title:"Manager HRD",     phone:"0323-4215742", email:"tmt786@gmail.com", pic:""},
- {name:"ABDUL BASIT",            title:"Manager HRD",     phone:"", email:"", pic:""},
+ {name:"ABDUL BASIT",            title:"Manager HRD",     phone:"0300-4705956", email:"", pic:""},
  {name:"SYED JAFFAR RAZA NAQVI", title:"Trainer",         phone:"", email:"", pic:""},
  {name:"ASHRAF ALI",             title:"Trainer",         phone:"", email:"", pic:""},
  {name:"SAJAWAL",                title:"Trainer",         phone:"", email:"", pic:""},
@@ -709,8 +710,8 @@ $("dlMenu").onclick=()=>{
 $("dlClose").onclick=()=>$("dlModal").classList.remove("on");
 /* ===== Upcoming courses: edit this list for new courses ===== */
 const UPCOMING=[
- {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit"},
- {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood"}
+ {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705956"},
+ {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742"}
 ];
 {
   const d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
@@ -718,7 +719,7 @@ const UPCOMING=[
   const wd=x=>{const [y,m,dd]=x.split("-").map(Number);return["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(y,m-1,dd).getDay()]};
   const sch=UPCOMING.filter(u=>u.start&&u.start>=cut).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
   const ns=UPCOMING.filter(u=>!(u.start&&u.start>=cut));
-  $("upList").innerHTML=sch.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})</span><span class="uby">By ${esc(u.trainer)}</span></li>`).join("")
+  $("upList").innerHTML=sch.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span></li>`).join("")
     +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
