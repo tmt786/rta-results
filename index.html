@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RTA Results</title>
 <meta name="claude:search" content="A results portal for a regional training academy. Visitors search course results by course, designation, name, code, date, trainer, zone or area, then open a result letter on the letterhead with a QR code, which they can print or download as PDF; an admin signs in to upload result sheets. Green and white corporate look with a certificate-style result card, like an exam results website.">
@@ -14,7 +15,7 @@
    COLOUR and TYPE: academy green field, white paper, ink, gold seal; Outfit + Inter, script for the name
    LAYOUT: green header band with search panel, register table, certificate below */
 :root{color-scheme:light dark;--bg:light-dark(#f4f7f5,#0b1512);--paper:light-dark(#ffffff,#13211c);--ink:light-dark(#10231c,#e8f1ec);--mut:light-dark(#4d6359,#9db3a8);--line:light-dark(#d6e2dc,#25382f);--g:#0e6b4f;--g2:light-dark(#e3f1ea,#163028);--gold:#c99a2e;--red:#c8432f;--amb:#b7791f}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -80,7 +81,6 @@ nav.drop button:hover{background:var(--g2)}
 .flist li.head .fav{width:74px;height:74px;font-size:22px}
 .fname{font-weight:700;letter-spacing:.02em}.ftitle{color:var(--mut);font-size:14px}
 .fcon{font-size:14px;margin-top:2px;display:flex;flex-wrap:wrap;gap:4px 14px}.fcon a{color:var(--g);text-decoration:none;font-weight:600;white-space:nowrap}
-:root[data-theme=dark] .fcon a{color:#7fd1b0}
 .wel{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(6,30,60,.55);backdrop-filter:blur(3px)}
 .wel.on{display:flex}
 .wcard{position:relative;width:min(520px,100%);text-align:center;color:#fff;border-radius:24px;padding:34px 26px 28px;background:linear-gradient(135deg,#1c7fc4 0%,#2b98dc 35%,#0e6b4f 75%,#c99a2e 100%);box-shadow:0 30px 70px rgba(0,0,0,.4),inset 0 0 0 3px rgba(255,255,255,.25);animation:wpop .45s cubic-bezier(.2,1.4,.4,1)}
@@ -201,7 +201,6 @@ header .ayat,header .kick,header .brand p,header .logo,header .top,header .tools
 <style>
 .phead{max-width:1300px;margin:0 auto;padding:22px max(5vw,16px) 16px;display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px}
 .phead h2{font-size:clamp(24px,3vw,32px);letter-spacing:.06em;color:#0f5f9e;text-shadow:0 2px 3px rgba(15,95,158,.25)}
-:root[data-theme=dark] .phead h2{color:#7cc7f2}
 .phead h2::after{content:"";display:block;width:72px;height:3px;background:var(--gold);margin-top:8px}
 .phead p{margin:0;color:var(--mut);font-size:15px}
 .panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,3vw,28px);margin-top:0;position:relative;box-shadow:0 10px 30px rgba(14,107,79,.08)}
@@ -215,7 +214,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;margin-bottom:6px}
 .btn{height:46px;padding:0 20px;border-radius:10px;border:0;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--g);border:1px solid var(--g)}
-:root[data-theme=dark] .btn.ghost{color:#7fd1b0;border-color:#7fd1b0}
 .count{margin-left:auto;color:var(--mut);font-size:14px}
 .note{font-size:13px;color:var(--mut);margin:12px 0 0}
 .adm-note,body.admin .adm-note{display:none!important}
@@ -258,7 +256,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .cstat{font-size:14px;color:var(--mut)}.cstat b{font-weight:700}.sp{color:#0b7a4b}.sf{color:var(--red)}.sh{color:var(--amb)}
 .none{margin:10px 14px;color:var(--mut)}
 @media(max-width:520px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
-:root[data-theme=dark] .avail{color:#7fd1b0}
 .sgrid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px;align-items:stretch}
 .sgrid>.panel{display:flex;flex-direction:column;border-top:4px solid var(--gold)}
 .sfoot{margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
@@ -279,7 +276,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .ubtns{grid-column:2;display:flex;flex-wrap:nowrap;gap:8px;margin-top:6px}
 .dlf{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:99px;background:#1c6fd1;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #134f99}
 .dlf:hover{background:#1660b8}
-@media(max-width:520px){.ubtns{grid-column:1/-1}.ubtns .regbtn,.ubtns .dlf{flex:1;justify-content:center;padding:0 8px}.regbtn{animation:none}}
+@media(max-width:520px){.ubtns{grid-column:1/-1;gap:6px}.ubtns .regbtn,.ubtns .dlf{font-size:12px;min-height:30px;padding:0 11px}}
 .regbtn{white-space:nowrap;font-size:13px;min-height:34px;padding:0 12px;border:0;border-radius:99px;background:#1f9d55;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #157a40;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .gfbox{width:min(760px,100%);height:min(92vh,900px);display:flex;flex-direction:column}
@@ -290,7 +287,6 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 @keyframes blink{0%,100%{color:#b3261e}50%{color:rgba(179,38,30,.15)}}
 .ulist li.ns .cbadge{background:var(--g2);color:var(--mut)}
 .nsch{grid-row:span 2;align-self:center;font-weight:700;font-size:13px;color:var(--amb);letter-spacing:.04em}
-:root[data-theme=dark] .uvenue{color:#7fd1b0}
 </style>
 <section class="band" id="search" style="padding-top:0">
  <div class="wrap sgrid">
@@ -327,7 +323,6 @@ td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
 tr.row{cursor:pointer}
 tr.row:hover td{background:var(--g2)}
 .nm{background:none;border:0;padding:0;color:var(--g);font-weight:600;cursor:pointer;text-align:left;min-height:28px}
-:root[data-theme=dark] .nm{color:#7fd1b0}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;white-space:nowrap}
 .Pass{background:#d8f1e4;color:#0b5a3f}.Fail{background:#fbe0db;color:#9c2f1f}.Held{background:#fbefd4;color:#83560f}
 .pager{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
@@ -360,7 +355,6 @@ body.vmode #result{padding-top:28px}
 .kv span{font-size:17px;font-weight:500}
 .congo{text-align:center;margin:30px 0 8px}
 .congo h3{font-size:clamp(30px,5vw,46px);color:var(--g);letter-spacing:.04em}
-:root[data-theme=dark] .congo h3{color:#7fd1b0}
 .congo h3.Fail,.congo h3.Held,.congo h3.Pass{background:none;padding:0}.congo h3.Fail{color:var(--red)}.congo h3.Held{color:var(--amb)}
 .congo .name{font:italic 600 clamp(30px,5vw,44px)/1.2 "Playfair Display",Georgia,serif;margin:12px 0 0;color:var(--ink)}
 .congo .line{width:min(420px,80%);height:2px;background:var(--gold);margin:4px auto 10px}
@@ -1013,7 +1007,7 @@ function note(){
 function combine(){
   const base=BASE;
   const seenK=new Set();
-  DATA=clean([...base.map(o=>({...o})),...UP.map(o=>({...o}))]).filter(o=>{const k=norm(o.code)+"|"+norm(o.course)+"|"+o.from;if(seenK.has(k))return false;seenK.add(k);return true});
+  DATA=clean([...base.map(o=>({...o})),...UP.map(o=>({...o}))]).filter(o=>{const k=norm(o.code)+"|"+norm(o.name)+"|"+norm(o.course)+"|"+o.from;if(seenK.has(k))return false;seenK.add(k);return true});
   {const ys=years();if(ys.length)$("avail").innerHTML='<span>Data Available:</span> '+ys.map(y=>`<button type="button" class="ychip" data-y="${esc(y)}">Year-${esc(y)}</button>`).join(" ");}
   setup();note();checkHash();
 }
