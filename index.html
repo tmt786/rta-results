@@ -96,6 +96,10 @@ nav.drop button:hover{background:var(--g2)}
 .uflist small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
 .uflocal{background:#fff4c2;color:#5a3a00;border-radius:12px;padding:12px 14px;margin-bottom:8px}
 .uflocal p{margin:0;font-weight:600;font-size:14px}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.pbtn{flex:1 1 170px;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid #1c6fd1;background:#eaf3ff;color:#134f99;font-weight:700;font-size:14px;cursor:pointer}
+.pbtn:hover{background:#1c6fd1;color:#fff}
+.pbtn.mo{border-color:#6a1b9a;background:#f4ecfa;color:#4a1270}.pbtn.mo:hover{background:#6a1b9a;color:#fff}
 .soon{color:var(--amb);font-weight:600;font-size:13px;white-space:nowrap}
 .dl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:var(--g);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
 .ntlist{list-style:none;margin:0 0 14px;padding:0}
@@ -154,6 +158,7 @@ nav.drop a:hover{background:var(--g2)}
     <nav class="drop" id="drop">
       <button type="button" class="adm" id="upMenu">Upload Excel file</button>
       <button type="button" class="adm" id="ntMenu">Manage notices</button>
+      <button type="button" class="adm" id="psMenu">Participants settings</button>
       <button type="button" class="adm" id="trMenu">Add trainer</button>
       <button type="button" class="adm" id="clrUp">Uploaded files</button>
       <button type="button" id="totMenu">Total Results</button>
@@ -303,6 +308,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
       <button class="btn ghost" type="button" id="clear">Clear</button>
       <span class="count" id="count"></span>
     </div>
+    <div class="pbtns"><button type="button" class="pbtn" data-c="fc">Participants of F.C</button><button type="button" class="pbtn mo" data-c="mosc">Participants of MOSC</button></div>
     <div class="sfoot">
       <div class="avail" id="avail" style="margin-top:0"><span>Data Available:</span> <button type="button" class="ychip" data-y="2025">Year-2025</button> <button type="button" class="ychip" data-y="2026">Year-2026</button></div>
       <p class="note"><span class="req">*</span> Course is required. Name and code help you find your result faster.</p>
@@ -500,6 +506,27 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
   <p class="sub" id="gfNote" hidden>Tap <b>Open form</b> to fill in the registration form.</p>
   <div class="acts"><a class="btn" id="gfOpen" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open form</a><button class="btn ghost" type="button" id="gfClose">Close</button></div>
  </div>
+</div>
+<div class="modal" id="pModal" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+ <div class="mbox" style="width:min(680px,100%)">
+  <h3 id="pTitle">Participants</h3>
+  <p class="sub" id="pSub">Registered participants (name, code and zone).</p>
+  <label class="f" id="pFind" hidden>Find a name or code<input id="pQ" type="search" autocomplete="off" placeholder="Type to search"></label>
+  <p class="sub" id="pMsg" style="margin-top:12px"></p>
+  <div class="scroll"><table class="ttab" id="pTab" hidden><thead><tr><th>#</th><th>Name</th><th>Code</th><th>Zone</th></tr></thead><tbody id="pBody"></tbody></table></div>
+  <div class="acts"><button class="btn ghost" type="button" id="pClose">Close</button></div>
+ </div>
+</div>
+<div class="modal" id="psModal" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+ <form class="mbox" id="psForm" style="width:min(620px,100%)">
+  <h3 id="psTitle">Participants settings</h3>
+  <p class="sub">Paste the link of each Google Sheet (registration responses). Only the <b>Name</b>, <b>Code</b> and <b>Zone</b> columns are shown on the website. The link itself is kept private on the server.</p>
+  <label class="f">F.C sheet link<input id="psFc" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+  <label class="f" style="margin-top:12px">MOSC sheet link<input id="psMo" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
+  <p class="sub" id="psState" style="margin-top:10px"></p>
+  <p class="err" id="psErr" role="alert"></p>
+  <div class="acts"><button class="btn" type="submit">Save links</button><button class="btn ghost" type="button" id="psClose">Close</button></div>
+ </form>
 </div>
 <div class="modal" id="ufModal" role="dialog" aria-modal="true" aria-labelledby="ufTitle">
  <div class="mbox" style="width:min(620px,100%)">
@@ -941,6 +968,39 @@ $("upList").addEventListener("click",async e=>{const a=e.target.closest("a.dlf")
   if(a&&DL){e.preventDefault();try{const b=await fetch(a.dataset.f).then(r=>{if(!r.ok)throw 0;return r.blob()});await DL.save({filename:a.dataset.s||"form.pdf",data:b});toast("Form saved")}catch(err){toast(err&&err.code=="declined"?"Download cancelled":"Could not download here. It works on the published website.")}return}
   if(e.target.closest("a"))return;const li=e.target.closest("li[data-i]");if(!li)return;const u=UP_SCH[+li.dataset.i];if(u&&u.form)openForm(u)});
 $("gfClose").onclick=()=>{$("gfModal").classList.remove("on");$("gfFrame").removeAttribute("src")};
+/* ===== Participants of F.C / MOSC (name, code, zone only) ===== */
+let P_ROWS=[];
+function drawP(){const q=$("pQ").value.trim().toLowerCase();
+  const L=P_ROWS.filter(r=>!q||r.name.toLowerCase().includes(q)||r.code.toLowerCase().includes(q));
+  $("pBody").innerHTML=L.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td class="nowrap">${esc(r.code)}</td><td>${esc(r.zone)}</td></tr>`).join("")||'<tr><td colspan="4">No match.</td></tr>';
+  $("pMsg").textContent=(q?L.length+" of ":"")+P_ROWS.length+" participant(s)";}
+document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",async()=>{
+  const c=b.dataset.c,label=c=="fc"?"F.C":"MOSC";
+  $("pTitle").textContent="Participants of "+label;$("pQ").value="";$("pFind").hidden=true;$("pTab").hidden=true;$("pMsg").textContent="Loading…";$("pModal").classList.add("on");
+  try{const r=await fetch("/api/participants?c="+c);
+    if(r.status==404){$("pMsg").textContent="The "+label+" participants list is not available yet.";return}
+    if(r.status==502){$("pMsg").textContent="The "+label+" sheet could not be read. (Staff: check the sheet is shared as \u201cAnyone with the link can view\u201d.)";return}
+    if(!r.ok)throw 0;
+    const j=await r.json();P_ROWS=j.rows||[];$("pFind").hidden=!P_ROWS.length;$("pTab").hidden=!P_ROWS.length;
+    if(!P_ROWS.length){$("pMsg").textContent="No participants registered yet.";return}
+    drawP();
+  }catch(e){$("pMsg").textContent="Could not load the list here. Please use the published website (rta-results.vercel.app)."}
+}));
+$("pQ").addEventListener("input",drawP);
+$("pClose").onclick=()=>$("pModal").classList.remove("on");
+$("psMenu").onclick=async()=>{if(!needAdmin())return;$("psErr").textContent="";$("psFc").value="";$("psMo").value="";$("psState").textContent="";$("psModal").classList.add("on");
+  try{const j=await fetch("/api/participants?config=1").then(r=>r.json());$("psState").textContent="Saved now: F.C "+(j.fc?"✔ linked":"✘ not linked")+"  ·  MOSC "+(j.mosc?"✔ linked":"✘ not linked")+". Leave a box empty to keep its current link."}catch(e){}};
+$("psClose").onclick=()=>$("psModal").classList.remove("on");
+$("psForm").addEventListener("submit",async e=>{e.preventDefault();if(!needAdmin())return;
+  const items=[["fc",$("psFc").value.trim()],["mosc",$("psMo").value.trim()]].filter(x=>x[1]);
+  if(!items.length){$("psErr").textContent="Paste at least one link.";return}
+  const pass=await askPass();if(!pass)return;$("psErr").textContent="Saving…";
+  try{for(const [c,link] of items){const r=await fetch("/api/participants",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({user:STAFF.id,pass,c,link})});
+      if(r.status==401){PASS="";$("psErr").textContent="Wrong password.";return}
+      if(r.status==400){$("psErr").textContent="That does not look like a Google Sheets link.";return}
+      if(!r.ok){$("psErr").textContent="Could not save. Please try again on the published website.";return}}
+    PASS=pass;$("psModal").classList.remove("on");toast("Sheet links saved");
+  }catch(err){$("psErr").textContent="Could not save here. Please use the published website."}});
 /* ===== Faculty: add phone, email and picture (file name in the website folder) ===== */
 const FACULTY=[
  {name:"SIDDIQU E AKBAR",        title:"Principal (G.M)", phone:"0300-6899299", email:"", pic:"faculty/siddiqu.jpg", head:true},
