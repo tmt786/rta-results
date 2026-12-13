@@ -158,7 +158,6 @@ nav.drop a:hover{background:var(--g2)}
       <button type="button" class="adm" id="clrUp">Uploaded files</button>
       <button type="button" id="totMenu">Total Results</button>
       <button type="button" id="facMenu">Faculty</button>
-      <button type="button" id="dlMenu">Downloads</button>
       <button type="button" class="pub" id="inMenu">Staff sign in</button>
       <button type="button" class="adm" id="outMenu">Sign out</button>
       <a href="#search">Search results</a>
@@ -277,7 +276,11 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .uwhen{font-weight:600}
 .ulist li.hasform{cursor:pointer;border-radius:10px;transition:background .2s}
 .ulist li.hasform:hover{background:var(--g2)}
-.regbtn{grid-column:2;justify-self:start;margin-top:6px;min-height:40px;padding:0 16px;border:0;border-radius:99px;background:#1f9d55;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #157a40;animation:pulse 1.6s ease-in-out infinite}
+.ubtns{grid-column:2;display:flex;flex-wrap:nowrap;gap:8px;margin-top:6px}
+.dlf{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:99px;background:#1c6fd1;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #134f99}
+.dlf:hover{background:#1660b8}
+@media(max-width:520px){.ubtns{grid-column:1/-1}.ubtns .regbtn,.ubtns .dlf{flex:1;justify-content:center;padding:0 8px}.regbtn{animation:none}}
+.regbtn{white-space:nowrap;font-size:13px;min-height:34px;padding:0 12px;border:0;border-radius:99px;background:#1f9d55;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #157a40;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .gfbox{width:min(760px,100%);height:min(92vh,900px);display:flex;flex-direction:column}
 #gfFrame{flex:1;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:300px}
@@ -886,7 +889,7 @@ $("wel").addEventListener("click",e=>{if(e.target.id=="wel")$("wel").classList.r
 const NOTICES=[
  "ایف سی (5 دن) اور ایم او ایس سی کورسز 14 دسمبر 2026 بروز پیر سے ایچ آر ڈی اکیڈمی، 23-مال روڈ، جی پی او چوک، لاہور میں شروع ہو رہے ہیں۔",
  "اپنا رزلٹ دیکھنے کے لیے کورس منتخب کریں اور اپنا نام یا کوڈ لکھیں۔",
- "رجسٹریشن فارم مینو میں Downloads سے حاصل کریں۔"
+ "کورس میں داخلے کے لیے Register online پر کلک کریں یا Download form سے رجسٹریشن فارم حاصل کریں۔"
 ];
 /* Google Sheet (published as CSV) with one notice per row in column A. Leave empty to use NOTICES above. */
 const NOTICE_CSV_URL="";
@@ -939,7 +942,9 @@ function openForm(u){
   else{$("gfFrame").hidden=true;$("gfFrame").removeAttribute("src");$("gfNote").hidden=false}
   $("gfModal").classList.add("on");
 }
-$("upList").addEventListener("click",e=>{if(e.target.closest("a"))return;const li=e.target.closest("li[data-i]");if(!li)return;const u=UP_SCH[+li.dataset.i];if(u&&u.form)openForm(u)});
+$("upList").addEventListener("click",async e=>{const a=e.target.closest("a.dlf");
+  if(a&&DL){e.preventDefault();try{const b=await fetch(a.dataset.f).then(r=>{if(!r.ok)throw 0;return r.blob()});await DL.save({filename:a.dataset.s||"form.pdf",data:b});toast("Form saved")}catch(err){toast(err&&err.code=="declined"?"Download cancelled":"Could not download here. It works on the published website.")}return}
+  if(e.target.closest("a"))return;const li=e.target.closest("li[data-i]");if(!li)return;const u=UP_SCH[+li.dataset.i];if(u&&u.form)openForm(u)});
 $("gfClose").onclick=()=>{$("gfModal").classList.remove("on");$("gfFrame").removeAttribute("src")};
 /* ===== Faculty: add phone, email and picture (file name in the website folder) ===== */
 const FACULTY=[
@@ -963,7 +968,7 @@ const DOWNLOADS=[
  {name:"F.C Training Registration Form",   file:"downloads/FC-Training-Registration-Form.pdf",   save:"F.C Training Registration Form.pdf"},
  {name:"M.O.S.C Training Registration Form", file:"downloads/MOSC-Training-Registration-Form.pdf", save:"MOSC Training Registration Form.pdf"}
 ];
-$("dlMenu").onclick=()=>{
+const openDownloads=()=>{
   $("dlList").innerHTML=DOWNLOADS.map(d=>`<li><span>${esc(d.name)}</span>${d.file?`<a class="dl" href="${encodeURI(d.file)}" download="${esc(d.save||"")}" data-f="${esc(d.file)}" data-s="${esc(d.save||"")}">Download PDF</a>`:'<span class="soon">Coming soon</span>'}</li>`).join("");
   $("dlModal").classList.add("on")};
 $("dlList").addEventListener("click",async e=>{const a=e.target.closest("a.dl");if(!a||!DL)return;e.preventDefault();
@@ -973,8 +978,8 @@ $("dlClose").onclick=()=>$("dlModal").classList.remove("on");
 /* ===== Upcoming courses: edit this list for new courses ===== */
 let UP_SCH=[];
 const UPCOMING=[
- {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705056", form:"https://docs.google.com/forms/d/e/1FAIpQLScJ3cr7L5UEmXGLiuy-TeOd67jvVS2uLpqgU-uybirI5VxI5Q/viewform"},
- {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742", form:"https://docs.google.com/forms/d/e/1FAIpQLSdHZd9mEhY2Omsj_xyEqF0HQUM_M5sU3mnAVCRbc_ToKgjzjA/viewform"}
+ {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705056", dl:"downloads/FC-Training-Registration-Form.pdf", dlName:"F.C Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLScJ3cr7L5UEmXGLiuy-TeOd67jvVS2uLpqgU-uybirI5VxI5Q/viewform"},
+ {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742", dl:"downloads/MOSC-Training-Registration-Form.pdf", dlName:"MOSC Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLSdHZd9mEhY2Omsj_xyEqF0HQUM_M5sU3mnAVCRbc_ToKgjzjA/viewform"}
 ];
 {
   const d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
@@ -983,7 +988,7 @@ const UPCOMING=[
   const sch=UPCOMING.filter(u=>u.start&&u.start>=cut).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
   const ns=UPCOMING.filter(u=>!(u.start&&u.start>=cut));
   UP_SCH=sch;
-  $("upList").innerHTML=sch.map((u,i)=>`<li class="${u.form?"hasform":""}" data-i="${i}"><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span>${u.form?`<button type="button" class="regbtn" data-i="${i}">Register online</button>`:""}</li>`).join("")
+  $("upList").innerHTML=sch.map((u,i)=>`<li class="${u.form?"hasform":""}" data-i="${i}"><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span>${u.form||u.dl?`<span class="ubtns">${u.form?`<button type="button" class="regbtn" data-i="${i}">Register online</button>`:""}${u.dl?`<a class="dlf" href="${encodeURI(u.dl)}" download="${esc(u.dlName||"")}" data-f="${esc(u.dl)}" data-s="${esc(u.dlName||"")}">Download form</a>`:""}</span>`:""}</li>`).join("")
     +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
