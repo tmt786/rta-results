@@ -516,7 +516,7 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
   <label class="f" id="pFind" hidden>Find a name or code<input id="pQ" type="search" autocomplete="off" placeholder="Type to search"></label>
   <p class="sub" id="pMsg" style="margin-top:12px"></p>
   <div class="scroll"><table class="ttab" id="pTab" hidden><thead><tr><th>#</th><th>Name</th><th>Code</th><th>Zone</th><th>Area</th></tr></thead><tbody id="pBody"></tbody></table></div>
-  <div class="acts"><button class="btn ghost" type="button" id="pClose">Close</button></div>
+  <div class="acts"><button class="btn" type="button" id="pDl" hidden>Download list (Excel)</button><button class="btn ghost" type="button" id="pClose">Close</button></div>
  </div>
 </div>
 <div class="modal" id="psModal" role="dialog" aria-modal="true" aria-labelledby="psTitle">
@@ -977,18 +977,30 @@ function drawP(){const q=$("pQ").value.trim().toLowerCase();
   $("pBody").innerHTML=L.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td class="nowrap">${esc(r.code)}</td><td>${esc(r.zone)}</td><td class="nowrap">${esc(r.area||"")}</td></tr>`).join("")||'<tr><td colspan="5">No match.</td></tr>';
   $("pMsg").textContent=(q?L.length+" of ":"")+P_ROWS.length+" participant(s)";}
 document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",async()=>{
-  const c=b.dataset.c,label=(c=="fc"?"F.C":"MOSC")+(b.querySelector(".pdate")?" "+b.querySelector(".pdate").textContent:"");
+  $("pDl").hidden=true;const c=b.dataset.c,label=(c=="fc"?"F.C":"MOSC")+(b.querySelector(".pdate")?" "+b.querySelector(".pdate").textContent:"");
   $("pTitle").textContent="Participants of "+label;$("pQ").value="";$("pFind").hidden=true;$("pTab").hidden=true;$("pMsg").textContent="Loading…";$("pModal").classList.add("on");
   try{const r=await fetch("/api/participants?c="+c);
     if(r.status==404){$("pMsg").textContent="The "+label+" participants list is not available yet.";return}
     if(r.status==502){$("pMsg").textContent="The "+label+" sheet could not be read. (Staff: check the sheet is shared as \u201cAnyone with the link can view\u201d.)";return}
     if(!r.ok)throw 0;
-    const j=await r.json();P_ROWS=j.rows||[];$("pFind").hidden=!P_ROWS.length;$("pTab").hidden=!P_ROWS.length;
+    const j=await r.json();P_ROWS=j.rows||[];$("pFind").hidden=!P_ROWS.length;$("pTab").hidden=!P_ROWS.length;$("pDl").hidden=!P_ROWS.length;
     if(!P_ROWS.length){$("pMsg").textContent="No participants registered yet.";return}
     drawP();
   }catch(e){$("pMsg").textContent="Could not load the list here. Please use the published website (rta-results.vercel.app)."}
 }));
 $("pQ").addEventListener("input",drawP);
+$("pDl").onclick=async()=>{
+  if(!P_ROWS.length)return;toast("Preparing Excel file…");
+  try{
+    const X=await getXLSX();const title=$("pTitle").textContent;
+    const aoa=[[title],[],["#","Name","Code","Zone","Area"],...P_ROWS.map((r,i)=>[i+1,r.name,r.code,r.zone,r.area||""])];
+    const ws=X.utils.aoa_to_sheet(aoa);ws["!cols"]=[{wch:5},{wch:32},{wch:14},{wch:12},{wch:10}];ws["!merges"]=[{s:{r:0,c:0},e:{r:0,c:4}}];
+    const wb=X.utils.book_new();X.utils.book_append_sheet(wb,ws,"Participants");
+    const fname=title.replace(/[^A-Za-z0-9 .-]/g,"").trim()+".xlsx";
+    if(DL){const buf=X.write(wb,{type:"array",bookType:"xlsx"});await DL.save({filename:fname,data:new Blob([buf])});toast("List saved");return}
+    X.writeFile(wb,fname);toast("List downloaded");
+  }catch(e){toast(e&&e.code=="declined"?"Download cancelled":"Could not download here. It works on the published website.")}
+};
 $("pClose").onclick=()=>$("pModal").classList.remove("on");
 $("psMenu").onclick=async()=>{if(!needAdmin())return;$("psErr").textContent="";$("psFc").value="";$("psMo").value="";$("psState").textContent="";$("psModal").classList.add("on");
   try{const j=await fetch("/api/participants?config=1").then(r=>r.json());$("psState").textContent="Saved now: F.C "+(j.fc?"✔ linked":"✘ not linked")+"  ·  MOSC "+(j.mosc?"✔ linked":"✘ not linked")+". Leave a box empty to keep its current link."}catch(e){}};
