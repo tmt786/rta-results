@@ -188,8 +188,8 @@ header .ayat,header .kick,header .brand p,header .logo,header .top,header .tools
 .nlabel{flex:none;order:2;display:flex;align-items:center;gap:6px;background:#c62828;color:#fff;padding:0 16px;font:700 20px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;position:relative;z-index:1;box-shadow:-6px 0 12px rgba(0,0,0,.15)}
 .ntrack{flex:1;order:1;overflow:hidden;position:relative;min-height:58px;padding-bottom:8px;display:flex;align-items:center}
 @font-face{font-family:"JNN";src:local("Jameel Noori Nastaleeq"),local("Jameel Noori Nastaleeq Regular"),local("JameelNooriNastaleeq"),local("Jameel Noori Nastaleeq Kasheeda");font-display:swap}
-.nmove{display:block;width:100%;text-align:center;white-space:normal;padding:2px 20px;transition:opacity .45s ease,transform .45s ease;font:700 23px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;color:#7a1010;text-shadow:0 1px 0 rgba(255,255,255,.7);direction:rtl;unicode-bidi:plaintext}
-.nmove.out{opacity:0;transform:translateY(-8px)}
+.nmove{display:block;width:100%;text-align:center;white-space:normal;padding:2px 20px;transition:opacity .25s linear;font:700 23px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;color:#7a1010;text-shadow:0 1px 0 rgba(255,255,255,.7);direction:rtl;unicode-bidi:plaintext}
+.nmove.out{opacity:0}
 .ndots{display:flex;gap:5px;justify-content:center;position:absolute;bottom:3px;left:0;right:0}.ndots i{width:6px;height:6px;border-radius:50%;background:#e0b726;opacity:.45}.ndots i.on{opacity:1;background:#c62828}
 .nsep{color:#c62828;margin:0 18px}
 </style>
@@ -283,13 +283,13 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .dlf{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:99px;background:#1c6fd1;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #134f99}
 .dlf:hover{background:#1660b8}
 @media(max-width:520px){.ubtns{gap:6px}.ubtns .regbtn,.ubtns .dlf{font-size:13px;min-height:34px;padding:0 10px}}
-.regbtn{white-space:nowrap;font-size:13px;min-height:34px;padding:0 12px;border:0;border-radius:99px;background:#1f9d55;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #157a40;animation:pulse 1.6s ease-in-out infinite}
+.regbtn{white-space:nowrap;font-size:13px;min-height:34px;padding:0 12px;border:0;border-radius:99px;background:#1f9d55;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #157a40}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .gfbox{width:min(760px,100%);height:min(92vh,900px);display:flex;flex-direction:column}
 #gfFrame{flex:1;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:300px}
 .uph{color:#c62828;font-weight:700;text-decoration:none;white-space:nowrap}.uby{color:var(--mut);font-size:14px}
 .ulist li.vnote{display:block;font-weight:600;color:var(--g);background:var(--g2);border-radius:10px;padding:10px 12px;margin:10px 0;border:0;text-align:center;font-size:14px}
-.blink{text-align:center;background:#ffd84d;color:#b3261e;border-radius:10px;padding:10px 12px;letter-spacing:.06em;box-shadow:0 2px 0 #e0b726;animation:blink 1.2s ease-in-out infinite}
+.blink{text-align:center;background:#ffd84d;color:#b3261e;border-radius:10px;padding:10px 12px;letter-spacing:.06em;box-shadow:0 2px 0 #e0b726;}
 @keyframes blink{0%,100%{color:#b3261e}50%{color:rgba(179,38,30,.15)}}
 .ulist li.ns .cbadge{background:var(--g2);color:var(--mut)}
 .nsch{grid-row:span 2;align-self:center;font-weight:700;font-size:13px;color:var(--amb);letter-spacing:.04em}
