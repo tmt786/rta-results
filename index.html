@@ -99,6 +99,7 @@ nav.drop button:hover{background:var(--g2)}
 .pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .pbtn{flex:1 1 170px;min-height:40px;padding:0 14px;border-radius:10px;border:2px solid #1c6fd1;background:#eaf3ff;color:#134f99;font-weight:700;font-size:14px;cursor:pointer}
 .pbtn:hover{background:#1c6fd1;color:#fff}
+.pdate{white-space:nowrap}
 .pbtn.mo{border-color:#6a1b9a;background:#f4ecfa;color:#4a1270}.pbtn.mo:hover{background:#6a1b9a;color:#fff}
 .soon{color:var(--amb);font-weight:600;font-size:13px;white-space:nowrap}
 .dl{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:8px;background:var(--g);color:#fff;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -190,6 +191,7 @@ header .ayat,header .kick,header .brand p,header .logo,header .top,header .tools
 @font-face{font-family:"JNN";src:local("Jameel Noori Nastaleeq"),local("Jameel Noori Nastaleeq Regular"),local("JameelNooriNastaleeq"),local("Jameel Noori Nastaleeq Kasheeda");font-display:swap}
 .nmove{display:block;width:100%;text-align:center;white-space:normal;padding:2px 20px;transition:opacity .25s linear;font:700 23px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;color:#7a1010;text-shadow:0 1px 0 rgba(255,255,255,.7);direction:rtl;unicode-bidi:plaintext}
 .nmove.out{opacity:0}
+@media(max-width:600px){.nmove{font-size:17px;line-height:1.85;padding:2px 10px}.nlabel{font-size:16px;padding:0 10px}}
 .ndots{display:flex;gap:5px;justify-content:center;position:absolute;bottom:3px;left:0;right:0}.ndots i{width:6px;height:6px;border-radius:50%;background:#e0b726;opacity:.45}.ndots i.on{opacity:1;background:#c62828}
 .nsep{color:#c62828;margin:0 18px}
 </style>
@@ -308,7 +310,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
       <button class="btn ghost" type="button" id="clear">Clear</button>
       <span class="count" id="count"></span>
     </div>
-    <div class="pbtns"><button type="button" class="pbtn" data-c="fc">Participants of F.C</button><button type="button" class="pbtn mo" data-c="mosc">Participants of MOSC</button></div>
+    <div class="pbtns"><button type="button" class="pbtn" data-c="fc">Participants of F.C <span class="pdate">14-12-2026</span></button><button type="button" class="pbtn mo" data-c="mosc">Participants of MOSC <span class="pdate">14-12-2026</span></button></div>
     <div class="sfoot">
       <div class="avail" id="avail" style="margin-top:0"><span>Data Available:</span> <button type="button" class="ychip" data-y="2025">Year-2025</button> <button type="button" class="ychip" data-y="2026">Year-2026</button></div>
       <p class="note"><span class="req">*</span> Course is required. Name and code help you find your result faster.</p>
@@ -975,7 +977,7 @@ function drawP(){const q=$("pQ").value.trim().toLowerCase();
   $("pBody").innerHTML=L.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td class="nowrap">${esc(r.code)}</td><td>${esc(r.zone)}</td></tr>`).join("")||'<tr><td colspan="4">No match.</td></tr>';
   $("pMsg").textContent=(q?L.length+" of ":"")+P_ROWS.length+" participant(s)";}
 document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",async()=>{
-  const c=b.dataset.c,label=c=="fc"?"F.C":"MOSC";
+  const c=b.dataset.c,label=(c=="fc"?"F.C":"MOSC")+(b.querySelector(".pdate")?" "+b.querySelector(".pdate").textContent:"");
   $("pTitle").textContent="Participants of "+label;$("pQ").value="";$("pFind").hidden=true;$("pTab").hidden=true;$("pMsg").textContent="Loading…";$("pModal").classList.add("on");
   try{const r=await fetch("/api/participants?c="+c);
     if(r.status==404){$("pMsg").textContent="The "+label+" participants list is not available yet.";return}
@@ -1047,6 +1049,8 @@ const UPCOMING=[
     +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
+{const fc=UPCOMING.find(u=>/^F\.C 5/.test(u.course)),mo=UPCOMING.find(u=>u.course=="MOSC");
+ const set=(c,u)=>{const el=document.querySelector('.pbtn[data-c="'+c+'"] .pdate');if(el)el.textContent=u&&u.start?dmy(u.start):""};set("fc",fc);set("mosc",mo);}
 $("clear").onclick=()=>{$("form").reset();run();$("cert").innerHTML='<div class="cert"><div class="empty-c">Search above and click a name to see your result letter here.</div></div>'};
 const mb=$("menuBtn"),dr=$("drop");
 mb.onclick=()=>{dr.style.top=(mb.offsetTop+mb.offsetHeight+6)+"px";const o=dr.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
