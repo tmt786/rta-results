@@ -182,16 +182,15 @@ header .ayat,header .kick,header .brand p,header .logo,header .top,header .tools
 @media print{.stick{position:static;box-shadow:none}}
 .notice{display:flex;align-items:stretch;background:#fff4c2;border-bottom:2px solid #e0b726;overflow:hidden;direction:ltr}
 .nlabel{flex:none;order:2;display:flex;align-items:center;gap:6px;background:#c62828;color:#fff;padding:0 16px;font:700 20px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;position:relative;z-index:1;box-shadow:-6px 0 12px rgba(0,0,0,.15)}
-.ntrack{flex:1;order:1;overflow:hidden;position:relative;min-height:52px;display:flex;align-items:center}
+.ntrack{flex:1;order:1;overflow:hidden;position:relative;min-height:58px;padding-bottom:8px;display:flex;align-items:center}
 @font-face{font-family:"JNN";src:local("Jameel Noori Nastaleeq"),local("Jameel Noori Nastaleeq Regular"),local("JameelNooriNastaleeq"),local("Jameel Noori Nastaleeq Kasheeda");font-display:swap}
-.nmove{display:inline-block;white-space:nowrap;padding:0 20px;font:700 23px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;color:#7a1010;text-shadow:0 1px 0 rgba(255,255,255,.7);direction:rtl;animation:nscroll var(--dur,30s) linear infinite;will-change:transform}
-.notice:hover .nmove{animation-play-state:paused}
+.nmove{display:block;width:100%;text-align:center;white-space:normal;padding:2px 20px;transition:opacity .45s ease,transform .45s ease;font:700 23px/2.1 "JNN","Jameel Noori Nastaleeq","Noto Nastaliq Urdu",serif;color:#7a1010;text-shadow:0 1px 0 rgba(255,255,255,.7);direction:rtl;unicode-bidi:plaintext}
+.nmove.out{opacity:0;transform:translateY(-8px)}
+.ndots{display:flex;gap:5px;justify-content:center;position:absolute;bottom:3px;left:0;right:0}.ndots i{width:6px;height:6px;border-radius:50%;background:#e0b726;opacity:.45}.ndots i.on{opacity:1;background:#c62828}
 .nsep{color:#c62828;margin:0 18px}
-@keyframes nscroll{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
-@media (prefers-reduced-motion:reduce){.nmove{animation:none!important;white-space:normal;transform:none}}
 </style>
 <div class="notice" id="notice" aria-label="Notice">
-  <div class="ntrack"><div class="nmove" id="noticeText"></div></div>
+  <div class="ntrack"><div class="nmove" id="noticeText" aria-live="polite"></div><div class="ndots" id="ndots"></div></div>
   <div class="nlabel">اعلان</div>
 </div>
 </div>
@@ -276,6 +275,12 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .cbadge{grid-row:span 2;align-self:center;background:#c62828;box-shadow:0 2px 0 #8e1b1b;color:#fff;font:600 14px Outfit,sans-serif;border-radius:10px;padding:9px 10px;min-width:92px;text-align:center;white-space:nowrap}
 .ulist li{align-items:center}
 .uwhen{font-weight:600}
+.ulist li.hasform{cursor:pointer;border-radius:10px;transition:background .2s}
+.ulist li.hasform:hover{background:var(--g2)}
+.regbtn{grid-column:2;justify-self:start;margin-top:6px;min-height:40px;padding:0 16px;border:0;border-radius:99px;background:#1f9d55;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #157a40;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.gfbox{width:min(760px,100%);height:min(92vh,900px);display:flex;flex-direction:column}
+#gfFrame{flex:1;width:100%;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:300px}
 .uph{color:#c62828;font-weight:700;text-decoration:none;white-space:nowrap}.uby{color:var(--mut);font-size:14px}
 .ulist li.vnote{display:block;font-weight:600;color:var(--g);background:var(--g2);border-radius:10px;padding:10px 12px;margin:10px 0;border:0;text-align:center;font-size:14px}
 .blink{text-align:center;background:#ffd84d;color:#b3261e;border-radius:10px;padding:10px 12px;letter-spacing:.06em;box-shadow:0 2px 0 #e0b726;animation:blink 1.2s ease-in-out infinite}
@@ -488,6 +493,15 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
   <p class="err" id="inErr" role="alert"></p>
   <div class="acts"><button class="btn" type="submit">Sign in</button><button class="btn ghost" type="button" id="inCancel">Cancel</button></div>
  </form>
+</div>
+<div class="modal" id="gfModal" role="dialog" aria-modal="true" aria-labelledby="gfTitle">
+ <div class="mbox gfbox">
+  <h3 id="gfTitle">Registration</h3>
+  <p class="sub">Fill in the form below to register for the course.</p>
+  <iframe id="gfFrame" title="Registration form" loading="lazy"></iframe>
+  <p class="sub" id="gfNote" hidden>Tap <b>Open form</b> to fill in the registration form.</p>
+  <div class="acts"><a class="btn" id="gfOpen" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open form</a><button class="btn ghost" type="button" id="gfClose">Close</button></div>
+ </div>
 </div>
 <div class="modal" id="ufModal" role="dialog" aria-modal="true" aria-labelledby="ufTitle">
  <div class="mbox" style="width:min(620px,100%)">
@@ -880,8 +894,10 @@ function showNotices(list){
   list=list.map(x=>String(x||"").trim()).filter(Boolean);
   if(!list.length){$("notice").style.display="none";return}
   $("notice").style.display="";
-  $("noticeText").innerHTML=list.map(esc).join('<span class="nsep">✦</span>');
-  const len=$("noticeText").textContent.length;$("noticeText").style.setProperty("--dur",Math.max(11,Math.round(len*0.15))+"s");
+  clearInterval(showNotices.iv);let k=0;const el=$("noticeText");
+  const dots=()=>{$("ndots").innerHTML=list.length>1?list.map((_,i)=>`<i class="${i==k?"on":""}"></i>`).join(""):""};
+  el.classList.remove("out");el.textContent=list[0];dots();
+  if(list.length>1)showNotices.iv=setInterval(()=>{el.classList.add("out");setTimeout(()=>{k=(k+1)%list.length;el.textContent=list[k];dots();el.classList.remove("out")},450)},5000);
 }
 showNotices(NOTICES);
 let CUR_NOTICES=NOTICES.slice(),DB_OK=false;
@@ -913,6 +929,18 @@ $("ntForm").addEventListener("submit",async e=>{e.preventDefault();if(!needAdmin
     const j=await r.json();PASS=pass;CUR_NOTICES=j.notices||EDIT.slice();showNotices(CUR_NOTICES);$("ntModal").classList.remove("on");toast("Notices saved for everyone");
   }catch(err){$("ntErr").textContent="Could not save here. Please use the published website (rta-results.vercel.app)."}
 });
+/* ===== Online registration (Google Form) ===== */
+function openForm(u){
+  const url=String(u.form||"");if(!/^https:\/\//.test(url))return;
+  $("gfTitle").textContent=u.course+" registration";
+  $("gfOpen").href=url;
+  const embed=/docs\.google\.com\/forms\//.test(url);
+  if(embed){$("gfFrame").src=url+(url.includes("?")?"&":"?")+"embedded=true";$("gfFrame").hidden=false;$("gfNote").hidden=true}
+  else{$("gfFrame").hidden=true;$("gfFrame").removeAttribute("src");$("gfNote").hidden=false}
+  $("gfModal").classList.add("on");
+}
+$("upList").addEventListener("click",e=>{if(e.target.closest("a"))return;const li=e.target.closest("li[data-i]");if(!li)return;const u=UP_SCH[+li.dataset.i];if(u&&u.form)openForm(u)});
+$("gfClose").onclick=()=>{$("gfModal").classList.remove("on");$("gfFrame").removeAttribute("src")};
 /* ===== Faculty: add phone, email and picture (file name in the website folder) ===== */
 const FACULTY=[
  {name:"SIDDIQU E AKBAR",        title:"Principal (G.M)", phone:"0300-6899299", email:"", pic:"faculty/siddiqu.jpg", head:true},
@@ -943,9 +971,10 @@ $("dlList").addEventListener("click",async e=>{const a=e.target.closest("a.dl");
   catch(err){toast(err&&err.code=="declined"?"Download cancelled":"Could not download the form here. It works on the published website.")}});
 $("dlClose").onclick=()=>$("dlModal").classList.remove("on");
 /* ===== Upcoming courses: edit this list for new courses ===== */
+let UP_SCH=[];
 const UPCOMING=[
- {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705056"},
- {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742"}
+ {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705056", form:""},
+ {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742", form:""}
 ];
 {
   const d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
@@ -953,7 +982,8 @@ const UPCOMING=[
   const wd=x=>{const [y,m,dd]=x.split("-").map(Number);return["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date(y,m-1,dd).getDay()]};
   const sch=UPCOMING.filter(u=>u.start&&u.start>=cut).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
   const ns=UPCOMING.filter(u=>!(u.start&&u.start>=cut));
-  $("upList").innerHTML=sch.map(u=>`<li><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span></li>`).join("")
+  UP_SCH=sch;
+  $("upList").innerHTML=sch.map((u,i)=>`<li class="${u.form?"hasform":""}" data-i="${i}"><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span>${u.form?`<button type="button" class="regbtn" data-i="${i}">Register online</button>`:""}</li>`).join("")
     +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
