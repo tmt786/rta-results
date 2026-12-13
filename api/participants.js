@@ -50,7 +50,7 @@ export default async function handler(req, res) {
       const h = rows[0].map(norm);
       let ni = pick(h, x => x === "name" || x === "studentname" || x === "fullname" || x === "participantname");
       if (ni < 0) ni = pick(h, x => x.includes("name") && !x.includes("father") && !x.includes("husband") && !x.includes("manager") && !x.includes("user"));
-      const ci = pick(h, x => x.includes("code"));
+      let ci = pick(h, x => x.includes("code") && !x.includes("area")); if (ci < 0) ci = pick(h, x => x.includes("code"));
       const zi = pick(h, x => x.includes("zone"));
       const out = rows.slice(1).map(r => ({ name: String(r[ni] ?? "").trim(), code: ci >= 0 ? String(r[ci] ?? "").trim() : "", zone: zi >= 0 ? String(r[zi] ?? "").trim() : "" })).filter(x => x.name);
       res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
