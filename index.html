@@ -512,17 +512,17 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
 <div class="modal" id="pModal" role="dialog" aria-modal="true" aria-labelledby="pTitle">
  <div class="mbox" style="width:min(680px,100%)">
   <h3 id="pTitle">Participants</h3>
-  <p class="sub" id="pSub">Registered participants (name, code and zone).</p>
+  <p class="sub" id="pSub">Registered participants (name, code, zone and area).</p>
   <label class="f" id="pFind" hidden>Find a name or code<input id="pQ" type="search" autocomplete="off" placeholder="Type to search"></label>
   <p class="sub" id="pMsg" style="margin-top:12px"></p>
-  <div class="scroll"><table class="ttab" id="pTab" hidden><thead><tr><th>#</th><th>Name</th><th>Code</th><th>Zone</th></tr></thead><tbody id="pBody"></tbody></table></div>
+  <div class="scroll"><table class="ttab" id="pTab" hidden><thead><tr><th>#</th><th>Name</th><th>Code</th><th>Zone</th><th>Area</th></tr></thead><tbody id="pBody"></tbody></table></div>
   <div class="acts"><button class="btn ghost" type="button" id="pClose">Close</button></div>
  </div>
 </div>
 <div class="modal" id="psModal" role="dialog" aria-modal="true" aria-labelledby="psTitle">
  <form class="mbox" id="psForm" style="width:min(620px,100%)">
   <h3 id="psTitle">Participants settings</h3>
-  <p class="sub">Paste the link of each Google Sheet (registration responses). Only the <b>Name</b>, <b>Code</b> and <b>Zone</b> columns are shown on the website. The link itself is kept private on the server.</p>
+  <p class="sub">Paste the link of each Google Sheet (registration responses). Only the <b>Name</b>, <b>Code</b>, <b>Zone</b> and <b>Area</b> columns are shown on the website. The link itself is kept private on the server.</p>
   <label class="f">F.C sheet link<input id="psFc" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
   <label class="f" style="margin-top:12px">MOSC sheet link<input id="psMo" type="url" placeholder="https://docs.google.com/spreadsheets/d/…" autocomplete="off"></label>
   <p class="sub" id="psState" style="margin-top:10px"></p>
@@ -974,7 +974,7 @@ $("gfClose").onclick=()=>{$("gfModal").classList.remove("on");$("gfFrame").remov
 let P_ROWS=[];
 function drawP(){const q=$("pQ").value.trim().toLowerCase();
   const L=P_ROWS.filter(r=>!q||r.name.toLowerCase().includes(q)||r.code.toLowerCase().includes(q));
-  $("pBody").innerHTML=L.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td class="nowrap">${esc(r.code)}</td><td>${esc(r.zone)}</td></tr>`).join("")||'<tr><td colspan="4">No match.</td></tr>';
+  $("pBody").innerHTML=L.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td class="nowrap">${esc(r.code)}</td><td>${esc(r.zone)}</td><td class="nowrap">${esc(r.area||"")}</td></tr>`).join("")||'<tr><td colspan="5">No match.</td></tr>';
   $("pMsg").textContent=(q?L.length+" of ":"")+P_ROWS.length+" participant(s)";}
 document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",async()=>{
   const c=b.dataset.c,label=(c=="fc"?"F.C":"MOSC")+(b.querySelector(".pdate")?" "+b.querySelector(".pdate").textContent:"");

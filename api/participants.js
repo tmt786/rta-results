@@ -1,5 +1,5 @@
 // RTA Results - participants (Name, Code, Zone only) read from the F.C / MOSC Google Sheets.
-// GET  /api/participants?c=fc|mosc   -> { rows:[{name,code,zone}], count }
+// GET  /api/participants?c=fc|mosc   -> { rows:[{name,code,zone,area}], count }
 // GET  /api/participants?config=1    -> { fc:bool, mosc:bool }
 // POST {user,pass,c,link}            -> save sheet link (staff only; stored in the database, not in the code)
 import crypto from "node:crypto";
@@ -52,7 +52,8 @@ export default async function handler(req, res) {
       if (ni < 0) ni = pick(h, x => x.includes("name") && !x.includes("father") && !x.includes("husband") && !x.includes("manager") && !x.includes("user"));
       let ci = pick(h, x => x.includes("code") && !x.includes("area")); if (ci < 0) ci = pick(h, x => x.includes("code"));
       const zi = pick(h, x => x.includes("zone"));
-      const out = rows.slice(1).map(r => ({ name: String(r[ni] ?? "").trim(), code: ci >= 0 ? String(r[ci] ?? "").trim() : "", zone: zi >= 0 ? String(r[zi] ?? "").trim() : "" })).filter(x => x.name);
+      const ai = pick(h, x => x.includes("area"));
+      const out = rows.slice(1).map(r => ({ name: String(r[ni] ?? "").trim(), code: ci >= 0 ? String(r[ci] ?? "").trim() : "", zone: zi >= 0 ? String(r[zi] ?? "").trim() : "", area: ai >= 0 ? String(r[ai] ?? "").trim() : "" })).filter(x => x.name);
       res.setHeader("Cache-Control", "s-maxage=60, stale-while-revalidate=120");
       return res.status(200).json({ rows: out, count: out.length });
     }
