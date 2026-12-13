@@ -516,7 +516,7 @@ footer p{margin:0 0 8px;opacity:.9;font-size:15px}
   <label class="f" id="pFind" hidden>Find a name or code<input id="pQ" type="search" autocomplete="off" placeholder="Type to search"></label>
   <p class="sub" id="pMsg" style="margin-top:12px"></p>
   <div class="scroll"><table class="ttab" id="pTab" hidden><thead><tr><th>#</th><th>Name</th><th>Code</th><th>Zone</th><th>Area</th></tr></thead><tbody id="pBody"></tbody></table></div>
-  <div class="acts"><button class="btn" type="button" id="pDl" hidden>Download list (Excel)</button><button class="btn ghost" type="button" id="pClose">Close</button></div>
+  <div class="acts"><button class="btn" type="button" id="pDl" hidden>Download Excel</button><button class="btn" type="button" id="pPdf" hidden style="background:#c62828;border-color:#c62828">Download PDF</button><button class="btn ghost" type="button" id="pClose">Close</button></div>
  </div>
 </div>
 <div class="modal" id="psModal" role="dialog" aria-modal="true" aria-labelledby="psTitle">
@@ -977,13 +977,13 @@ function drawP(){const q=$("pQ").value.trim().toLowerCase();
   $("pBody").innerHTML=L.map((r,i)=>`<tr><td class="n">${i+1}</td><td>${esc(r.name)}</td><td class="nowrap">${esc(r.code)}</td><td>${esc(r.zone)}</td><td class="nowrap">${esc(r.area||"")}</td></tr>`).join("")||'<tr><td colspan="5">No match.</td></tr>';
   $("pMsg").textContent=(q?L.length+" of ":"")+P_ROWS.length+" participant(s)";}
 document.querySelectorAll(".pbtn").forEach(b=>b.addEventListener("click",async()=>{
-  $("pDl").hidden=true;const c=b.dataset.c,label=(c=="fc"?"F.C":"MOSC")+(b.querySelector(".pdate")?" "+b.querySelector(".pdate").textContent:"");
+  $("pDl").hidden=true;$("pPdf").hidden=true;const c=b.dataset.c,label=(c=="fc"?"F.C":"MOSC")+(b.querySelector(".pdate")?" "+b.querySelector(".pdate").textContent:"");
   $("pTitle").textContent="Participants of "+label;$("pQ").value="";$("pFind").hidden=true;$("pTab").hidden=true;$("pMsg").textContent="Loading…";$("pModal").classList.add("on");
   try{const r=await fetch("/api/participants?c="+c);
     if(r.status==404){$("pMsg").textContent="The "+label+" participants list is not available yet.";return}
     if(r.status==502){$("pMsg").textContent="The "+label+" sheet could not be read. (Staff: check the sheet is shared as \u201cAnyone with the link can view\u201d.)";return}
     if(!r.ok)throw 0;
-    const j=await r.json();P_ROWS=j.rows||[];$("pFind").hidden=!P_ROWS.length;$("pTab").hidden=!P_ROWS.length;$("pDl").hidden=!P_ROWS.length;
+    const j=await r.json();P_ROWS=j.rows||[];$("pFind").hidden=!P_ROWS.length;$("pTab").hidden=!P_ROWS.length;$("pDl").hidden=!P_ROWS.length;$("pPdf").hidden=!P_ROWS.length;
     if(!P_ROWS.length){$("pMsg").textContent="No participants registered yet.";return}
     drawP();
   }catch(e){$("pMsg").textContent="Could not load the list here. Please use the published website (rta-results.vercel.app)."}
@@ -999,6 +999,27 @@ $("pDl").onclick=async()=>{
     const fname=title.replace(/[^A-Za-z0-9 .-]/g,"").trim()+".xlsx";
     if(DL){const buf=X.write(wb,{type:"array",bookType:"xlsx"});await DL.save({filename:fname,data:new Blob([buf])});toast("List saved");return}
     X.writeFile(wb,fname);toast("List downloaded");
+  }catch(e){toast(e&&e.code=="declined"?"Download cancelled":"Could not download here. It works on the published website.")}
+};
+$("pPdf").onclick=async()=>{
+  if(!P_ROWS.length)return;toast("Preparing PDF…");
+  try{
+    await loadLib("https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js",()=>window.jspdf);
+    const title=$("pTitle").textContent,pdf=new jspdf.jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
+    const X=[15,27,105,140,170,195],H=["#","Name","Code","Zone","Area"];let y=0,pg=0;
+    const head=()=>{pg++;pdf.setFillColor(2,119,189);pdf.rect(0,0,210,24,"F");pdf.setTextColor(255);pdf.setFont("helvetica","bold");pdf.setFontSize(13);
+      pdf.text("REGIONAL TRAINING ACADEMY (CENTRAL REGION) LAHORE",105,10,{align:"center"});pdf.setFontSize(11);pdf.text(title,105,18,{align:"center"});
+      y=32;pdf.setFillColor(230,240,250);pdf.rect(X[0],y-5,X[5]-X[0],8,"F");pdf.setTextColor(0);pdf.setFontSize(10);
+      H.forEach((h,i)=>pdf.text(h,X[i]+2,y));y+=8;pdf.setFont("helvetica","normal")};
+    head();
+    P_ROWS.forEach((r,i)=>{if(y>280){foot();pdf.addPage();head()}
+      if(i%2){pdf.setFillColor(247,247,247);pdf.rect(X[0],y-5,X[5]-X[0],7,"F")}
+      [String(i+1),String(r.name||"").slice(0,42),String(r.code||""),String(r.zone||""),String(r.area||"")].forEach((t,k)=>pdf.text(t,X[k]+2,y));y+=7});
+    function foot(){pdf.setFontSize(8);pdf.setTextColor(120);pdf.text("Total participants: "+P_ROWS.length+"   ·   Page "+pg+"   ·   rta-results.vercel.app",105,292,{align:"center"});pdf.setTextColor(0);pdf.setFontSize(10)}
+    foot();
+    const fname=title.replace(/[^A-Za-z0-9 .-]/g,"").trim()+".pdf";
+    if(DL){await DL.save({filename:fname,data:pdf.output("blob")});toast("PDF saved");return}
+    pdf.save(fname);toast("PDF downloaded");
   }catch(e){toast(e&&e.code=="declined"?"Download cancelled":"Could not download here. It works on the published website.")}
 };
 $("pClose").onclick=()=>$("pModal").classList.remove("on");
