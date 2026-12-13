@@ -273,10 +273,11 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .uwhen{font-weight:600}
 .ulist li.hasform{cursor:pointer;border-radius:10px;transition:background .2s}
 .ulist li.hasform:hover{background:var(--g2)}
-.ubtns{grid-column:2;display:flex;flex-wrap:nowrap;gap:8px;margin-top:6px}
+.ubtns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.ubtns .regbtn,.ubtns .dlf{flex:1 1 130px;justify-content:center;text-align:center}
 .dlf{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:99px;background:#1c6fd1;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #134f99}
 .dlf:hover{background:#1660b8}
-@media(max-width:520px){.ubtns{grid-column:1/-1;gap:6px}.ubtns .regbtn,.ubtns .dlf{font-size:12px;min-height:30px;padding:0 11px}}
+@media(max-width:520px){.ubtns{gap:6px}.ubtns .regbtn,.ubtns .dlf{font-size:13px;min-height:34px;padding:0 10px}}
 .regbtn{white-space:nowrap;font-size:13px;min-height:34px;padding:0 12px;border:0;border-radius:99px;background:#1f9d55;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 2px 0 #157a40;animation:pulse 1.6s ease-in-out infinite}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .gfbox{width:min(760px,100%);height:min(92vh,900px);display:flex;flex-direction:column}
