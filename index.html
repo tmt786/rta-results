@@ -684,7 +684,14 @@ function fromSheet(rows){
 }
 
 let DATA=[];
-function clean(list){return list.map(o=>{o.from=toISO(o.from);o.to=toISO(o.to)||o.from;o.result=resultWord(o.result);if(!o.year&&o.from)o.year=o.from.slice(0,4);return o})}
+/* Same course written different ways (F.C 5-Day, FC 5 Days, M.O.S.C, MMSC 1…) becomes one name, so search finds it */
+function canonCourse(c){const n=norm(c);if(!n)return c;
+  if(/online/.test(n)&&/^fc|foundation/.test(n))return"F.C Online";
+  if(/^fc|^foundation/.test(n))return"F.C 5-Days";
+  if(/^mosc|management.*orientation/.test(n))return"MOSC";
+  const m=n.match(/^mmsc(iii|ii|i|3|2|1)$/);if(m)return"MMSC-"+({"1":"I","2":"II","3":"III"}[m[1]]||m[1].toUpperCase());
+  return c}
+function clean(list){return list.map(o=>{o.course=canonCourse(o.course);o.code=String(o.code||"").trim().replace(/\.0+$/,"");o.from=toISO(o.from);o.to=toISO(o.to)||o.from;o.result=resultWord(o.result);if(!o.year&&o.from)o.year=o.from.slice(0,4);return o})}
 function fillSelect(el,vals){const cur=el.value;el.length=1;for(const v of vals){const o=document.createElement("option");o.value=v;o.textContent=v;el.appendChild(o)}el.value=cur}
 function uniq(k){return[...new Set(DATA.map(o=>o[k]).filter(Boolean))].sort()}
 function setup(){
