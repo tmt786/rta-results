@@ -311,7 +311,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
     <div class="pbtns"><button type="button" class="pbtn" data-c="fc">Participants of F.C <span class="pdate">14-12-2026</span></button><button type="button" class="pbtn mo" data-c="mosc">Participants of MOSC <span class="pdate">14-12-2026</span></button></div>
     <div class="sfoot">
       <div class="avail" id="avail" style="margin-top:0"><span>Data Available:</span> <button type="button" class="ychip" data-y="2025">Year-2025</button> <button type="button" class="ychip" data-y="2026">Year-2026</button></div>
-      <p class="note"><span class="req">*</span> Course is required. Name and code help you find your result faster.</p>
+      <p class="note"><span class="req">*</span> Choose a course, or type your code to see all your courses. Letters are made only for passed courses.</p>
       <p class="note adm-note" id="srcNote" style="margin-top:4px">Loading results…</p>
     </div>
   </form>
@@ -701,12 +701,16 @@ function setup(){
 }
 function run(){
   const c=norm($("fCourse").value),n=$("fName").value.trim().toLowerCase(),k=norm($("fCode").value);
-  NEED=!c;
+  NEED=!c&&!k;
   if(NEED){LAST=[];PAGE=0;draw();return}
-  const out=DATA.filter(o=>(!c||norm(o.course)==c)&&(!n||o.name.toLowerCase().includes(n))
+  /* With a code, every course of that person is listed (course choice is ignored) */
+  const out=DATA.filter(o=>(k||!c||norm(o.course)==c)&&(!n||o.name.toLowerCase().includes(n))
     &&(!k||(STAFF?norm(o.code).includes(k):norm(o.code)==k)));
+  if(k)out.sort((a,b)=>a.from<b.from?1:a.from>b.from?-1:0);
   LAST=out;PAGE=0;draw();
-  if(out.length==1)card(out[0],false);
+  /* Open the letter only for a Pass: the latest passed course, or the single result */
+  const pass=out.filter(o=>o.result=="Pass"),codes=new Set(out.map(o=>norm(o.code)));
+  if(out.length==1)card(out[0],false);else if(k&&codes.size==1&&pass.length)card(pass[0],false);
 }
 const PER=25;let LAST=[],PAGE=0,NEED=true,STAFF=null;
 function draw(){
@@ -715,7 +719,7 @@ function draw(){
   $("count").textContent=NEED?"":n?("Showing "+(a+1)+"–"+(a+list.length)+" of "+n+" records"):"No records found";
   $("pager").innerHTML=pages>1?Array.from({length:pages},(_,i)=>`<button type="button" class="pg${i==PAGE?" on":""}" data-p="${i}" aria-current="${i==PAGE?"page":"false"}">${i*PER+1}–${Math.min((i+1)*PER,n)}</button>`).join(""):"";
   $("tbody").innerHTML=n?list.map(o=>`<tr class="row" data-i="${DATA.indexOf(o)}"><td><button class="nm" type="button">${esc(o.name)}</button></td><td class="nowrap">${esc(o.code)}</td><td>${esc(o.desig)}</td><td>${esc(o.zone)}</td><td class="nowrap">${esc(o.course)}</td><td class="nowrap">${esc(show(o.from))}</td><td><span class="pill ${esc(o.result)}">${esc(o.result)}</span></td></tr>`).join("")
-    :NEED?`<tr><td colspan="7" class="empty">Please choose your <b>Course</b> to see results. You can also type your <b>Name</b> or <b>Code</b>.</td></tr>`
+    :NEED?`<tr><td colspan="7" class="empty">Please choose your <b>Course</b>, or type your <b>Code</b> to see all your courses.</td></tr>`
     :`<tr><td colspan="7" class="empty">No result found. Please check the course, the spelling of your name and your code.</td></tr>`;
 }
 $("pager").addEventListener("click",e=>{const b=e.target.closest(".pg");if(!b)return;PAGE=+b.dataset.p;draw();
