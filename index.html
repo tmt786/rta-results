@@ -277,6 +277,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .uwhen{font-weight:600}
 .ulist li.hasform{cursor:pointer;border-radius:10px;transition:background .2s}
 .ulist li.hasform:hover{background:var(--g2)}
+.cxl{color:#fff;background:#c62828;padding:2px 8px;border-radius:6px;font-size:13px;letter-spacing:.5px}.ucan s{color:#888}.cxlnote{background:#fdecea!important;color:#b71c1c!important;font-weight:700}
 .ubtns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .ubtns .regbtn,.ubtns .dlf{flex:1 1 130px;justify-content:center;text-align:center}
 .dlf{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:99px;background:#1c6fd1;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #134f99}
@@ -918,8 +919,11 @@ const NOTICES=[
 ];
 /* Google Sheet (published as CSV) with one notice per row in column A. Leave empty to use NOTICES above. */
 const NOTICE_CSV_URL="";
+/* Pinned notice: always shown first. Old notices about the 14 Dec start are hidden. */
+const PINNED=["شرکاء کی کم تعداد کی وجہ سے 14 دسمبر 2026 سے شروع ہونے والے ایف سی (5 دن) اور ایم او ایس سی کورسز منسوخ کر دیے گئے ہیں۔"];
 function showNotices(list){
-  list=list.map(x=>String(x||"").trim()).filter(Boolean);
+  list=list.map(x=>String(x||"").trim()).filter(x=>x&&!PINNED.includes(x)&&!/14 دسمبر 2026.*شروع ہو رہے/.test(x));
+  list=PINNED.concat(list);
   if(!list.length){$("notice").style.display="none";return}
   $("notice").style.display="";
   clearInterval(showNotices.iv);let k=0;const el=$("noticeText");
@@ -969,7 +973,7 @@ function openForm(u){
 }
 $("upList").addEventListener("click",async e=>{const a=e.target.closest("a.dlf");
   if(a&&DL){e.preventDefault();try{const b=await fetch(a.dataset.f).then(r=>{if(!r.ok)throw 0;return r.blob()});await DL.save({filename:a.dataset.s||"form.pdf",data:b});toast("Form saved")}catch(err){toast(err&&err.code=="declined"?"Download cancelled":"Could not download here. It works on the published website.")}return}
-  if(e.target.closest("a"))return;const li=e.target.closest("li[data-i]");if(!li)return;const u=UP_SCH[+li.dataset.i];if(u&&u.form)openForm(u)});
+  if(e.target.closest("a"))return;const li=e.target.closest("li[data-i]");if(!li)return;const u=UP_SCH[+li.dataset.i];if(u&&u.form&&!u.cancelled)openForm(u)});
 $("gfClose").onclick=()=>{$("gfModal").classList.remove("on");$("gfFrame").removeAttribute("src")};
 /* ===== Participants of F.C / MOSC (name, code, zone only) ===== */
 let P_ROWS=[];
@@ -1069,8 +1073,8 @@ $("dlClose").onclick=()=>$("dlModal").classList.remove("on");
 /* ===== Upcoming courses: edit this list for new courses ===== */
 let UP_SCH=[];
 const UPCOMING=[
- {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705056", dl:"downloads/FC-Training-Registration-Form.pdf", dlName:"F.C Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLScJ3cr7L5UEmXGLiuy-TeOd67jvVS2uLpqgU-uybirI5VxI5Q/viewform"},
- {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742", dl:"downloads/MOSC-Training-Registration-Form.pdf", dlName:"MOSC Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLSdHZd9mEhY2Omsj_xyEqF0HQUM_M5sU3mnAVCRbc_ToKgjzjA/viewform"}
+ {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705056", cancelled:true, dl:"downloads/FC-Training-Registration-Form.pdf", dlName:"F.C Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLScJ3cr7L5UEmXGLiuy-TeOd67jvVS2uLpqgU-uybirI5VxI5Q/viewform"},
+ {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742", cancelled:true, dl:"downloads/MOSC-Training-Registration-Form.pdf", dlName:"MOSC Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLSdHZd9mEhY2Omsj_xyEqF0HQUM_M5sU3mnAVCRbc_ToKgjzjA/viewform"}
 ];
 {
   const d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
@@ -1079,8 +1083,8 @@ const UPCOMING=[
   const sch=UPCOMING.filter(u=>u.start&&u.start>=cut).sort((a,b)=>a.start<b.start?-1:a.start>b.start?1:0);
   const ns=UPCOMING.filter(u=>!(u.start&&u.start>=cut));
   UP_SCH=sch;
-  $("upList").innerHTML=sch.map((u,i)=>`<li class="${u.form?"hasform":""}" data-i="${i}"><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span>${u.form||u.dl?`<span class="ubtns">${u.form?`<button type="button" class="regbtn" data-i="${i}">Register online</button>`:""}${u.dl?`<a class="dlf" href="${encodeURI(u.dl)}" download="${esc(u.dlName||"")}" data-f="${esc(u.dl)}" data-s="${esc(u.dlName||"")}">Download form</a>`:""}</span>`:""}</li>`).join("")
-    +(sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
+  $("upList").innerHTML=sch.map((u,i)=>`<li class="${u.form&&!u.cancelled?"hasform":""}${u.cancelled?" ucan":""}" data-i="${i}"><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.cancelled?`<b class="cxl">CANCELLED</b> <s>${esc(show(u.start))} (${wd(u.start)})</s>`:`${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})`}</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span>${!u.cancelled&&(u.form||u.dl)?`<span class="ubtns">${u.form?`<button type="button" class="regbtn" data-i="${i}">Register online</button>`:""}${u.dl?`<a class="dlf" href="${encodeURI(u.dl)}" download="${esc(u.dlName||"")}" data-f="${esc(u.dl)}" data-s="${esc(u.dlName||"")}">Download form</a>`:""}</span>`:""}</li>`).join("")
+    +(sch.length&&sch.every(u=>u.cancelled)?`<li class="vnote cxlnote">Due to poor participation, the F.C and MOSC courses have been cancelled.</li>`:sch.length?`<li class="vnote">Above courses will be held at HRD Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
 {const fc=UPCOMING.find(u=>/^F\.C 5/.test(u.course)),mo=UPCOMING.find(u=>u.course=="MOSC");
