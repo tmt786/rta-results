@@ -704,7 +704,7 @@ function run(){
   NEED=!c&&!k;
   if(NEED){LAST=[];PAGE=0;draw();return}
   /* With a code, every course of that person is listed (course choice is ignored) */
-  const out=DATA.filter(o=>(k||!c||norm(o.course)==c)&&(!n||o.name.toLowerCase().includes(n))
+  const out=DATA.filter(o=>(k||!c||norm(o.course)==c)&&(k||!n||o.name.toLowerCase().includes(n))
     &&(!k||(STAFF?norm(o.code).includes(k):norm(o.code)==k)));
   if(k)out.sort((a,b)=>a.from<b.from?1:a.from>b.from?-1:0);
   LAST=out;PAGE=0;draw();
