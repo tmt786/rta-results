@@ -1123,9 +1123,9 @@ function combine(){
   setup();note();checkHash();
 }
 /* Result files kept beside the page (one array per record: name, code, desig, zone, area, course, date, result, venue, trainer, marks) */
-const DATA_FILES=["results-2025.json"];
+const DATA_FILES=["results-2025.json","results-2026.json"];
 function loadFiles(){
-  return Promise.all(DATA_FILES.map(f=>fetch(f+"?v=3").then(r=>r.ok?r.json():[]).catch(()=>[]))).then(a=>a.flat().filter(Array.isArray).map(x=>({name:String(x[0]||""),code:String(x[1]||""),reg:"",desig:String(x[2]||""),zone:String(x[3]||""),area:String(x[4]||""),course:String(x[5]||""),from:String(x[6]||""),to:String(x[6]||""),result:String(x[7]||""),venue:String(x[8]||""),trainer:String(x[9]||""),marks:String(x[10]||""),year:String(x[6]||"").slice(0,4)})));
+  return Promise.all(DATA_FILES.map(f=>fetch(f+"?v=4").then(r=>r.ok?r.json():[]).catch(()=>[]))).then(a=>a.flat().filter(Array.isArray).map(x=>({name:String(x[0]||""),code:String(x[1]||""),reg:"",desig:String(x[2]||""),zone:String(x[3]||""),area:String(x[4]||""),course:String(x[5]||""),from:String(x[6]||""),to:String(x[6]||""),result:String(x[7]||""),venue:String(x[8]||""),trainer:String(x[9]||""),marks:String(x[10]||""),year:String(x[6]||"").slice(0,4)})));
 }
 let SERVER_FILES=[],SERVER_RECS=[],RES_DB=false;
 function loadServer(){return fetch("/api/results?t="+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.records)){RES_DB=true;SERVER_FILES=j.files||[];SERVER_RECS=j.records}}).catch(()=>{})}
@@ -1231,9 +1231,9 @@ function readResultSheet(rows){
     let marks="";
     if(days.length){let s=0,any=false;for(const d of days){const v=parseFloat(r[d]);if(!isNaN(v)){s+=v;any=true}}if(any)marks=String(s)}
     else if(C.total>=0)marks=String(r[C.total]||"");
-    const dz=norm(r[C.desig]),z=String(r[C.zone]??"").trim();
+    const dz=norm(r[C.desig]);let z=String(r[C.zone]??"").trim(),ar=String(r[C.area]??"").trim();if(/^\d+$/.test(z)&&/^[A-Za-z]+$/.test(ar))[z,ar]=[ar,z];
     list.push({name,code,reg:C.reg>=0?String(r[C.reg]??"").trim():"",desig:DESIG[dz]||String(r[C.desig]??"").trim(),zone:ZONES[norm(z)]||z.toUpperCase(),
-      area:String(r[C.area]??"").trim(),result:String(r[C.result]??"").trim(),marks});
+      area:ar,result:String(r[C.result]??"").trim(),marks});
   }
   return{list,meta};
 }
