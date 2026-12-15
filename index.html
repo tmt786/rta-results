@@ -931,7 +931,7 @@ const NOTICES=[
 /* Google Sheet (published as CSV) with one notice per row in column A. Leave empty to use NOTICES above. */
 const NOTICE_CSV_URL="";
 /* Pinned notice: always shown first. Old notices about the 14 Dec start are hidden. */
-const PINNED=["آن لائن ایف سی کورس 15 دسمبر 2026 (منگل) صبح 11:00 بجے ریجنل ٹریننگ اکیڈمی، 23-مال روڈ، جی پی او چوک، لاہور میں ہوگا۔ ٹرینر: طاہر محمود۔ ہمراہ لائیں: تازہ تصویر، شناختی کارڈ کی کاپی، رجسٹریشن فارم اور ایریا منیجر سے تصدیق شدہ مارکس شیٹ۔","شرکاء کی کم تعداد کی وجہ سے 14 دسمبر 2026 سے شروع ہونے والے ایف سی (5 دن) اور ایم او ایس سی کورسز منسوخ کر دیے گئے ہیں۔"];
+const PINNED=["آن لائن ایف سی کورس کے تمام شرکاء پیپر کے لیے ایک خالی نان میڈیکل فارم بھی ہمراہ لائیں۔","آن لائن ایف سی کورس 15 دسمبر 2026 (منگل) صبح 11:00 بجے ریجنل ٹریننگ اکیڈمی، 23-مال روڈ، جی پی او چوک، لاہور میں ہوگا۔ ٹرینر: طاہر محمود۔ ہمراہ لائیں: تازہ تصویر، شناختی کارڈ کی کاپی، رجسٹریشن فارم ، ایریا منیجر سے تصدیق شدہ مارکس شیٹ اور پیپر کے لیے خالی نان میڈیکل فارم۔","شرکاء کی کم تعداد کی وجہ سے 14 دسمبر 2026 سے شروع ہونے والے ایف سی (5 دن) اور ایم او ایس سی کورسز منسوخ کر دیے گئے ہیں۔"];
 function showNotices(list){
   list=list.map(x=>String(x||"").trim()).filter(x=>x&&!PINNED.includes(x)&&!/14 دسمبر 2026.*شروع ہو رہے/.test(x));
   list=PINNED.concat(list);
@@ -1088,7 +1088,7 @@ let UP_SCH=[];
 const UPCOMING=[
  {course:"F.C Online", start:"2026-12-15", time:"11:00 a.m.", trainer:"Tahir Mahmood", phone:"0323-4215742", venue:"Regional Training Academy, 23-Mall Road, GPO Chowk, Lahore",
   dls:[{f:"downloads/FC-Online-Registration-Form.pdf",s:"F.C Online Registration Form.pdf",l:"Registration Form"},{f:"downloads/Area-Manager-Confidential-Report.pdf",s:"Area Manager Confidential Report.pdf",l:"AM Confidential Report"}],
-  need:"Fresh photograph, CNIC copy, Registration form, Marks sheet attested by Area Manager"},
+  need:"Fresh photograph, CNIC copy, Registration form, Marks sheet attested by Area Manager, Blank Non-Medical Form for the paper"},
  {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705056", cancelled:true, dl:"downloads/FC-Training-Registration-Form.pdf", dlName:"F.C Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLScJ3cr7L5UEmXGLiuy-TeOd67jvVS2uLpqgU-uybirI5VxI5Q/viewform"},
  {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742", cancelled:true, dl:"downloads/MOSC-Training-Registration-Form.pdf", dlName:"MOSC Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLSdHZd9mEhY2Omsj_xyEqF0HQUM_M5sU3mnAVCRbc_ToKgjzjA/viewform"}
 ];
