@@ -277,7 +277,7 @@ label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:60
 .uwhen{font-weight:600}
 .ulist li.hasform{cursor:pointer;border-radius:10px;transition:background .2s}
 .ulist li.hasform:hover{background:var(--g2)}
-.cxlt{background:#c62828!important;color:#fff!important}.cxl{color:#fff;background:#c62828;padding:2px 8px;border-radius:6px;font-size:13px;letter-spacing:.5px}.ucan s{color:#888}.cxlnote{background:#fdecea!important;color:#b71c1c!important;font-weight:700}
+.cxlt{background:#c62828!important;color:#fff!important}.dn{color:#fff;background:#2e7d32;padding:2px 10px;border-radius:6px;font-size:13px;letter-spacing:.5px}.cxl{color:#fff;background:#c62828;padding:2px 8px;border-radius:6px;font-size:13px;letter-spacing:.5px}.ucan s{color:#888}.cxlnote{background:#fdecea!important;color:#b71c1c!important;font-weight:700}
 .ubtns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .ubtns .regbtn,.ubtns .dlf{flex:1 1 130px;justify-content:center;text-align:center}
 .dlf{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border-radius:99px;background:#1c6fd1;color:#fff;font-weight:700;font-size:13px;text-decoration:none;white-space:nowrap;box-shadow:0 2px 0 #134f99}
@@ -931,7 +931,7 @@ const NOTICES=[
 /* Google Sheet (published as CSV) with one notice per row in column A. Leave empty to use NOTICES above. */
 const NOTICE_CSV_URL="";
 /* Pinned notice: always shown first. Old notices about the 14 Dec start are hidden. */
-const PINNED=["آن لائن ایف سی کورس کے تمام شرکاء پیپر کے لیے ایک خالی نان میڈیکل فارم بھی ہمراہ لائیں۔","آن لائن ایف سی کورس 15 دسمبر 2026 (منگل) صبح 11:00 بجے ریجنل ٹریننگ اکیڈمی، 23-مال روڈ، جی پی او چوک، لاہور میں ہوگا۔ ٹرینر: طاہر محمود۔ ہمراہ لائیں: تازہ تصویر، شناختی کارڈ کی کاپی، رجسٹریشن فارم ، ایریا منیجر سے تصدیق شدہ مارکس شیٹ اور پیپر کے لیے خالی نان میڈیکل فارم۔","شرکاء کی کم تعداد کی وجہ سے 14 دسمبر 2026 سے شروع ہونے والے ایف سی (5 دن) اور ایم او ایس سی کورسز منسوخ کر دیے گئے ہیں۔"];
+const PINNED=["آن لائن ایف سی کورس (15 دسمبر 2026) کامیابی سے مکمل ہو گیا۔ تمام شرکاء کا شکریہ۔"];
 function showNotices(list){
   list=list.map(x=>String(x||"").trim()).filter(x=>x&&!PINNED.includes(x)&&!/14 دسمبر 2026.*شروع ہو رہے/.test(x));
   list=PINNED.concat(list);
@@ -1086,11 +1086,7 @@ $("dlClose").onclick=()=>$("dlModal").classList.remove("on");
 /* ===== Upcoming courses: edit this list for new courses ===== */
 let UP_SCH=[];
 const UPCOMING=[
- {course:"F.C Online", start:"2026-12-15", time:"11:00 a.m.", trainer:"Tahir Mahmood", phone:"0323-4215742", venue:"Regional Training Academy, 23-Mall Road, GPO Chowk, Lahore",
-  dls:[{f:"downloads/FC-Online-Registration-Form.pdf",s:"F.C Online Registration Form.pdf",l:"Registration Form"},{f:"downloads/Area-Manager-Confidential-Report.pdf",s:"Area Manager Confidential Report.pdf",l:"AM Confidential Report"}],
-  need:"Fresh photograph, CNIC copy, Registration form, Marks sheet attested by Area Manager, Blank Non-Medical Form for the paper"},
- {course:"F.C 5-Days", start:"2026-12-14", trainer:"Abdul Basit",   phone:"0300-4705056", cancelled:true, dl:"downloads/FC-Training-Registration-Form.pdf", dlName:"F.C Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLScJ3cr7L5UEmXGLiuy-TeOd67jvVS2uLpqgU-uybirI5VxI5Q/viewform"},
- {course:"MOSC",       start:"2026-12-14", trainer:"Tahir Mahmood", phone:"0323-4215742", cancelled:true, dl:"downloads/MOSC-Training-Registration-Form.pdf", dlName:"MOSC Training Registration Form.pdf", form:"https://docs.google.com/forms/d/e/1FAIpQLSdHZd9mEhY2Omsj_xyEqF0HQUM_M5sU3mnAVCRbc_ToKgjzjA/viewform"}
+ {course:"F.C Online", start:"2026-12-15", time:"11:00 a.m.", trainer:"Tahir Mahmood", phone:"0323-4215742", done:true}
 ];
 {
   const d=new Date(),f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
@@ -1100,8 +1096,8 @@ const UPCOMING=[
   const ns=UPCOMING.filter(u=>!(u.start&&u.start>=cut));
   UP_SCH=sch;
   if(sch.length&&sch.every(u=>u.cancelled)){const t=$("upTitle2");t.textContent="COURSES CANCELLED";t.classList.add("cxlt")}
-  $("upList").innerHTML=sch.map((u,i)=>`<li class="${u.form&&!u.cancelled?"hasform":""}${u.cancelled?" ucan":""}" data-i="${i}"><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.cancelled?`<b class="cxl">CANCELLED</b> <s>${esc(show(u.start))} (${wd(u.start)})</s>`:`${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})${u.time?" · "+esc(u.time):""}`}</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span>${!u.cancelled&&u.need?`<span class="uneed"><b>Bring:</b> ${esc(u.need)}</span>`:""}${!u.cancelled&&(u.form||u.dl||u.dls)?`<span class="ubtns">${u.form?`<button type="button" class="regbtn" data-i="${i}">Register online</button>`:""}${(u.dls||[]).map(d=>`<a class="dlf" href="${encodeURI(d.f)}" download="${esc(d.s)}" data-f="${esc(d.f)}" data-s="${esc(d.s)}">${esc(d.l)}</a>`).join("")}${u.dl?`<a class="dlf" href="${encodeURI(u.dl)}" download="${esc(u.dlName||"")}" data-f="${esc(u.dl)}" data-s="${esc(u.dlName||"")}">Download form</a>`:""}</span>`:""}</li>`).join("")
-    +(sch.some(u=>u.cancelled)?`<li class="vnote cxlnote">Due to poor participation, the F.C 5-Days and MOSC courses have been cancelled.</li>`:"")+(sch.some(u=>!u.cancelled)?`<li class="vnote">${sch.some(u=>u.cancelled)?"F.C Online":"Above courses"} will be held at Regional Training Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
+  $("upList").innerHTML=sch.map((u,i)=>`<li class="${u.form&&!u.cancelled?"hasform":""}${u.cancelled?" ucan":""}" data-i="${i}"><span class="cbadge">${esc(u.course)}</span><span class="uwhen">${u.done?`<b class="dn">DONE</b> ${esc(show(u.start))} (${wd(u.start)})`:u.cancelled?`<b class="cxl">CANCELLED</b> <s>${esc(show(u.start))} (${wd(u.start)})</s>`:`${u.start>today?"Starts":"In progress since"} ${esc(show(u.start))} (${wd(u.start)})${u.time?" · "+esc(u.time):""}`}</span><span class="uby">By ${esc(u.trainer)}${u.phone?` · <a class="uph" href="tel:${esc(u.phone.replace(/[^0-9+]/g,""))}">${esc(u.phone)}</a>`:""}</span>${!u.cancelled&&!u.done&&u.need?`<span class="uneed"><b>Bring:</b> ${esc(u.need)}</span>`:""}${!u.cancelled&&!u.done&&(u.form||u.dl||u.dls)?`<span class="ubtns">${u.form?`<button type="button" class="regbtn" data-i="${i}">Register online</button>`:""}${(u.dls||[]).map(d=>`<a class="dlf" href="${encodeURI(d.f)}" download="${esc(d.s)}" data-f="${esc(d.f)}" data-s="${esc(d.s)}">${esc(d.l)}</a>`).join("")}${u.dl?`<a class="dlf" href="${encodeURI(u.dl)}" download="${esc(u.dlName||"")}" data-f="${esc(u.dl)}" data-s="${esc(u.dlName||"")}">Download form</a>`:""}</span>`:""}</li>`).join("")
+    +(sch.some(u=>u.cancelled)?`<li class="vnote cxlnote">Due to poor participation, the F.C 5-Days and MOSC courses have been cancelled.</li>`:"")+(sch.some(u=>!u.cancelled&&!u.done)?`<li class="vnote">${sch.some(u=>u.cancelled)?"F.C Online":"Above courses"} will be held at Regional Training Academy, <span style="white-space:nowrap">23-Mall Road,</span> <span style="white-space:nowrap">GPO Chowk,</span> Lahore</li>`:"")
     +ns.map(u=>`<li class="ns"><span class="cbadge">${esc(u.course)}</span><span class="nsch">NOT SCHEDULED YET</span></li>`).join("");
 }
 {const fc=UPCOMING.find(u=>u.course=="F.C Online"),mo=UPCOMING.find(u=>u.course=="MOSC");
